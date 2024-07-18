@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" 
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/stylesheets/createcustomer.css" />
+    <title>Farm management</title>
+  </head>
+  <body> 
+    <nav class="top_nav"><h4>Farm Management</h4><nav> 
+        <% if(hasErr){%>
+            <div class="alert">
+              <% errMsg.forEach(message =>{ %>
+              <p><%= message%></p>
+              <% })%>
+            </div>
+            <%}%>
+            <% if(hasSuccess){%>
+                <div class="alert">
+                  <% successMsg.forEach(message =>{ %>
+                  <p><%= message%></p>
+                  <% })%>
+                </div>
+                <%}%>
+        <div class="card">
+            <h6>update staff account</h6>
+            <form action="/management/updatestaff" method="POST">
+                <div class="col-10">
+                    <label for="inputAddress" class="form-label">staff no </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="staff_no"
+                      id="inputAddress"
+                      placeholder="staff No"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">Level</label>
+                    <select name="level" class="form-select" id="inlineFormSelectPref">
+                      <option value="attendant">attendant</option>
+                      <option value="supervisor">supervisor</option>
+                      <option value="manager">manager</option>
+                      <option value="director">director</option>
+                    </select>
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">name</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="name"
+                      id="inputAddress"
+                      placeholder="staff name"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">address</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="address"
+                      id="inputAddress"
+                      placeholder="staff address"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">account number</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="account_no"
+                      id="inputAddress"
+                      placeholder="account number"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">Bank name</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="bank"
+                      id="inputAddress"
+                      placeholder="bank name"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">Garantor</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="guarantor"
+                      id="inputAddress"
+                      placeholder="garantors name"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary">create</button>
+            </form>
+        </div>
+  </body>
+</html>

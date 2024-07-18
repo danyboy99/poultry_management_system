@@ -1,0 +1,24 @@
+body {
+  margin: 0px;
+  padding: 0px;
+}
+.top_nav {
+  background-color: black;
+  height: 40px;
+  color: white;
+  text-align: center;
+  justify-content: center;
+  padding-top: 7px;
+}
+label {
+  color: black;
+}
+.alert {
+  color: black;
+}
+input {
+  margin: 5px auto;
+}
+h6 {
+  color: black;
+}

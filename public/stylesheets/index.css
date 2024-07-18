@@ -1,0 +1,82 @@
+body {
+  margin: 0px;
+  padding: 0px;
+}
+.top_nav {
+  background-color: black;
+  height: 50px;
+  color: white;
+  text-align: center;
+  justify-content: center;
+  padding-top: 10px;
+}
+.menu-container {
+  background-color: whitesmoke;
+  height: 13vh;
+  margin: 20px 1px;
+  padding: 20px 0;
+  border-radius: 40px;
+}
+.menu-container button {
+  cursor: pointer;
+  margin: 5px 15px;
+  border: none;
+  font-size: 25px;
+}
+.management-menu-display {
+  display: none;
+  width: 80%;
+  margin: 5px 10%;
+  padding: 10px 20px;
+}
+.management-menu-display a {
+  display: block;
+  text-decoration: none;
+  background-color: whitesmoke;
+  color: black;
+  line-height: 30px;
+  font-size: 20px;
+}
+.management-menu-display a:hover {
+  background-color: black;
+  color: white;
+}
+.records-menu-display a {
+  display: block;
+  text-decoration: none;
+  background-color: whitesmoke;
+  color: black;
+  line-height: 30px;
+  font-size: 20px;
+}
+.records-menu-display a:hover {
+  background-color: black;
+  color: white;
+}
+.records-menu-display {
+  display: none;
+  width: 80%;
+  margin: 5px 10%;
+  padding: 10px 20px;
+}
+.report-menu-display {
+  display: none;
+  width: 80%;
+  margin: 5px 10%;
+  padding: 10px 20px;
+}
+.report-menu-display a {
+  display: block;
+  text-decoration: none;
+  background-color: whitesmoke;
+  color: black;
+  line-height: 30px;
+  font-size: 20px;
+}
+.report-menu-display a:hover {
+  background-color: black;
+  color: white;
+}
+h6 {
+  color: black;
+}

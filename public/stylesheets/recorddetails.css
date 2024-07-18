@@ -1,0 +1,18 @@
+body {
+  margin: 0px;
+  padding: 0px;
+}
+.top_nav {
+  background-color: black;
+  height: 50px;
+  color: white;
+  text-align: center;
+  justify-content: center;
+  padding-top: 10px;
+}
+.display-options {
+  margin: 30px 10px;
+}
+h6 {
+  color: black;
+}
