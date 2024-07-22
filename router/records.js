@@ -4,7 +4,7 @@ const { getAllFeedCode, getAllBirdPen } = require("../config/tools");
 const router = express.Router();
 
 router.get("/supplies", async (req, res) => {
-  let feedTypeDetails = await feedTypeArray.getAllFeedType();
+  let feedTypeDetails = await getAllFeedCode();
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   return res.render("suppliesrecord", {

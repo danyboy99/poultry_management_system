@@ -49,15 +49,14 @@
                     </select>
                   </div>
                   <div class="col-10">
-                    <label for="inputAddress" class="form-label">stock B/F</label>
-                    <input
-                      type="number"
-                      class="form-control"
-                      name="stock_bf"
-                      id="inputAddress"
-                      placeholder="stock B/F"
-                      required
-                    />
+                    <label for="inputAddress" class="form-label">unit</label>
+                    <select name="feed_unit" class="form-select" id="inlineFormSelectPref">
+                      <option value="bag">bag</option>
+                      <option value="boxes">boxes</option>
+                      <option value="bottles">bottles</option>
+                      <option value="pieces">pieces</option>
+                      <option value="sachets">sachets</option>
+                    </select>
                   </div>
                   <div class="col-10">
                     <label for="inputAddress" class="form-label">Price</label>
@@ -89,17 +88,6 @@
                       name="remark"
                       id="inputAddress"
                       placeholder="Remark"
-                      required
-                    />
-                  </div>
-                  <div class="col-10">
-                    <label for="inputAddress" class="form-label">stock C/F</label>
-                    <input
-                      type="number"
-                      class="form-control"
-                      name="stock_cf"
-                      id="inputAddress"
-                      placeholder="stock C/F"
                       required
                     />
                   </div>

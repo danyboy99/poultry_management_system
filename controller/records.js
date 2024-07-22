@@ -5,20 +5,34 @@ const salesRecord = require("../entries/sales-record");
 const medicationRecord = require("../entries/medication-record");
 const dailyProductionRecord = require("../entries/daily-production-record");
 const feedDetails = require("../entries/feed-details");
+const feedType = require("../entries/feedtype");
 
 const createSuppliesRecord = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
-    const { supplier, feedtype, stock_bf, price, quantity, remark, stock_cf } =
-      req.body;
+    const { supplier, feedtype, price, quantity, remark, feed_unit } = req.body;
     const user = req.user;
     const amount = price * quantity;
     let date = new Date();
+    const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
+    const foundFeedDetails = await feedDetailsRepo.findOneBy({
+      code: feedtype,
+      unit: feed_unit,
+    });
+    if (!foundFeedDetails) {
+      let message = "no feed details found with this code and unit";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/record/supplies");
+    }
+    let stock_bf = foundFeedDetails.stock;
+    let stock_cf = Number(foundFeedDetails.stock) + Number(quantity);
     const createdSupplies = await managementService.createSuppliesRecord(
       date,
       supplier,
       feedtype,
+      feed_unit,
       stock_bf,
       price,
       quantity,

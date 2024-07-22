@@ -307,6 +307,7 @@ const createSuppliesRecord = async (
   date,
   supplier,
   feed_type,
+  feed_unit,
   stock_bf,
   price,
   quantity,
@@ -322,6 +323,7 @@ const createSuppliesRecord = async (
       date,
       supplier,
       feed_type,
+      feed_unit,
       stock_bf,
       price,
       quantity,
@@ -332,6 +334,18 @@ const createSuppliesRecord = async (
       staff_no,
     });
     const result = await suppliesRecordRepo.save(createdSupplies);
+    // increase the stock in feed details record
+    const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
+    const foundFeedDetails = await feedDetailsRepo.findOneBy({
+      code: feed_type,
+      unit: feed_unit,
+    });
+    let newStock = Number(foundFeedDetails.stock) + Number(quantity);
+    let changes = {
+      stock: newStock,
+    };
+    feedDetailsRepo.merge(foundFeedDetails, changes);
+    await feedDetailsRepo.save(foundFeedDetails);
     return result;
   } catch (err) {
     console.log(err);

@@ -18,6 +18,9 @@ module.exports = new EntitySchema({
     feed_type: {
       type: "varchar",
     },
+    feed_unit: {
+      type: "varchar",
+    },
     stock_bf: {
       type: "numeric",
     },
