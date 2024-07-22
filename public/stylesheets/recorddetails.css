@@ -10,9 +10,14 @@ body {
   justify-content: center;
   padding-top: 10px;
 }
-.display-options {
+.display-options div {
   margin: 30px 10px;
 }
 h6 {
   color: black;
+}
+.items {
+  border: 1px solid black;
+  padding: 10px;
+  margin-bottom: 10px;
 }

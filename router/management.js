@@ -1,7 +1,8 @@
 const express = require("express");
 const managementControll = require("../controller/managemant");
 const passport = require("passport");
-
+const { getAllBirdPen, getAllFeedCode } = require("../config/tools");
+const birdTypes = require("../entries/typeofbird");
 const router = express.Router();
 
 //protected route section
@@ -44,7 +45,9 @@ router.get("/createsupplier", (req, res) => {
     hasSuccess: successMsg.length > 0,
   });
 });
-router.get("/birdintake", (req, res) => {
+router.get("/birdintake", async (req, res) => {
+  const pens = await getAllBirdPen();
+  const birdType = birdTypes;
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   return res.render("createbirdintake", {
@@ -52,6 +55,8 @@ router.get("/birdintake", (req, res) => {
     errMsg,
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
+    pens,
+    birdType,
   });
 });
 router.post("/birdintake", managementControll.createBirdIntake);
@@ -62,6 +67,8 @@ router.get(
 
 router.get("/homepage", isLoggedIn, (req, res) => {
   const user = req.user;
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
   let directorStatus = false;
   if (user.level == "director") {
     directorStatus = true;
@@ -69,6 +76,10 @@ router.get("/homepage", isLoggedIn, (req, res) => {
   return res.render("homepage", {
     directorStatus,
     profile: user,
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
   });
 });
 router.get("/allbirdintake", managementControll.getAllBirdInTake);
@@ -82,7 +93,8 @@ router.get("/feedtype", (req, res) => {
     hasSuccess: successMsg.length > 0,
   });
 });
-router.get("/feeddetails", (req, res) => {
+router.get("/feeddetails", async (req, res) => {
+  let feedcode = await getAllFeedCode();
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   return res.render("feedDetails", {
@@ -90,6 +102,7 @@ router.get("/feeddetails", (req, res) => {
     errMsg,
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
+    feedcode,
   });
 });
 router.get("/updatecustomer", (req, res) => {
@@ -122,9 +135,37 @@ router.get("/updatestaff", (req, res) => {
     hasSuccess: successMsg.length > 0,
   });
 });
+router.get("/birdpen", (req, res) => {
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("createbirdpen", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+  });
+});
+router.get("/birdremoved", async (req, res) => {
+  const pens = await getAllBirdPen();
+  const birdType = birdTypes;
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("createbirdremoved", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+    pens,
+    birdType,
+  });
+});
 router.get("/recorddetails", (req, res) => {
   return res.render("recorddetailsscreen");
 });
+router.post("/birdremoved", managementControll.createBirdRemoved);
+router.get("/allbirdremoved", managementControll.getAllBirdRemoved);
+router.get("/allbirdpen", managementControll.getAllBirdPen);
+router.post("/birdpen", managementControll.createBirdPen);
 router.post("/updatestaff", managementControll.updateStaff);
 router.post("/updatesupplier", managementControll.updateSupplier);
 router.post("/updatecustomer", managementControll.updateCustomer);

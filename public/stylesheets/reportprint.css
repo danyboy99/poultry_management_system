@@ -1,0 +1,38 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+nav {
+  height: 50px;
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding-top: 10px;
+}
+.print {
+  border-bottom: 1px solid black;
+  display: flex;
+  justify-content: space-around;
+}
+.word {
+  border-bottom: 1px solid black;
+  display: flex;
+  justify-content: space-around;
+}
+#printbtn {
+  display: none;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printableSection,
+  #printableSection * {
+    visibility: visible;
+  }
+  #printableSection {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}

@@ -6,6 +6,8 @@ const customerEntry = require("../entries/customer");
 const birdIntake = require("../entries/bird-intake");
 const feedtype = require("../entries/feedtype");
 const feedDetails = require("../entries/feed-details");
+const birdPen = require("../entries/bird-pen");
+const birdRemoved = require("../entries/bird-removed");
 
 const createStaff = async (req, res) => {
   let errMsg = [];
@@ -160,25 +162,25 @@ const createBirdIntake = async (req, res) => {
       supplier_batch,
       type,
       date_taken,
+      stock,
       supplier,
       pen,
       price,
-      cost,
-      date_desc,
       level,
     } = req.body;
     const user = req.user;
     const batch_code =
       type_select + "-" + qty + "-" + date_taken + "-" + supplier_batch;
+    const cost = price * stock;
     const createdBirdIntake = await managementService.createBirdIntake(
       batch_code,
       type,
       date_taken,
+      stock,
       supplier,
       pen,
       price,
       cost,
-      date_desc,
       level,
       user.name,
       user.staff_no
@@ -254,6 +256,34 @@ const createFeedDetails = async (req, res) => {
   let successMsg = [];
   try {
     const { code, stock, reorder_l, supplier, unit, price } = req.body;
+    // check if details already exist for update
+    const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
+    const foundFeedDetails = await feedDetailsRepo.findOneBy({
+      code: code,
+      unit: unit,
+    });
+    if (foundFeedDetails) {
+      const updatedFeedDetails = await managementService.updateFeedDetails(
+        code,
+        unit,
+        stock,
+        reorder_l,
+        supplier,
+        price
+      );
+      console.log("controller createdFeeds", updatedFeedDetails);
+      if (updatedFeedDetails.code) {
+        let message = "feed details updated successfuly";
+        successMsg.push(message);
+        req.flash("success", successMsg);
+        return res.redirect("/management/feeddetails");
+      } else {
+        let message = "something went wrong try again later";
+        errMsg.push(message);
+        req.flash("error", errMsg);
+        return res.redirect("/management/feeddetails");
+      }
+    }
     const createdFeedDetails = await managementService.createFeedDetails(
       code,
       stock,
@@ -399,6 +429,117 @@ const updateStaff = async (req, res) => {
     return res.redirect("/management/updatestaff");
   }
 };
+const createBirdPen = async (req, res) => {
+  let errMsg = [];
+  let successMsg = [];
+  try {
+    const { code, name, stock, cage_capacity, batch } = req.body;
+    const date = new Date();
+    //check if pen code exist so we can update instead
+    const birdPenRepo = databaseConnect.getRepository(birdPen);
+    const foundBirdPen = await birdPenRepo.findOneBy({ code });
+    if (foundBirdPen) {
+      //if birdpen found update instead
+      const updatedBirdPen = await managementService.updateBirdPen(
+        code,
+        cage_capacity,
+        stock,
+        batch
+      );
+      if (updatedBirdPen.date) {
+        let message = "Bird Pen updated successfuly";
+        successMsg.push(message);
+        req.flash("success", successMsg);
+        return res.redirect("/management/birdpen");
+      } else {
+        let message = "something went wrong try again later";
+        errMsg.push(message);
+        req.flash("error", errMsg);
+        return res.redirect("/management/birdpen");
+      }
+    }
+    const createdBirdPen = await managementService.createBirdPen(
+      code,
+      name,
+      date,
+      stock,
+      cage_capacity,
+      batch
+    );
+    if (createdBirdPen.date) {
+      let message = "Bird Pen created successfuly";
+      successMsg.push(message);
+      req.flash("success", successMsg);
+      return res.redirect("/management/birdpen");
+    } else {
+      let message = "something went wrong try again later";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/birdpen");
+    }
+  } catch (err) {
+    console.log(err.message);
+    errMsg.push(err.message);
+    req.flash("error", errMsg);
+    return res.redirect("/management/birdpen");
+  }
+};
+const getAllBirdPen = async (req, res) => {
+  try {
+    const birdPenRepo = databaseConnect.getRepository(birdPen);
+    const allBirdPen = await birdPenRepo.find();
+    return res.json(allBirdPen);
+  } catch (err) {
+    console.log(err);
+    return err.message;
+  }
+};
+const createBirdRemoved = async (req, res) => {
+  let errMsg = [];
+  let successMsg = [];
+  try {
+    const { type_select, qty, type, date_taken, stock, pen, level } = req.body;
+    const user = req.user;
+    const batch_code = type_select + "-" + qty + "-" + date_taken;
+    const createdBirdRemoved = await managementService.createBirdRemoved(
+      batch_code,
+      type,
+      date_taken,
+      stock,
+      pen,
+      level,
+      user.name,
+      user.staff_no
+    );
+
+    if (createdBirdRemoved.batch_code) {
+      let message = "Bird removed record  created successfuly";
+      successMsg.push(message);
+      req.flash("success", successMsg);
+      return res.redirect("/management/birdremoved");
+    } else {
+      let message = "something went wrong try again later";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/birdremoved");
+    }
+  } catch (err) {
+    console.log(err.message);
+    errMsg.push(err.message);
+    req.flash("error", errMsg);
+    return res.redirect("/management/birdremoved");
+  }
+};
+const getAllBirdRemoved = async (req, res) => {
+  try {
+    const birdRemovedRepo = databaseConnect.getRepository(birdRemoved);
+    const allBirdRemoved = await birdRemovedRepo.find();
+    return res.json(allBirdRemoved);
+  } catch (err) {
+    console.log(err);
+    return err.message;
+  }
+};
 module.exports = {
   createStaff,
   findStaffByStaffNo,
@@ -416,4 +557,8 @@ module.exports = {
   updateCustomer,
   updateSupplier,
   updateStaff,
+  createBirdPen,
+  getAllBirdPen,
+  createBirdRemoved,
+  getAllBirdRemoved,
 };

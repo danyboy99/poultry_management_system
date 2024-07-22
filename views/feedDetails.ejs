@@ -29,23 +29,20 @@
                 </div>
                 <%}%>
         <div class="card">
-            <h6>Feed Details</h6>
+            <h6>create/update Feed Details</h6>
             <form action="/management/feeddetails" method="POST">
-                <div class="col-10">
-                    <label for="inputAddress" class="form-label">code</label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      name="code"
-                      id="inputAddress"
-                      placeholder="code"
-                      required
-                    />
-                  </div>
+              <div class="col-10">
+                <label for="inputAddress" class="form-label">code</label>
+                <select name="code" class="form-select" id="inlineFormSelectPref">
+                  <% feedcode.forEach(code =>{ %> 
+                    <option value="<%= code %>"><%= code %></option> 
+                  <%}) %>
+                </select>
+            </div>
                   <div class="col-10">
                     <label for="inputAddress" class="form-label">stock</label>
                     <input
-                      type="text"
+                      type="number"
                       class="form-control"
                       name="stock"
                       id="inputAddress"

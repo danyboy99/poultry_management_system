@@ -18,6 +18,9 @@ module.exports = new EntitySchema({
     date_taken: {
       type: "date",
     },
+    no_of_bird: {
+      type: "numeric",
+    },
     supplier: {
       type: "varchar",
     },
@@ -29,9 +32,6 @@ module.exports = new EntitySchema({
     },
     cost: {
       type: "numeric",
-    },
-    date_dispc: {
-      type: "varchar",
     },
     level: {
       type: "varchar",

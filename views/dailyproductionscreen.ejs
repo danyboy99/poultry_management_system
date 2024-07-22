@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/stylesheets/createcustomer.css" />
+    <title>Farm management</title>
+  </head>
+  <body> 
+    <nav class="top_nav"><h4>Farm Management</h4><nav> 
+        <% if(hasErr){%>
+            <div class="alert">
+              <% errMsg.forEach(message =>{ %>
+              <p><%= message%></p>
+              <% })%>
+            </div>
+            <%}%>
+            <% if(hasSuccess){%>
+                <div class="alert">
+                  <% successMsg.forEach(message =>{ %>
+                  <p><%= message%></p>
+                  <% })%>
+                </div>
+                <%}%>
+        <div class="card">
+            <h6> Daily Production  Record</h6>
+            <form action="/record/dailyproduction" method="POST">
+              <div class="col-10">
+                <label for="inputAddress" class="form-label">pen</label>
+                <select name="pen" class="form-select" id="inlineFormSelectPref">
+                  <% pens.forEach(pen =>{ %> 
+                    <option value="<%= pen %>"><%= pen %></option> 
+                  <%}) %>
+                </select>
+            </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">mortality</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="mortality"
+                      id="inputAddress"
+                      placeholder="mortality"
+                      required
+                    />
+                  </div> 
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">feed code</label>
+                    <select name="feed_code" class="form-select" id="inlineFormSelectPref">
+                      <% feedCode.forEach(feed =>{ %> 
+                        <option value="<%= feed %>"><%= feed %></option> 
+                      <%}) %>
+                    </select>
+                </div>
+                <div class="col-10">
+                  <label for="inputAddress" class="form-label">feed unit</label>
+                  <select name="feed_unit" class="form-select" id="inlineFormSelectPref">
+                    <option value="bag">bag</option>
+                    <option value="boxes">boxes</option>
+                    <option value="bottles">bottles</option>
+                    <option value="pieces">pieces</option>
+                    <option value="sachets">sachets</option>
+                  </select>
+                </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">feed quantity</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="feed_qty"
+                      id="inputAddress"
+                      placeholder="feed intake bag"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">big eggs</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="big_Eggs"
+                      id="inputAddress"
+                      placeholder="big eggs"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">unsorted eggs</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="unsorted_Eggs"
+                      id="inputAddress"
+                      placeholder="unsorted eggs"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">small egg</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="small"
+                      id="inputAddress"
+                      placeholder="small egg"
+                      required
+                    />
+                  </div> 
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">egg pieces</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="egg_Pieces"
+                      id="inputAddress"
+                      placeholder="egg pieces"
+                      required
+                    />
+                  </div> 
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">egg price</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="egg_Price"
+                      id="inputAddress"
+                      placeholder="egg pieces"
+                      required
+                    />
+                  </div> 
+                  <button type="submit" class="btn btn-primary">create</button>
+            </form>
+        </div>
+  </body>
+</html>

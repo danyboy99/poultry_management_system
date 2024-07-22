@@ -21,7 +21,13 @@ module.exports = new EntitySchema({
     mortality: {
       type: "numeric",
     },
-    feed_intake_bag: {
+    feed_code: {
+      type: "varchar",
+    },
+    feed_unit: {
+      type: "varchar",
+    },
+    feed_qty: {
       type: "numeric",
     },
     price: {

@@ -80,3 +80,36 @@ body {
 h6 {
   color: black;
 }
+.deleteinput {
+  width: 40%;
+  margin: 5px 30%;
+}
+.hide {
+  display: none;
+}
+.delete_daily_production {
+  display: none;
+}
+.delete_medication {
+  display: none;
+}
+.delete_sales {
+  display: none;
+}
+.delete_supplies {
+  display: none;
+}
+.records-menu-display button {
+  display: block;
+  width: 100%;
+  margin: 10px 0px;
+  border: none;
+  background-color: whitesmoke;
+}
+.records-menu-display button:hover {
+  background-color: black;
+  color: white;
+}
+.p {
+  color: black;
+}

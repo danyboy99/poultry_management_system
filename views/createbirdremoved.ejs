@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/stylesheets/createcustomer.css" />
+    <title>Farm management</title>
+  </head>
+  <body> 
+    <nav class="top_nav"><h4>Farm Management</h4><nav> 
+        <% if(hasErr){%>
+            <div class="alert">
+              <% errMsg.forEach(message =>{ %>
+              <p><%= message%></p>
+              <% })%>
+            </div>
+            <%}%>
+            <% if(hasSuccess){%>
+                <div class="alert">
+                  <% successMsg.forEach(message =>{ %>
+                  <p><%= message%></p>
+                  <% })%>
+                </div>
+                <%}%>
+        <div class="card">
+            <h6>create bird Removed record</h6>
+            <form action="/management/birdremoved" method="POST">
+                <div class="row g-3">
+                    <label for="inputAddress" class="form-label">bash-code</label>
+                    <div class="col">
+                        <select name="type_select" class="form-select" id="inlineFormSelectPref">
+                            <option value="L">L</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="N">N</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <input
+                        type="number
+                        "
+                        class="form-control"
+                        name="qty"
+                        id="inputAddress"
+                        placeholder="quantity"
+                        required
+                        /> 
+                    </div>
+                </div>
+                <div class="col-10">
+                  <label for="inputAddress" class="form-label">type</label>
+                  <select name="type" class="form-select" id="inlineFormSelectPref">
+                    <% birdType.forEach(type =>{ %> 
+                      <option value="<%= type %>"><%= type %></option> 
+                    <%}) %>
+                  </select>
+              </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">date taken</label>
+                    <input
+                      type="date"
+                      class="form-control"
+                      name="date_taken"
+                      id="inputAddress"
+                      placeholder="date taken"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">stock(no of birds)</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="stock"
+                      id="inputAddress"
+                      placeholder="stock(no of bird)"
+                      required
+                    />
+                  </div>
+                 
+                <div class="col-10">
+                  <label for="inputAddress" class="form-label">pen</label>
+                  <select name="pen" class="form-select" id="inlineFormSelectPref">
+                    <% pens.forEach(pen =>{ %> 
+                      <option value="<%= pen %>"><%= pen %></option> 
+                    <%}) %>
+                  </select>
+              </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">level </label>
+                    <select name="level" class="form-select" id="inlineFormSelectPref">
+                        <option value="DOC">DOC</option>
+                        <option value="POC">POC</option>
+                        <option value="POL">POL</option>
+                    </select>
+                </div>
+                  <button type="submit" class="btn btn-primary">create</button>
+            </form>
+        </div>
+  </body>
+</html>

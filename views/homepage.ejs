@@ -16,6 +16,20 @@
   <body>
     <nav class="top_nav"><h4>Farm Management</h4><nav> 
     <main>
+      <% if(hasErr){%>
+        <div class="alert alert-danger">
+          <% errMsg.forEach(message =>{ %>
+          <p><%= message%></p>
+          <% })%>
+        </div>
+        <%}%>
+        <% if(hasSuccess){%>
+            <div class="alert alert-success">
+              <% successMsg.forEach(message =>{ %>
+              <p><%= message%></p>
+              <% })%>
+            </div>
+            <%}%>
         <h6>welcome back <%= profile.name %></h6>
         <div class="menu-container">
             <button id="management-btn" class="btn">management</button>
@@ -23,36 +37,102 @@
             <button id="report-btn" class="btn">Reports</button>
         </div> 
         <div id="management-menu" class="management-menu-display">
-            <a href="/management/birdintake">birds intake</a>
-            <a href="/management/feedtype">create feed type</a>
-            <a href="">update feed type</a>
-            <a href="/management/feeddetails">create feed details</a> 
-            <a href="">update feed details</a> 
+            <a href="/management/birdintake"> create birds intake</a>
+            <a href="/management/birdremoved"> create birds Removed</a>
+            <a href="/management/feedtype">create feed type</a> 
+            <a href="/management/feeddetails">create/update feed details</a>  
+            <a href="/management/birdpen">create bird Pen</a>
             <% if(directorStatus){%> 
             <div class="manager-section">
                 <h6>for director</h6>
                 <a href="/management/createcustomer">create customer account</a>
                 <a href="/management/createsupplier">create supplier account</a> 
+                <a href="/management/birdpen">create Bird pen</a>
                 <a href="/management/updatesupplier">update supplier account</a>
                 <a href="/management/updatecustomer">update customer account</a>
             <a href="/management/createstaff">create staff account</a>
-            <a href="/management/updatestaff">update staff account</a>
+            <a href="/management/updatestaff">update staff account</a> 
+            <a href="/management/recorddetails"> check record details</a>
             </div>
             <%}%>
         </div>
         <div id="record-menu" class="records-menu-display">
-            <a href="">create daily record</a>
-            <a href="">create medication record</a>
-            <a href="">create supplies record</a>
-            <a href="">delete daily record</a>
-            <a href="">delete medication record</a>
-            <a href="">delete supplies record</a>
+            <a href="/record/dailyproduction">create daily record</a>
+            <a href="/record/medication">create medication record</a>
+            <a href="/record/supplies">create supplies record</a>
+            <a href="/record/sales">create sales record</a>
         </div>
         <div id="report-menu" class="report-menu-display">
-            <a href="">daily record</a>
+            <a href="/report/dailyproduction">daily record</a>
             <a href="">medication record</a>
             <a href="">supplies record</a>
+            <a href="">sales record</a>
         </div>
+        
     </main>
+    <div class="delete_daily_production" id="delete_daily_production">
+      <form action="/record/deletedailyproduction" method="POST">
+          <label for="inputAddress" class="form-label"
+            >enter the date or the record you want to delete</label
+          >
+          <input
+            type="date"
+            class="form-control deleteinput"
+            name="date"
+            id="inputAddress"
+            placeholder="date or the record you want to delete"
+            required
+          />
+        <button type="submit" class="btn btn-primary">Delete dailyproduction record</button>
+      </form>
+    </div>
+    <div class="delete_medication" id="delete_medication">
+      <form action="/record/deletemedication" method="POST">
+          <label for="inputAddress" class="form-label"
+            >enter the date or the record you want to delete</label
+          >
+          <input
+            type="date"
+            class="form-control deleteinput"
+            name="date"
+            id="inputAddress"
+            placeholder="date or the record you want to delete"
+            required
+          />
+        <button type="submit" class="btn btn-primary">Delete medication record</button>
+      </form>
+    </div>
+    <div class="delete_sales" id="delete_sales">
+      <form action="/record/deletesales" method="POST">
+          <label for="inputAddress" class="form-label"
+            >enter the date or the record you want to delete</label
+          >
+          <input
+            type="date"
+            class="form-control deleteinput"
+            name="date"
+            id="inputAddress"
+            placeholder="date or the record you want to delete"
+            required
+          />
+        <button type="submit" class="btn btn-primary">Delete sales record</button>
+      </form>
+    </div>
+    <div class="delete_supplies" id="delete_supplies">
+      <form action="/record/deletesupplies" method="POST">
+          <label for="inputAddress" class="form-label"
+            >enter the date or the record you want to delete</label
+          >
+          <input
+            type="date"
+            class="form-control deleteinput"
+            name="date"
+            id="inputAddress"
+            placeholder="date or the record you want to delete"
+            required
+          />
+        <button type="submit" class="btn btn-primary">Delete supplies record</button>
+      </form>
+    </div>
   </body>
 </html>

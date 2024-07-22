@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/stylesheets/createcustomer.css" />
+    <title>Farm management</title>
+  </head>
+  <body> 
+    <nav class="top_nav"><h4>Farm Management</h4><nav> 
+        <% if(hasErr){%>
+            <div class="alert">
+              <% errMsg.forEach(message =>{ %>
+              <p><%= message%></p>
+              <% })%>
+            </div>
+            <%}%>
+            <% if(hasSuccess){%>
+                <div class="alert">
+                  <% successMsg.forEach(message =>{ %>
+                  <p><%= message%></p>
+                  <% })%>
+                </div>
+                <%}%>
+        <div class="card">
+            <h6> Sales Record</h6>
+            <form action="/record/sales" method="POST">
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">customer</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="customer"
+                      id="inputAddress"
+                      placeholder="customer"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">Egg size</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="egg_size"
+                      id="inputAddress"
+                      placeholder="Egg Size"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">Price</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="price"
+                      id="inputAddress"
+                      placeholder="price"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">No of Crate</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="no_of_crate"
+                      id="inputAddress"
+                      placeholder="No Of Crate"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">Remark</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="remark"
+                      id="inputAddress"
+                      placeholder="Remark"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary">create</button>
+            </form>
+        </div>
+  </body>
+</html>

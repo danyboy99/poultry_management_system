@@ -1,6 +1,1 @@
-module.exports = {
-  L: "Layers",
-  C: "cockrels",
-  B: "Broilers",
-  N: "Noilers",
-};
+module.exports = ["Layers", "cockrels", "Broilers", "Noilers"];

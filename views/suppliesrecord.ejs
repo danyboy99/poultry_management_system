@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/stylesheets/createcustomer.css" />
+    <title>Farm management</title>
+  </head>
+  <body> 
+    <nav class="top_nav"><h4>Farm Management</h4><nav> 
+        <% if(hasErr){%>
+            <div class="alert">
+              <% errMsg.forEach(message =>{ %>
+              <p><%= message%></p>
+              <% })%>
+            </div>
+            <%}%>
+            <% if(hasSuccess){%>
+                <div class="alert">
+                  <% successMsg.forEach(message =>{ %>
+                  <p><%= message%></p>
+                  <% })%>
+                </div>
+                <%}%>
+        <div class="card">
+            <h6> Supplies Record</h6>
+            <form action="/record/supplies" method="POST">
+                <div class="col-10">
+                    <label for="inputAddress" class="form-label">Supplier</label>
+                    <select name="supplier" class="form-select" id="inlineFormSelectPref">
+                      <option value="CHI">CHI</option>
+                      <option value="OBA">OBA</option>
+                      <option value="ANC">ANC</option>
+                      <option value="FSI">FSI</option>
+                    </select>
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">Feedtype</label>
+                    <select name="feedtype" class="form-select" id="inlineFormSelectPref">
+                      <% feedType.forEach(type =>{%>
+                        <option value="<%= type%>"><%= type%></option>
+                     <% })%>
+                    </select>
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">stock B/F</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="stock_bf"
+                      id="inputAddress"
+                      placeholder="stock B/F"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">Price</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="price"
+                      id="inputAddress"
+                      placeholder="price"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">quantity</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="quantity"
+                      id="inputAddress"
+                      placeholder="quantity"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">Remark</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="remark"
+                      id="inputAddress"
+                      placeholder="Remark"
+                      required
+                    />
+                  </div>
+                  <div class="col-10">
+                    <label for="inputAddress" class="form-label">stock C/F</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="stock_cf"
+                      id="inputAddress"
+                      placeholder="stock C/F"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary">create</button>
+            </form>
+        </div>
+  </body>
+</html>

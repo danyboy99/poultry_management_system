@@ -2,6 +2,8 @@ const express = require("express");
 const dotenv = require("dotenv");
 const databaseConnect = require("./config/databaseconfig");
 const managemantRoutes = require("./router/management");
+const recordRoutes = require("./router/records");
+const reportRoutes = require("./router/reports");
 const path = require("path");
 const session = require("express-session");
 const redisStore = require("connect-redis").default;
@@ -50,9 +52,19 @@ app.use((req, res, next) => {
 });
 // set management routes
 app.use("/management", managemantRoutes);
-
+// set Record routes
+app.use("/record", recordRoutes);
+// set report routes
+app.use("/report", reportRoutes);
 app.get("/", (req, res) => {
-  return res.render("index");
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("index", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+  });
 });
 
 const port = process.env.PORT || 1999;

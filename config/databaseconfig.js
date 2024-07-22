@@ -10,6 +10,8 @@ const medicationRecords = require("../entries/medication-record");
 const salesRecord = require("../entries/sales-record");
 const suppliesRecord = require("../entries/supplies-record");
 const feedType = require("../entries/feedtype");
+const birdPen = require("../entries/bird-pen");
+const birdRemove = require("../entries/bird-removed");
 
 const databaseConnect = new DataSource({
   type: "postgres",
@@ -17,7 +19,7 @@ const databaseConnect = new DataSource({
   port: 5500,
   username: "postgres",
   password: "omotehinse",
-  database: "farm-management-2",
+  database: "farm-management-11",
   synchronize: true,
   entities: [
     staff,
@@ -30,6 +32,8 @@ const databaseConnect = new DataSource({
     salesRecord,
     suppliesRecord,
     feedType,
+    birdPen,
+    birdRemove,
   ],
 });
 

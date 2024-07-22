@@ -10,21 +10,30 @@
       crossorigin="anonymous"
     /> 
     <link rel="stylesheet" href="/stylesheets/recorddetails.css" />
+    <script src="/javascript/recorddetails.js" defer></script>
     <title>Farm Management</title>
   </head>
   <body>
     <nav class="top_nav"><h4>Farm Management</h4><nav> 
     <div class="display-options">
-      <button class="btn btn-primary">get all feed type</button>
-      <button class="btn btn-primary">get all feed details</button>
-      <button class="btn btn-primary">get all bird intake</button>
-      <button class="btn btn-primary">get all customer</button>
+        <div class="part1">
+          <button id="feedtypebtn" class="btn btn-primary">get all feed type</button>
+          <button id="feeddetailsbtn" class="btn btn-primary">get all feed details</button>
+          <button id="birdintakebtn" class="btn btn-primary">get all bird intake</button>
+          <button id="customerbtn" class="btn btn-primary">get all customer</button>
+          <button id="supplierbtn" class="btn btn-primary" >get all supplier</button>
 
-      <div class="for-director">
-        <h6>for directors</h6>
-        <button class="btn btn-primary">get all supplier</button>
-        <button class="btn btn-primary">get all staff</button>
-      </div>
+        </div>
+          <div class="part2">
+            <button id="staffbtn" class="btn btn-primary">get all staff</button>
+            <button id="dailyproductionbtn" class="btn btn-primary">get all daily production records</button>
+            <button id="medicationbtn" class="btn btn-primary">get all medication records</button>
+            <button id="salesbtn" class="btn btn-primary">get all sales record</button>
+            <button id="suppliesbtn" class="btn btn-primary">get all supplies record</button>
+          </div>
     </div>
+    <main class="display-result" id="display-result">
+
+    </main>
   </body>
 </html>
