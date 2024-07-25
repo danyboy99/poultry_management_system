@@ -113,3 +113,10 @@ h6 {
 .p {
   color: black;
 }
+.delete_daily_production select {
+  width: 50%;
+  margin: 10px 25%;
+}
+.delete_daily_production label {
+  color: black;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/stylesheets/reportprint.css" />
+    <script src="/javascript/reports.js" defer></script>
+    <title>farm management</title>
+  </head>
+  <body>
+    <div id="printableSection">
+      <h2>supplies Report</h2>
+      <table>
+        <tr>
+          <th>date</th>
+          <th>supplier</th>
+          <th>feed type</th>
+          <th>feed unit</th>
+          <th>stock bf</th>
+          <th>price</th>
+          <th>quantity</th>
+          <th>amount</th>
+          <th>remark</th>
+          <th>stock cf</th>
+          <th>staff name</th>
+          <th>staff No</th>
+        </tr>
+        <% Supplies.forEach(supply =>{ %>
+        <tr>
+          <td><%= supply.date %></td>
+          <td><%= supply.supplier %></td>
+          <td><%= supply.feed_type %></td>
+          <td><%= supply.feed_unit %></td>
+          <td><%= supply.stock_bf %></td>
+          <td><%= supply.price %></td>
+          <td><%= supply.quantity %></td>
+          <td><%= supply.amount %></td>
+          <td><%= supply.remark %></td>
+          <td><%= supply.stock_cf %></td>
+          <td><%= supply.staff_name %></td>
+          <td><%= supply.staff_no %></td>
+        </tr>
+        <% })%>
+      </table>
+    </div>
+    <button id="printbtn">Print</button>
+  </body>
+</html>

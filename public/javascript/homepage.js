@@ -38,32 +38,32 @@ reportBtn.addEventListener("click", (e) => {
 
 deleteDailyProdBtn.addEventListener("click", (e) => {
   e.preventDefault();
-  deleteMedInput.style.display = "none";
-  deleteSalesInput.style.display = "none";
-  deleteSuppInput.style.display = "none";
+  if (deleteDailyProdInput.style.display === "block") {
+    deleteDailyProdInput.style.display = "none";
+  }
   deleteDailyProdInput.style.display = "block";
 });
 
-deleteMedBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  deleteDailyProdInput.style.display = "none";
-  deleteSalesInput.style.display = "none";
-  deleteSuppInput.style.display = "none";
-  deleteMedInput.style.display = "block";
-});
+// deleteMedBtn.addEventListener("click", (e) => {
+//   e.preventDefault();
+//   deleteDailyProdInput.style.display = "none";
+//   deleteSalesInput.style.display = "none";
+//   deleteSuppInput.style.display = "none";
+//   deleteMedInput.style.display = "block";
+// });
 
-deleteSalesBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  deleteMedInput.style.display = "none";
-  deleteDailyProdInput.style.display = "none";
-  deleteSuppInput.style.display = "none";
-  deleteSalesInput.style.display = "block";
-});
+// deleteSalesBtn.addEventListener("click", (e) => {
+//   e.preventDefault();
+//   deleteMedInput.style.display = "none";
+//   deleteDailyProdInput.style.display = "none";
+//   deleteSuppInput.style.display = "none";
+//   deleteSalesInput.style.display = "block";
+// });
 
-deleteSuppBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  deleteMedInput.style.display = "none";
-  deleteDailyProdInput.style.display = "none";
-  deleteSalesInput.style.display = "none";
-  deleteSuppInput.style.display = "block";
-});
+// deleteSuppBtn.addEventListener("click", (e) => {
+//   e.preventDefault();
+//   deleteMedInput.style.display = "none";
+//   deleteDailyProdInput.style.display = "none";
+//   deleteSalesInput.style.display = "none";
+//   deleteSuppInput.style.display = "block";
+// });

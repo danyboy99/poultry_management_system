@@ -14,31 +14,47 @@
     <title>farm management</title>
   </head>
   <body>
-    <nav>Farm Management</nav>
-    <div class="nonprintable">
-      <div class="card">
-        <label for="inputAddress" class="form-label">From</label>
-        <input
-          type="date"
-          class="form-control deleteinput"
-          name="date_from"
-          id="date_from"
-          placeholder="Date"
-          required
-        />
-        <label for="inputAddress" class="form-label">To</label>
-        <input
-          type="date"
-          class="form-control deleteinput"
-          name="date_to"
-          id="date_to"
-          placeholder="Date"
-          required
-        />
-        <button id="submit" class="btn btn-primary">submit</button>
-      </div>
+    <div id="printableSection">
+      <h2>daily production Report</h2>
+      <table>
+        <tr>
+          <th>date</th>
+          <th>pen</th>
+          <th>stock_code</th>
+          <th>mortality</th>
+          <th>feed_code</th>
+          <th>feed_unit</th>
+          <th>feed_qty</th>
+          <th>price</th>
+          <th>total amount</th>
+          <th>big Egg</th>
+          <th>unsorted eggs</th>
+          <th>small</th>
+          <th>total crates</th>
+          <th>egg pieces</th>
+          <th>prod percent</th>
+        </tr>
+        <% dailyproduction.forEach(record =>{ %>
+        <tr>
+          <td><%= record.date %></td>
+          <td><%= record.pen %></td>
+          <td><%= record.stock_code %></td>
+          <td><%= record.mortality %></td>
+          <td><%= record.feed_code %></td>
+          <td><%= record.feed_unit %></td>
+          <td><%= record.feed_qty %></td>
+          <td><%= record.price %></td>
+          <td><%= record.totalAmt %></td>
+          <td><%= record.big_Eggs %></td>
+          <td><%= record.unsorted_Eggs %></td>
+          <td><%= record.small %></td>
+          <td><%= record.total_crates %></td>
+          <td><%= record.egg_Pieces %></td>
+          <td><%= record.prod_percent %></td>
+        </tr>
+        <% })%>
+      </table>
     </div>
-    <div id="printableSection"></div>
     <button id="printbtn">Print</button>
   </body>
 </html>

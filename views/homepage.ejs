@@ -60,20 +60,21 @@
             <a href="/record/dailyproduction">create daily record</a>
             <a href="/record/medication">create medication record</a>
             <a href="/record/supplies">create supplies record</a>
-            <a href="/record/sales">create sales record</a>
+            <a href="/record/sales">create sales record</a> 
+            <button id="delete_daily_production_btn" class="delete_daily_production" >delete daily production</button>
         </div>
         <div id="report-menu" class="report-menu-display">
             <a href="/report/dailyproduction">daily record</a>
-            <a href="">medication record</a>
-            <a href="">supplies record</a>
-            <a href="">sales record</a>
+            <a href="/report/medication">medication record</a>
+            <a href="/report/supplies">supplies record</a>
+            <a href="/report/sales">sales record</a>
         </div>
         
     </main>
     <div class="delete_daily_production" id="delete_daily_production">
       <form action="/record/deletedailyproduction" method="POST">
           <label for="inputAddress" class="form-label"
-            >enter the date or the record you want to delete</label
+            >enter the date and pen of the record you want to delete</label
           >
           <input
             type="date"
@@ -83,55 +84,12 @@
             placeholder="date or the record you want to delete"
             required
           />
+            <select name="pen" class="form-select" id="inlineFormSelectPref">
+              <% pens.forEach(pen =>{ %> 
+                <option value="<%= pen %>"><%= pen %></option> 
+              <%}) %>
+            </select>
         <button type="submit" class="btn btn-primary">Delete dailyproduction record</button>
-      </form>
-    </div>
-    <div class="delete_medication" id="delete_medication">
-      <form action="/record/deletemedication" method="POST">
-          <label for="inputAddress" class="form-label"
-            >enter the date or the record you want to delete</label
-          >
-          <input
-            type="date"
-            class="form-control deleteinput"
-            name="date"
-            id="inputAddress"
-            placeholder="date or the record you want to delete"
-            required
-          />
-        <button type="submit" class="btn btn-primary">Delete medication record</button>
-      </form>
-    </div>
-    <div class="delete_sales" id="delete_sales">
-      <form action="/record/deletesales" method="POST">
-          <label for="inputAddress" class="form-label"
-            >enter the date or the record you want to delete</label
-          >
-          <input
-            type="date"
-            class="form-control deleteinput"
-            name="date"
-            id="inputAddress"
-            placeholder="date or the record you want to delete"
-            required
-          />
-        <button type="submit" class="btn btn-primary">Delete sales record</button>
-      </form>
-    </div>
-    <div class="delete_supplies" id="delete_supplies">
-      <form action="/record/deletesupplies" method="POST">
-          <label for="inputAddress" class="form-label"
-            >enter the date or the record you want to delete</label
-          >
-          <input
-            type="date"
-            class="form-control deleteinput"
-            name="date"
-            id="inputAddress"
-            placeholder="date or the record you want to delete"
-            required
-          />
-        <button type="submit" class="btn btn-primary">Delete supplies record</button>
       </form>
     </div>
   </body>

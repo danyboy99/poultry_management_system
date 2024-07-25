@@ -65,7 +65,8 @@ router.get(
   managementControll.findStaffByStaffNo
 );
 
-router.get("/homepage", isLoggedIn, (req, res) => {
+router.get("/homepage", isLoggedIn, async (req, res) => {
+  const pens = await getAllBirdPen();
   const user = req.user;
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
@@ -80,6 +81,7 @@ router.get("/homepage", isLoggedIn, (req, res) => {
     errMsg,
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
+    pens,
   });
 });
 router.get("/allbirdintake", managementControll.getAllBirdInTake);

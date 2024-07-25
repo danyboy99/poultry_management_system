@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/stylesheets/reportprint.css" />
+    <script src="/javascript/reports.js" defer></script>
+    <title>farm management</title>
+  </head>
+  <body>
+    <div id="printableSection">
+      <h2>medications Report</h2>
+      <table>
+        <tr>
+          <th>date</th>
+          <th>pen</th>
+          <th>stock_code</th>
+          <th>medication_desc</th>
+          <th>drug</th>
+          <th>supplier</th>
+          <th>quantity</th>
+          <th>price</th>
+          <th>amount</th>
+        </tr>
+        <% Medication.forEach(meds =>{ %>
+        <tr>
+          <td><%= meds.date %></td>
+          <td><%= meds.pen %></td>
+          <td><%= meds.stock_code %></td>
+          <td><%= meds.medication_desc %></td>
+          <td><%= meds.drug %></td>
+          <td><%= meds.supplier %></td>
+          <td><%= meds.quantity %></td>
+          <td><%= meds.price %></td>
+          <td><%= meds.amount %></td>
+        </tr>
+        <% })%>
+      </table>
+    </div>
+    <button id="printbtn">Print</button>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/stylesheets/reportprint.css" />
+    <script src="/javascript/reports.js" defer></script>
+    <title>farm management</title>
+  </head>
+  <body>
+    <div id="printableSection">
+      <h2>sales Report</h2>
+      <table>
+        <tr>
+          <th>date</th>
+          <th>customer</th>
+          <th>egg_size</th>
+          <th>price</th>
+          <th>no_of_crate</th>
+          <th>amount</th>
+          <th>remark</th>
+          <th>staff name</th>
+          <th>staff No</th>
+        </tr>
+        <% Sales.forEach(sales =>{ %>
+        <tr>
+          <td><%= sales.date %></td>
+          <td><%= sales.customer %></td>
+          <td><%= sales.egg_size %></td>
+          <td><%= sales.price %></td>
+          <td><%= sales.no_of_crate %></td>
+          <td><%= sales.amount %></td>
+          <td><%= sales.remark %></td>
+          <td><%= sales.staff_name %></td>
+          <td><%= sales.staff_no %></td>
+        </tr>
+        <% })%>
+      </table>
+    </div>
+    <button id="printbtn">Print</button>
+  </body>
+</html>
