@@ -31,28 +31,14 @@
         <div class="card">
             <h6> Medication  Record</h6>
             <form action="/record/medication" method="POST">
-                  <div class="col-10">
-                    <label for="inputAddress" class="form-label">Pen</label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      name="pen"
-                      id="inputAddress"
-                      placeholder="Pen"
-                      required
-                    />
-                  </div>
-                  <div class="col-10">
-                    <label for="inputAddress" class="form-label">stock code</label>
-                    <input
-                      type="number"
-                      class="form-control"
-                      name="stock_code"
-                      id="inputAddress"
-                      placeholder="Stock code"
-                      required
-                    />
-                  </div>
+              <div class="col-10">
+                <label for="inputAddress" class="form-label">pen</label>
+                <select name="pen" class="form-select" id="inlineFormSelectPref">
+                  <% pens.forEach(pen =>{ %> 
+                    <option value="<%= pen %>"><%= pen %></option> 
+                  <%}) %>
+                </select>
+            </div>
                   <div class="col-10">
                     <label for="inputAddress" class="form-label">medication disc</label>
                     <input

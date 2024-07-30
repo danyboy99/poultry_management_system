@@ -27,7 +27,8 @@ router.get("/sales", (req, res) => {
   });
 });
 
-router.get("/medication", (req, res) => {
+router.get("/medication", async (req, res) => {
+  const pens = await getAllBirdPen();
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   return res.render("medicationscreen", {
@@ -35,6 +36,7 @@ router.get("/medication", (req, res) => {
     errMsg,
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
+    pens,
   });
 });
 router.get("/dailyproduction", async (req, res) => {
@@ -51,6 +53,10 @@ router.get("/dailyproduction", async (req, res) => {
     pens,
   });
 });
+router.get(
+  "/alldeleteddailyproduct",
+  recordsController.getAllDeletedDailyProductionRecords
+);
 router.get("/allproductionrecord", recordsController.getAllProductionRecord);
 
 router.post("/dailyproduction", recordsController.createDailyProductionRecord);

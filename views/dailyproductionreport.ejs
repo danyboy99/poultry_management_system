@@ -14,9 +14,32 @@
     <title>farm management</title>
   </head>
   <body>
+    <div class="searchdiv" id="searchdiv">
+      <form action="">
+        <label for="inputAddress" class="form-label">From</label>
+        <input
+          type="date"
+          class="form-control"
+          name="from"
+          id="from"
+          placeholder="feed intake bag"
+          required
+        />
+        <label for="inputAddress" class="form-label">To</label>
+        <input
+          type="date"
+          class="form-control"
+          name="to"
+          id="to"
+          placeholder="feed intake bag"
+          required
+        />
+        <button class="btn btn-primary" id="submit">Find</button>
+      </form>
+    </div>
     <div id="printableSection">
       <h2>daily production Report</h2>
-      <table>
+      <table id="main-table">
         <tr>
           <th>date</th>
           <th>pen</th>
@@ -54,6 +77,7 @@
         </tr>
         <% })%>
       </table>
+      <table id="display-tr"></table>
     </div>
     <button id="printbtn">Print</button>
   </body>

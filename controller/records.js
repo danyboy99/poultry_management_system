@@ -6,6 +6,8 @@ const medicationRecord = require("../entries/medication-record");
 const dailyProductionRecord = require("../entries/daily-production-record");
 const feedDetails = require("../entries/feed-details");
 const feedType = require("../entries/feedtype");
+const birdPen = require("../entries/bird-pen");
+const deletedDailyRecord = require("../entries/deleted-daily-record");
 
 const createSuppliesRecord = async (req, res) => {
   let errMsg = [];
@@ -121,15 +123,10 @@ const createMedicationRecord = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
-    const {
-      pen,
-      stock_code,
-      medication_desc,
-      drug,
-      supplier,
-      quantity,
-      price,
-    } = req.body;
+    const { pen, medication_desc, drug, supplier, quantity, price } = req.body;
+    const birdPenRepo = databaseConnect.getRepository(birdPen);
+    const foundPen = await birdPenRepo.findOneBy({ name: pen });
+    const stock_code = foundPen.stock;
     const amount = price * quantity;
     const date = new Date();
     const createdMedication = await managementService.createMedicationRecord(
@@ -194,14 +191,17 @@ const createDailyProductionRecord = async (req, res) => {
       unit: feed_unit,
     });
     let price = foundFeedDetails.price;
-    const totalAmt = feed_qty * price;
-    const total_crates = big_Eggs + unsorted_Eggs + small;
+    const totalAmt = Number(feed_qty) * Number(price);
+    const total_crates =
+      Number(big_Eggs) + Number(unsorted_Eggs) + Number(small);
     let date = new Date();
     const prod_percent = () => {
       let result = 0;
-      let egg = total_crates * egg_price;
-      let rev = egg / totalAmt;
-      result = 100 / rev;
+      let sales = Number(total_crates) * Number(egg_price);
+      let profit = Number(sales) - Number(totalAmt);
+      let rev = profit / Number(totalAmt);
+      console.log("prod_per", egg, totalAmt);
+      result = rev * 100;
       return result;
     };
     // check if no of bag taken is up to no of bag in stock
@@ -287,14 +287,20 @@ const deleteDailyProduction = async (req, res) => {
   let successMsg = [];
   try {
     const { date, pen } = req.body;
+    const staff = req.user;
     const dailyProductionRecordRepo = databaseConnect.getRepository(
       dailyProductionRecord
     );
+    const foundRecord = await dailyProductionRecordRepo.findOneBy({
+      date: date,
+      pen: pen,
+    });
     const deletedRecord = await dailyProductionRecordRepo.delete({
       date: date,
       pen: pen,
     });
     if (deletedRecord.affected) {
+      await managementService.createDeletedDailyRecord(foundRecord, staff);
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
@@ -397,6 +403,17 @@ const deleteSalesRecord = async (req, res) => {
     return res.redirect("/management/homepage");
   }
 };
+const getAllDeletedDailyProductionRecords = async (req, res) => {
+  try {
+    const deletedDailyRecordRepo =
+      databaseConnect.getRepository(deletedDailyRecord);
+    const allRecords = await deletedDailyRecordRepo.find();
+    return res.json(allRecords);
+  } catch (err) {
+    console.log(err);
+    return res.json(err.message);
+  }
+};
 module.exports = {
   createSuppliesRecord,
   getAllSuppliesRecord,
@@ -410,4 +427,5 @@ module.exports = {
   deleteMedicationRecord,
   deleteSuppliesRecord,
   deleteSalesRecord,
+  getAllDeletedDailyProductionRecords,
 };

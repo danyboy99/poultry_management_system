@@ -3,15 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
     <link rel="stylesheet" href="/stylesheets/reportprint.css" />
-    <script src="/javascript/reports.js" defer></script>
+    <script src="/javascript/suppliesreport.js" defer></script>
     <title>farm management</title>
   </head>
   <body>
+    <div class="searchdiv" id="searchdiv">
+      <form action="">
+        <label for="inputAddress" class="form-label">From</label>
+        <input
+          type="date"
+          class="form-control"
+          name="from"
+          id="from"
+          placeholder="feed intake bag"
+          required
+        />
+        <label for="inputAddress" class="form-label">To</label>
+        <input
+          type="date"
+          class="form-control"
+          name="to"
+          id="to"
+          placeholder="feed intake bag"
+          required
+        />
+        <button class="btn btn-primary" id="submit">Find</button>
+      </form>
+    </div>
     <div id="printableSection">
       <h2>supplies Report</h2>
-      <table>
+      <table id="main-table">
         <tr>
+          <th>_id</th>
           <th>date</th>
           <th>supplier</th>
           <th>feed type</th>
@@ -27,6 +57,7 @@
         </tr>
         <% Supplies.forEach(supply =>{ %>
         <tr>
+          <td><%= supply.id %></td>
           <td><%= supply.date %></td>
           <td><%= supply.supplier %></td>
           <td><%= supply.feed_type %></td>
@@ -42,6 +73,7 @@
         </tr>
         <% })%>
       </table>
+      <table id="display-tr"></table>
     </div>
     <button id="printbtn">Print</button>
   </body>

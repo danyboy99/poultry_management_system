@@ -12,6 +12,7 @@ const argon = require("argon2");
 const feedtype = require("../entries/feedtype");
 const birdPen = require("../entries/bird-pen");
 const birdRemoved = require("../entries/bird-removed");
+const deletedDailyRecord = require("../entries/deleted-daily-record");
 
 const createStaff = async (
   staff_no,
@@ -181,14 +182,11 @@ const createDailyProductionRecord = async (
   prod_percent
 ) => {
   try {
-    console.log("get here 002", pen);
-
     const dailyProductionRecordRepo = databaseConnect.getRepository(
       dailyProductionRecord
     );
     const birdPenRepo = databaseConnect.getRepository(birdPen);
     const foundBirdPen = await birdPenRepo.findOneBy({ name: pen });
-    console.log("got here 003:", foundBirdPen);
     let stock_code = Number(foundBirdPen.stock) - Number(mortality);
     const createdDailyProductionRecord = dailyProductionRecordRepo.create({
       pen,
@@ -574,6 +572,63 @@ const updateFeedDetails = async (
     return err.message;
   }
 };
+const createDeletedDailyRecord = async (dailyproduction, staff) => {
+  try {
+    const deletedDailyRecordRepo =
+      databaseConnect.getRepository(deletedDailyRecord);
+    const createdDeletedDailyRecord = deletedDailyRecordRepo.create({
+      pen: dailyproduction.pen,
+      date: dailyproduction.date,
+      stock_code: dailyproduction.stock_code,
+      mortality: dailyproduction.mortality,
+      feed_code: dailyproduction.feed_code,
+      feed_unit: dailyproduction.feed_unit,
+      feed_qty: dailyproduction.feed_qty,
+      price: dailyproduction.price,
+      totalAmt: dailyproduction.totalAmt,
+      big_Eggs: dailyproduction.big_Eggs,
+      unsorted_Eggs: dailyproduction.unsorted_Eggs,
+      small: dailyproduction.small,
+      total_crates: dailyproduction.total_crates,
+      egg_Pieces: dailyproduction.egg_Pieces,
+      prod_percent: dailyproduction.prod_percent,
+      staff_that_delete: staff.name,
+      staff_that_delete_no: staff.staff_no,
+    });
+    const result = await deletedDailyRecordRepo.save(createdDeletedDailyRecord);
+
+    if (dailyproduction.mortality > 0) {
+      const birdPenRepo = databaseConnect.getRepository(birdPen);
+      const foundBirdPen = await birdPenRepo.findOneBy({
+        name: dailyproduction.pen,
+      });
+      let newStock =
+        Number(foundBirdPen.stock) + Number(dailyproduction.mortality);
+      let changes = {
+        stock: newStock,
+      };
+      birdPenRepo.merge(foundBirdPen, changes);
+      await birdPenRepo.save(foundBirdPen);
+    }
+    if (dailyproduction.feed_qty > 0) {
+      const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
+      const foundFeedDetails = await feedDetailsRepo.findOneBy({
+        code: dailyproduction.feed_code,
+        unit: dailyproduction.feed_unit,
+      });
+      let newStock =
+        Number(foundFeedDetails.stock) + Number(dailyproduction.feed_qty);
+      let changes = {
+        stock: newStock,
+      };
+      feedDetailsRepo.merge(foundFeedDetails, changes);
+      await feedDetailsRepo.save(foundFeedDetails);
+    }
+    return result;
+  } catch (err) {
+    throw new Error(err.message);
+  }
+};
 module.exports = {
   createStaff,
   createSupplier,
@@ -592,4 +647,5 @@ module.exports = {
   updateBirdPen,
   createBirdRemoved,
   updateFeedDetails,
+  createDeletedDailyRecord,
 };

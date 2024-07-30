@@ -12,7 +12,7 @@ const suppliesRecord = require("../entries/supplies-record");
 const feedType = require("../entries/feedtype");
 const birdPen = require("../entries/bird-pen");
 const birdRemove = require("../entries/bird-removed");
-
+const deletedDailyRecord = require("../entries/deleted-daily-record");
 const databaseConnect = new DataSource({
   type: "postgres",
   host: "localhost",
@@ -34,6 +34,7 @@ const databaseConnect = new DataSource({
     feedType,
     birdPen,
     birdRemove,
+    deletedDailyRecord,
   ],
 });
 
