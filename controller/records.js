@@ -198,9 +198,11 @@ const createDailyProductionRecord = async (req, res) => {
     const prod_percent = () => {
       let result = 0;
       let sales = Number(total_crates) * Number(egg_price);
+      console.log("sales:", sales);
       let profit = Number(sales) - Number(totalAmt);
+      console.log("profit:", profit);
       let rev = profit / Number(totalAmt);
-      console.log("prod_per", egg, totalAmt);
+      console.log("rev:", rev);
       result = rev * 100;
       return result;
     };
