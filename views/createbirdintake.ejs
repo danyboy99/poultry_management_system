@@ -3,13 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="/stylesheets/createcustomer.css" />
+    <link rel="stylesheet" href="/stylesheets/birdintake.css" />
     <title>Farm management</title>
   </head>
   <body> 
@@ -17,31 +11,27 @@
         <% if(hasErr){%>
             <div class="alert">
               <% errMsg.forEach(message =>{ %>
-              <p><%= message%></p>
+              <p class="error"><%= message%></p>
               <% })%>
             </div>
             <%}%>
             <% if(hasSuccess){%>
                 <div class="alert">
                   <% successMsg.forEach(message =>{ %>
-                  <p><%= message%></p>
+                  <p class="success"><%= message%></p>
                   <% })%>
                 </div>
                 <%}%>
-        <div class="card">
-            <h6>create bird intake record</h6>
+        
+            <h6 class="topic">create bird intake record</h6>
             <form action="/management/birdintake" method="POST">
-                <div class="row g-3">
                     <label for="inputAddress" class="form-label">bash-code</label>
-                    <div class="col">
                         <select name="type_select" class="form-select" id="inlineFormSelectPref">
                             <option value="L">L</option>
                             <option value="B">B</option>
                             <option value="C">C</option>
                             <option value="N">N</option>
                         </select>
-                    </div>
-                    <div class="col">
                         <input
                         type="number
                         "
@@ -51,25 +41,18 @@
                         placeholder="quantity"
                         required
                         /> 
-                    </div>
-                    <div class="col">
                         <select name="supplier_batch" class="form-select" id="inlineFormSelectPref">
                             <option value="CHI">CHI</option>
                             <option value="OBA">OBA</option>
                             <option value="ANC">ANC</option>
                             <option value="FSI">FSI</option>
                         </select>
-                    </div>
-                </div>
-                <div class="col-10">
                   <label for="inputAddress" class="form-label">type</label>
                   <select name="type" class="form-select" id="inlineFormSelectPref">
                     <% birdType.forEach(type =>{ %> 
                       <option value="<%= type %>"><%= type %></option> 
                     <%}) %>
                   </select>
-              </div>
-                  <div class="col-10">
                     <label for="inputAddress" class="form-label">date taken</label>
                     <input
                       type="date"
@@ -79,8 +62,6 @@
                       placeholder="date taken"
                       required
                     />
-                  </div>
-                  <div class="col-10">
                     <label for="inputAddress" class="form-label">stock(no of birds)</label>
                     <input
                       type="number"
@@ -90,8 +71,6 @@
                       placeholder="stock(no of bird)"
                       required
                     />
-                  </div>
-                  <div class="col-10">
                     <label for="inputAddress" class="form-label">supplier </label>
                     <select name="supplier" class="form-select" id="inlineFormSelectPref">
                         <option value="CHI">CHI</option>
@@ -99,16 +78,12 @@
                         <option value="ANC">ANC</option>
                         <option value="FSI">FSI</option>
                     </select>
-                </div>
-                <div class="col-10">
                   <label for="inputAddress" class="form-label">pen</label>
                   <select name="pen" class="form-select" id="inlineFormSelectPref">
                     <% pens.forEach(pen =>{ %> 
                       <option value="<%= pen %>"><%= pen %></option> 
                     <%}) %>
                   </select>
-              </div>
-                  <div class="col-10">
                     <label for="inputAddress" class="form-label">price</label>
                     <input
                       type="number"
@@ -118,17 +93,13 @@
                       placeholder="price"
                       required
                     />
-                  </div>
-                  <div class="col-10">
                     <label for="inputAddress" class="form-label">level </label>
                     <select name="level" class="form-select" id="inlineFormSelectPref">
                         <option value="DOC">DOC</option>
                         <option value="POC">POC</option>
                         <option value="POL">POL</option>
                     </select>
-                </div>
                   <button type="submit" class="btn btn-primary">create</button>
             </form>
-        </div>
   </body>
 </html>

@@ -9,53 +9,42 @@
       integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
       crossorigin="anonymous"
     />
+    <link rel="stylesheet" href="/stylesheets/mainindex.css" />
     <title>Farm_Product</title>
   </head>
   <body>
-    <header><h1>Farm_Product</h1></header>
+    <header><h1>Farm Product</h1></header>
     <main>
       <% if(hasErr){%>
       <div class="alert alert-danger">
         <% errMsg.forEach(message =>{ %>
-        <p><%= message%></p>
+        <p class="error"><%= message%></p>
         <% })%>
       </div>
       <%}%> <% if(hasSuccess){%>
       <div class="alert alert-success">
         <% successMsg.forEach(message =>{ %>
-        <p><%= message%></p>
+        <p class="success"><%= message%></p>
         <% })%>
       </div>
       <%}%>
-      <div class="card">
-        <form action="/management/login" method="POST">
-          <div class="col-10">
-            <label for="formGroupExampleInput2" class="form-label"
-              >Staff No</label
-            >
-            <input
-              type="text"
-              class="form-control"
-              name="staffno"
-              id="formGroupExampleInput2"
-              placeholder="staff No"
-            />
-          </div>
-          <div class="col-10">
-            <label for="formGroupExampleInput2" class="form-label"
-              >Password</label
-            >
-            <input
-              type="password"
-              class="form-control"
-              name="password"
-              id="formGroupExampleInput2"
-              placeholder="password"
-            />
-          </div>
-          <button type="submit" class="btn btn-primary">Login</button>
-        </form>
-      </div>
+      <form action="/management/login" method="POST">
+        <input
+          type="text"
+          class="form-control"
+          name="staffno"
+          id="formGroupExampleInput2"
+          placeholder="staff No"
+        />
+        <input
+          type="password"
+          class="form-control"
+          name="password"
+          id="formGroupExampleInput2"
+          placeholder="password"
+        />
+        <input type="submit" value="Login" />
+      </form>
     </main>
   </body>
 </html>

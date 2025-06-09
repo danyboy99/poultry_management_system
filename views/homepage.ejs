@@ -3,94 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
-      crossorigin="anonymous"
-    />
     <link rel="stylesheet" href="/stylesheets/index.css" />
     <script src="/javascript/homepage.js" defer></script>
     <title>Document</title>
   </head>
   <body>
-    <nav class="top_nav"><h4>Farm Management</h4><nav> 
+    <header><h4>Farm Management</h4></header>
     <main>
       <% if(hasErr){%>
-        <div class="alert alert-danger">
-          <% errMsg.forEach(message =>{ %>
-          <p><%= message%></p>
-          <% })%>
+      <div class="alert alert-danger">
+        <% errMsg.forEach(message =>{ %>
+        <p class="error"><%= message%></p>
+        <% })%>
+      </div>
+      <%}%> <% if(hasSuccess){%>
+      <div class="alert alert-success">
+        <% successMsg.forEach(message =>{ %>
+        <p class="success"><%= message%></p>
+        <% })%>
+      </div>
+      <%}%>
+      <h6 class="welcome note">welcome back <%= profile.name %></h6>
+      <div class="menu-container">
+        <button id="management-btn" class="btn">management</button>
+        <button id="record-btn" class="btn">Records</button>
+        <button id="report-btn" class="btn">Reports</button>
+      </div>
+      <div id="management-menu" class="management-menu-display">
+        <a href="/management/birdintake"> create birds intake</a>
+        <a href="/management/birdremoved"> create birds Removed</a>
+        <a href="/management/feedtype">create feed type</a>
+        <a href="/management/feeddetails">create/update feed details</a>
+        <a href="/management/birdpen">create bird Pen</a>
+        <% if(directorStatus){%>
+        <div class="manager-section">
+          <h6>for director</h6>
+          <a href="/management/createcustomer">create customer account</a>
+          <a href="/management/createsupplier">create supplier account</a>
+          <a href="/management/birdpen">create Bird pen</a>
+          <a href="/management/updatesupplier">update supplier account</a>
+          <a href="/management/updatecustomer">update customer account</a>
+          <a href="/management/createstaff">create staff account</a>
+          <a href="/management/updatestaff">update staff account</a>
+          <a href="/management/recorddetails"> check record details</a>
         </div>
         <%}%>
-        <% if(hasSuccess){%>
-            <div class="alert alert-success">
-              <% successMsg.forEach(message =>{ %>
-              <p><%= message%></p>
-              <% })%>
-            </div>
-            <%}%>
-        <h6>welcome back <%= profile.name %></h6>
-        <div class="menu-container">
-            <button id="management-btn" class="btn">management</button>
-            <button id="record-btn" class="btn">Records</button>
-            <button id="report-btn" class="btn">Reports</button>
-        </div> 
-        <div id="management-menu" class="management-menu-display">
-            <a href="/management/birdintake"> create birds intake</a>
-            <a href="/management/birdremoved"> create birds Removed</a>
-            <a href="/management/feedtype">create feed type</a> 
-            <a href="/management/feeddetails">create/update feed details</a>  
-            <a href="/management/birdpen">create bird Pen</a>
-            <% if(directorStatus){%> 
-            <div class="manager-section">
-                <h6>for director</h6>
-                <a href="/management/createcustomer">create customer account</a>
-                <a href="/management/createsupplier">create supplier account</a> 
-                <a href="/management/birdpen">create Bird pen</a>
-                <a href="/management/updatesupplier">update supplier account</a>
-                <a href="/management/updatecustomer">update customer account</a>
-            <a href="/management/createstaff">create staff account</a>
-            <a href="/management/updatestaff">update staff account</a> 
-            <a href="/management/recorddetails"> check record details</a>
-            </div>
-            <%}%>
-        </div>
-        <div id="record-menu" class="records-menu-display">
-            <a href="/record/dailyproduction">create daily record</a>
-            <a href="/record/medication">create medication record</a>
-            <a href="/record/supplies">create supplies record</a>
-            <a href="/record/sales">create sales record</a> 
-            <button id="delete_daily_production_btn" class="delete_daily_production" >delete daily production</button>
-        </div>
-        <div id="report-menu" class="report-menu-display">
-            <a href="/report/dailyproduction">daily record</a>
-            <a href="/report/medication">medication record</a>
-            <a href="/report/supplies">supplies record</a>
-            <a href="/report/sales">sales record</a>
-        </div>
-        
+      </div>
+      <div id="record-menu" class="records-menu-display">
+        <a href="/record/dailyproduction">create daily record</a>
+        <a href="/record/medication">create medication record</a>
+        <a href="/record/supplies">create supplies record</a>
+        <a href="/record/sales">create sales record</a>
+        <button
+          id="delete_daily_production_btn"
+          class="delete_daily_production"
+        >
+          delete daily production
+        </button>
+      </div>
+      <div id="report-menu" class="report-menu-display">
+        <a href="/report/dailyproduction">daily record</a>
+        <a href="/report/medication">medication record</a>
+        <a href="/report/supplies">supplies record</a>
+        <a href="/report/sales">sales record</a>
+      </div>
     </main>
-    <div class="delete_daily_production" id="delete_daily_production">
-      <form action="/record/deletedailyproduction" method="POST">
-          <label for="inputAddress" class="form-label"
-            >enter the date and pen of the record you want to delete</label
-          >
-          <input
-            type="date"
-            class="form-control deleteinput"
-            name="date"
-            id="inputAddress"
-            placeholder="date or the record you want to delete"
-            required
-          />
-            <select name="pen" class="form-select" id="inlineFormSelectPref">
-              <% pens.forEach(pen =>{ %> 
-                <option value="<%= pen %>"><%= pen %></option> 
-              <%}) %>
-            </select>
-        <button type="submit" class="btn btn-primary">Delete dailyproduction record</button>
-      </form>
-    </div>
   </body>
 </html>

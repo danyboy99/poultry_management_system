@@ -1,30 +1,38 @@
 const express = require("express");
 const dotenv = require("dotenv");
-const databaseConnect = require("./config/databaseconfig");
+//const databaseConnect = require("./config/databaseconfig");
 const managemantRoutes = require("./router/management");
 const recordRoutes = require("./router/records");
 const reportRoutes = require("./router/reports");
 const path = require("path");
 const session = require("express-session");
-const redisStore = require("connect-redis").default;
-const redis = require("ioredis");
+//const redisStore = require("connect-redis").default;
+//const redis = require("ioredis");
 const passport = require("./config/passport");
+const mongoose = require("mongoose");
 const flash = require("connect-flash");
+const mongoStore = require("connect-mongo"); // Import the connect-mongo module
 
 const app = express();
 
 // set up database
 
-// dotenv.config();
+dotenv.config();
+// connect to database
+let DB_URL = process.env.DB_url; // Changed to match your .env file
+mongoose
+  .connect(DB_URL)
+  .then(() => console.log("connected to mongoDB"))
+  .catch((err) => console.log(err.message));
 
-databaseConnect
-  .initialize()
-  .then(() => {
-    console.log(`connected to database successfuly!!`);
-  })
-  .catch((err) => {
-    throw new Error(err.message);
-  });
+// databaseConnect
+//   .initialize()
+//   .then(() => {
+//     console.log(`connected to database successfuly!!`);
+//   })
+//   .catch((err) => {
+//     throw new Error(err.message);
+//   });
 // json middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -33,13 +41,22 @@ app.set("view engine", "ejs");
 app.use(express.static(path.join(__dirname, "public")));
 
 //set up passport and session middleware
-const redisClient = new redis();
+// const redisClient = new redis();
+// app.use(
+//   session({
+//     store: new redisStore({ client: redisClient }),
+//     secret: "omotehinse",
+//     resave: false,
+//     saveUninitialized: false,
+//   })
+// );
 app.use(
   session({
-    store: new redisStore({ client: redisClient }),
-    secret: "omotehinse",
+    secret: process.env.SESSION_SECRET || "Danilosessionsecret",
     resave: false,
     saveUninitialized: false,
+    store: mongoStore.create({ mongoUrl: DB_URL }), // Make sure this uses the same variable
+    cookie: { maxAge: 180 * 60 * 1000 }, // 3 hours
   })
 );
 app.use(flash());

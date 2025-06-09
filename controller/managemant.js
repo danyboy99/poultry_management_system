@@ -1,13 +1,12 @@
-const databaseConnect = require("../config/databaseconfig");
 const managementService = require("../service/management");
-const staffEntry = require("../entries/staff");
-const supplierEntry = require("../entries/supplier");
-const customerEntry = require("../entries/customer");
-const birdIntake = require("../entries/bird-intake");
-const feedtype = require("../entries/feedtype");
-const feedDetails = require("../entries/feed-details");
-const birdPen = require("../entries/bird-pen");
-const birdRemoved = require("../entries/bird-removed");
+const Staff = require("../model/Staff");
+const Supplier = require("../model/Supplier");
+const Customer = require("../model/Customer");
+const BirdIntake = require("../model/BirdIntake");
+const FeedType = require("../model/FeedType");
+const FeedDetails = require("../model/FeedDetails");
+const BirdPen = require("../model/BirdPen");
+const BirdRemoved = require("../model/BirdRemoved");
 
 const createStaff = async (req, res) => {
   let errMsg = [];
@@ -53,8 +52,7 @@ const createStaff = async (req, res) => {
 const findStaffByStaffNo = async (req, res) => {
   try {
     const staffNo = req.params.staffno;
-    const staffRepo = databaseConnect.getRepository(staffEntry);
-    const foundStaff = await staffRepo.findOneBy({ staff_no: staffNo });
+    const foundStaff = await Staff.findOne({ staff_no: staffNo });
     if (!foundStaff) {
       return res.json("no staff found");
     }
@@ -66,8 +64,7 @@ const findStaffByStaffNo = async (req, res) => {
 };
 const getAllStaff = async (req, res) => {
   try {
-    const staffRepo = databaseConnect.getRepository(staffEntry);
-    const allStaff = await staffRepo.find();
+    const allStaff = await Staff.find();
     return res.json(allStaff);
   } catch (err) {
     console.log(err.message);
@@ -106,8 +103,7 @@ const createSupplier = async (req, res) => {
 };
 const getAllSupplier = async (req, res) => {
   try {
-    const supplierRepo = databaseConnect.getRepository(supplierEntry);
-    const allSupplier = await supplierRepo.find();
+    const allSupplier = await Supplier.find();
     return res.json(allSupplier);
   } catch (err) {
     console.log(err.message);
@@ -144,8 +140,7 @@ const createCustomer = async (req, res) => {
 };
 const getAllCustomer = async (req, res) => {
   try {
-    const customerRepo = databaseConnect.getRepository(customerEntry);
-    const allCustomer = await customerRepo.find();
+    const allCustomer = await Customer.find();
     return res.json(allCustomer);
   } catch (err) {
     console.log(err.message);
@@ -205,8 +200,7 @@ const createBirdIntake = async (req, res) => {
 };
 const getAllBirdInTake = async (req, res) => {
   try {
-    const birdIntakeRepo = databaseConnect.getRepository(birdIntake);
-    const allBirdIntakes = await birdIntakeRepo.find();
+    const allBirdIntakes = await BirdIntake.find();
     return res.json(allBirdIntakes);
   } catch (err) {
     console.log(err.message);
@@ -243,8 +237,7 @@ const createFeedTypes = async (req, res) => {
 };
 const getAllFeedType = async (req, res) => {
   try {
-    const feedTypeRepo = databaseConnect.getRepository(feedtype);
-    const allFeedType = await feedTypeRepo.find();
+    const allFeedType = await FeedType.find();
     return res.json(allFeedType);
   } catch (err) {
     console.log(err.message);
@@ -257,8 +250,7 @@ const createFeedDetails = async (req, res) => {
   try {
     const { code, stock, reorder_l, supplier, unit, price } = req.body;
     // check if details already exist for update
-    const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
-    const foundFeedDetails = await feedDetailsRepo.findOneBy({
+    const foundFeedDetails = await FeedDetails.findOne({
       code: code,
       unit: unit,
     });
@@ -312,8 +304,7 @@ const createFeedDetails = async (req, res) => {
 };
 const getAllFeedDetails = async (req, res) => {
   try {
-    const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
-    const allFeedDetails = await feedDetailsRepo.find();
+    const allFeedDetails = await FeedDetails.find();
     return res.json(allFeedDetails);
   } catch (err) {
     console.log(err.message);
@@ -436,8 +427,7 @@ const createBirdPen = async (req, res) => {
     const { code, name, stock, cage_capacity, batch } = req.body;
     const date = new Date();
     //check if pen code exist so we can update instead
-    const birdPenRepo = databaseConnect.getRepository(birdPen);
-    const foundBirdPen = await birdPenRepo.findOneBy({ code });
+    const foundBirdPen = await BirdPen.findOne({ code });
     if (foundBirdPen) {
       //if birdpen found update instead
       const updatedBirdPen = await managementService.updateBirdPen(
@@ -486,8 +476,7 @@ const createBirdPen = async (req, res) => {
 };
 const getAllBirdPen = async (req, res) => {
   try {
-    const birdPenRepo = databaseConnect.getRepository(birdPen);
-    const allBirdPen = await birdPenRepo.find();
+    const allBirdPen = await BirdPen.find();
     return res.json(allBirdPen);
   } catch (err) {
     console.log(err);
@@ -532,8 +521,7 @@ const createBirdRemoved = async (req, res) => {
 };
 const getAllBirdRemoved = async (req, res) => {
   try {
-    const birdRemovedRepo = databaseConnect.getRepository(birdRemoved);
-    const allBirdRemoved = await birdRemovedRepo.find();
+    const allBirdRemoved = await BirdRemoved.find();
     return res.json(allBirdRemoved);
   } catch (err) {
     console.log(err);

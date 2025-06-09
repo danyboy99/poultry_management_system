@@ -2,7 +2,7 @@ const express = require("express");
 const managementControll = require("../controller/managemant");
 const passport = require("passport");
 const { getAllBirdPen, getAllFeedCode } = require("../config/tools");
-const birdTypes = require("../entries/typeofbird");
+const birdTypes = require("../model/TypeOfBird");
 const router = express.Router();
 
 //protected route section

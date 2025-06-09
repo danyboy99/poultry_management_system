@@ -1,18 +1,14 @@
 const express = require("express");
 const reportController = require("../controller/report");
-const Supplies = require("../entries/supplies-record");
-const databaseConnect = require("../config/databaseconfig");
-const salesRecord = require("../entries/sales-record");
-const dailyProductionRecord = require("../entries/daily-production-record");
-const medicationRecord = require("../entries/medication-record");
+const SuppliesRecord = require("../model/SuppliesRecord");
+const SalesRecord = require("../model/SalesRecord");
+const DailyProductionRecord = require("../model/DailyProductionRecord");
+const MedicationRecord = require("../model/MedicationRecord");
 
 const router = express.Router();
 
 router.get("/dailyproduction", async (req, res) => {
-  const dailyproductionRecordRepo = databaseConnect.getRepository(
-    dailyProductionRecord
-  );
-  const allDailyProduction = await dailyproductionRecordRepo.find();
+  const allDailyProduction = await DailyProductionRecord.find();
 
   return res.render("dailyproductionreport", {
     dailyproduction: allDailyProduction,
@@ -20,23 +16,20 @@ router.get("/dailyproduction", async (req, res) => {
 });
 
 router.get("/supplies", async (req, res) => {
-  const suppliesRecordRepo = databaseConnect.getRepository(Supplies);
-  const allSuppliesReport = await suppliesRecordRepo.find();
+  const allSuppliesReport = await SuppliesRecord.find();
 
   return res.render("suppliesreport", {
     Supplies: allSuppliesReport,
   });
 });
 router.get("/sales", async (req, res) => {
-  const salesRecordRepo = databaseConnect.getRepository(salesRecord);
-  const allSalesRecord = await salesRecordRepo.find();
+  const allSalesRecord = await SalesRecord.find();
   return res.render("salesreport", {
     Sales: allSalesRecord,
   });
 });
 router.get("/medication", async (req, res) => {
-  const medicationRecordRepo = databaseConnect.getRepository(medicationRecord);
-  const allMedicationRecord = await medicationRecordRepo.find();
+  const allMedicationRecord = await MedicationRecord.find();
 
   return res.render("medicationreport", {
     Medication: allMedicationRecord,

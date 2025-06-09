@@ -1,8 +1,7 @@
 const passport = require("passport");
 const localStrategy = require("passport-local").Strategy;
 const argon = require("argon2");
-const databaseConnect = require("./databaseconfig");
-const Staff = require("../entries/staff");
+const Staff = require("../model/Staff");
 
 passport.use(
   "staff.login",
@@ -16,8 +15,7 @@ passport.use(
       let errMsg = [];
       let successMsg = [];
       try {
-        const staffRepo = databaseConnect.getRepository(Staff);
-        const foundStaff = await staffRepo.findOneBy({ staff_no: staffno });
+        const foundStaff = await Staff.findOne({ staff_no: staffno });
         if (!foundStaff) {
           let message = "no staff found with this staff_no";
           errMsg.push(message);
@@ -42,11 +40,10 @@ passport.use(
 );
 
 passport.serializeUser(function (user, done) {
-  done(null, user.id);
+  done(null, user._id);
 });
 passport.deserializeUser(async function (id, done) {
-  const staffRepo = databaseConnect.getRepository(Staff);
-  const foundStaff = await staffRepo.findOneBy({ id: id });
+  const foundStaff = await Staff.findById(id);
   return done(null, foundStaff);
 });
 

@@ -1,18 +1,17 @@
-const databaseConnect = require("../config/databaseconfig");
-const Staff = require("../entries/staff");
-const Supplier = require("../entries/supplier");
-const Customer = require("../entries/customer");
-const birdInTake = require("../entries/bird-intake");
-const feedDetails = require("../entries/feed-details");
-const dailyProductionRecord = require("../entries/daily-production-record");
-const medicationRecord = require("../entries/medication-record");
-const salesRecord = require("../entries/sales-record");
-const suppliesRecord = require("../entries/supplies-record");
+const Staff = require("../model/Staff");
+const Supplier = require("../model/Supplier");
+const Customer = require("../model/Customer");
+const BirdIntake = require("../model/BirdIntake");
+const FeedDetails = require("../model/FeedDetails");
+const DailyProductionRecord = require("../model/DailyProductionRecord");
+const MedicationRecord = require("../model/MedicationRecord");
+const SalesRecord = require("../model/SalesRecord");
+const SuppliesRecord = require("../model/SuppliesRecord");
 const argon = require("argon2");
-const feedtype = require("../entries/feedtype");
-const birdPen = require("../entries/bird-pen");
-const birdRemoved = require("../entries/bird-removed");
-const deletedDailyRecord = require("../entries/deleted-daily-record");
+const FeedType = require("../model/FeedType");
+const BirdPen = require("../model/BirdPen");
+const BirdRemoved = require("../model/BirdRemoved");
+const DeletedDailyRecord = require("../model/DeletedDailyRecord");
 
 const createStaff = async (
   staff_no,
@@ -25,11 +24,9 @@ const createStaff = async (
   password
 ) => {
   try {
-    const staffRepo = databaseConnect.getRepository(Staff);
-
     let hashPassword = await argon.hash(password);
 
-    const createdStaff = staffRepo.create({
+    const createdStaff = new Staff({
       staff_no,
       name,
       level,
@@ -40,12 +37,13 @@ const createStaff = async (
       password: hashPassword,
     });
 
-    const result = await staffRepo.save(createdStaff);
+    const result = await createdStaff.save();
     return result;
   } catch (err) {
     return err;
   }
 };
+
 const createSupplier = async (
   supplier_id,
   name,
@@ -55,8 +53,7 @@ const createSupplier = async (
   bank
 ) => {
   try {
-    const supplierRepo = databaseConnect.getRepository(Supplier);
-    const createdSupplier = supplierRepo.create({
+    const createdSupplier = new Supplier({
       supplier_id,
       name,
       address,
@@ -64,12 +61,13 @@ const createSupplier = async (
       account_no,
       bank,
     });
-    const result = await supplierRepo.save(createdSupplier);
+    const result = await createdSupplier.save();
     return result;
   } catch (err) {
     return err;
   }
 };
+
 const createCustomer = async (
   name,
   address,
@@ -78,9 +76,8 @@ const createCustomer = async (
   bank
 ) => {
   try {
-    const customerRepo = databaseConnect.getRepository(Customer);
     const customer_id = "cus" + Math.floor(Math.random() * 1000000000 + 1);
-    const createdCustomer = customerRepo.create({
+    const createdCustomer = new Customer({
       customer_id,
       name,
       address,
@@ -89,12 +86,13 @@ const createCustomer = async (
       bank,
     });
 
-    const result = await customerRepo.save(createdCustomer);
+    const result = await createdCustomer.save();
     return result;
   } catch (err) {
     return err;
   }
 };
+
 const createBirdIntake = async (
   batch_code,
   type,
@@ -109,8 +107,7 @@ const createBirdIntake = async (
   attenedant_staff_no
 ) => {
   try {
-    const birdIntakeRepo = databaseConnect.getRepository(birdInTake);
-    const createdBirdIntake = birdIntakeRepo.create({
+    const createdBirdIntake = new BirdIntake({
       batch_code,
       type,
       date_taken,
@@ -123,16 +120,16 @@ const createBirdIntake = async (
       attenedant_name,
       attenedant_staff_no,
     });
-    //add to stock in bed pen
-    const birdPenRepo = databaseConnect.getRepository(birdPen);
-    const foundPen = await birdPenRepo.findOneBy({ name: pen });
-    let newStock = Number(foundPen.stock) + Number(no_of_bird);
-    let changes = {
-      stock: newStock,
-    };
-    birdPenRepo.merge(foundPen, changes);
-    await birdPenRepo.save(foundPen);
-    const result = await birdIntakeRepo.save(createdBirdIntake);
+
+    //add to stock in bird pen
+    const foundPen = await BirdPen.findOne({ name: pen });
+    if (foundPen) {
+      let newStock = Number(foundPen.stock) + Number(no_of_bird);
+      foundPen.stock = newStock;
+      await foundPen.save();
+    }
+
+    const result = await createdBirdIntake.save();
     return result;
   } catch (err) {
     console.log(err);
@@ -149,8 +146,7 @@ const createFeedDetails = async (
   price
 ) => {
   try {
-    const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
-    const createdFeedDetails = feedDetailsRepo.create({
+    const createdFeedDetails = new FeedDetails({
       code,
       stock,
       reorder_L,
@@ -158,13 +154,14 @@ const createFeedDetails = async (
       unit,
       price,
     });
-    const result = await feedDetailsRepo.save(createdFeedDetails);
+    const result = await createdFeedDetails.save();
     return result;
   } catch (err) {
     console.log(err);
     return err;
   }
 };
+
 const createDailyProductionRecord = async (
   pen,
   date,
@@ -182,13 +179,10 @@ const createDailyProductionRecord = async (
   prod_percent
 ) => {
   try {
-    const dailyProductionRecordRepo = databaseConnect.getRepository(
-      dailyProductionRecord
-    );
-    const birdPenRepo = databaseConnect.getRepository(birdPen);
-    const foundBirdPen = await birdPenRepo.findOneBy({ name: pen });
+    const foundBirdPen = await BirdPen.findOne({ name: pen });
     let stock_code = Number(foundBirdPen.stock) - Number(mortality);
-    const createdDailyProductionRecord = dailyProductionRecordRepo.create({
+
+    const createdDailyProductionRecord = new DailyProductionRecord({
       pen,
       date,
       stock_code: stock_code,
@@ -206,31 +200,27 @@ const createDailyProductionRecord = async (
       prod_percent,
     });
 
-    const result = await dailyProductionRecordRepo.save(
-      createdDailyProductionRecord
-    );
+    const result = await createdDailyProductionRecord.save();
+
     if (mortality > 0) {
-      const birdPenRepo = databaseConnect.getRepository(birdPen);
-      const foundBirdPen = await birdPenRepo.findOneBy({ name: pen });
-      let newStock = Number(foundBirdPen.stock) - Number(mortality);
-      let changes = {
-        stock: newStock,
-      };
-      birdPenRepo.merge(foundBirdPen, changes);
-      await birdPenRepo.save(foundBirdPen);
+      const foundBirdPen = await BirdPen.findOne({ name: pen });
+      if (foundBirdPen) {
+        let newStock = Number(foundBirdPen.stock) - Number(mortality);
+        foundBirdPen.stock = newStock;
+        await foundBirdPen.save();
+      }
     }
+
     if (feed_qty > 0) {
-      const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
-      const foundFeedDetails = await feedDetailsRepo.findOneBy({
+      const foundFeedDetails = await FeedDetails.findOne({
         code: feed_code,
         unit: feed_unit,
       });
-      let newStock = Number(foundFeedDetails.stock) - Number(feed_qty);
-      let changes = {
-        stock: newStock,
-      };
-      feedDetailsRepo.merge(foundFeedDetails, changes);
-      await feedDetailsRepo.save(foundFeedDetails);
+      if (foundFeedDetails) {
+        let newStock = Number(foundFeedDetails.stock) - Number(feed_qty);
+        foundFeedDetails.stock = newStock;
+        await foundFeedDetails.save();
+      }
     }
     return result;
   } catch (err) {
@@ -238,6 +228,7 @@ const createDailyProductionRecord = async (
     return err;
   }
 };
+
 const createMedicationRecord = async (
   pen,
   date,
@@ -250,9 +241,7 @@ const createMedicationRecord = async (
   amount
 ) => {
   try {
-    const medicationRecordRepo =
-      databaseConnect.getRepository(medicationRecord);
-    const createdMedication = medicationRecordRepo.create({
+    const createdMedication = new MedicationRecord({
       pen,
       date,
       stock_code,
@@ -263,13 +252,14 @@ const createMedicationRecord = async (
       price,
       amount,
     });
-    const result = await medicationRecordRepo.save(createdMedication);
+    const result = await createdMedication.save();
     return result;
   } catch (err) {
     console.log(err);
     return err;
   }
 };
+
 const createSalesRecord = async (
   date,
   customer,
@@ -282,8 +272,7 @@ const createSalesRecord = async (
   staff_no
 ) => {
   try {
-    const salesRecordRepo = databaseConnect.getRepository(salesRecord);
-    const createdSales = salesRecordRepo.create({
+    const createdSales = new SalesRecord({
       date,
       customer,
       egg_size,
@@ -294,13 +283,14 @@ const createSalesRecord = async (
       staff_name,
       staff_no,
     });
-    const result = await salesRecordRepo.save(createdSales);
+    const result = await createdSales.save();
     return result;
   } catch (err) {
     console.log(err);
     return err;
   }
 };
+
 const createSuppliesRecord = async (
   date,
   supplier,
@@ -316,8 +306,7 @@ const createSuppliesRecord = async (
   staff_no
 ) => {
   try {
-    const suppliesRecordRepo = databaseConnect.getRepository(suppliesRecord);
-    const createdSupplies = suppliesRecordRepo.create({
+    const createdSupplies = new SuppliesRecord({
       date,
       supplier,
       feed_type,
@@ -331,40 +320,40 @@ const createSuppliesRecord = async (
       staff_name,
       staff_no,
     });
-    const result = await suppliesRecordRepo.save(createdSupplies);
+    const result = await createdSupplies.save();
+
     // increase the stock in feed details record
-    const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
-    const foundFeedDetails = await feedDetailsRepo.findOneBy({
+    const foundFeedDetails = await FeedDetails.findOne({
       code: feed_type,
       unit: feed_unit,
     });
-    let newStock = Number(foundFeedDetails.stock) + Number(quantity);
-    let changes = {
-      stock: newStock,
-    };
-    feedDetailsRepo.merge(foundFeedDetails, changes);
-    await feedDetailsRepo.save(foundFeedDetails);
+    if (foundFeedDetails) {
+      let newStock = Number(foundFeedDetails.stock) + Number(quantity);
+      foundFeedDetails.stock = newStock;
+      await foundFeedDetails.save();
+    }
     return result;
   } catch (err) {
     console.log(err);
     return err;
   }
 };
+
 const createFeedType = async (code, type, Disc) => {
   try {
-    const feedTypeRepo = databaseConnect.getRepository(feedtype);
-    const createdFeedType = feedTypeRepo.create({
+    const createdFeedType = new FeedType({
       code,
       type,
       Disc,
     });
-    const result = await feedTypeRepo.save(createdFeedType);
+    const result = await createdFeedType.save();
     return result;
   } catch (err) {
     console.log(err);
     return err;
   }
 };
+
 const updateCustomer = async (
   oldname,
   name,
@@ -374,18 +363,14 @@ const updateCustomer = async (
   bank
 ) => {
   try {
-    const customerRepo = databaseConnect.getRepository(Customer);
-    const foundCustomer = await customerRepo.findOneBy({ name: oldname });
-    let changes = {
-      name,
-      address,
-      account_balance,
-      account_no,
-      bank,
-    };
+    const foundCustomer = await Customer.findOne({ name: oldname });
     if (foundCustomer) {
-      customerRepo.merge(foundCustomer, changes);
-      const result = customerRepo.save(foundCustomer);
+      foundCustomer.name = name;
+      foundCustomer.address = address;
+      foundCustomer.account_balance = account_balance;
+      foundCustomer.account_no = account_no;
+      foundCustomer.bank = bank;
+      const result = await foundCustomer.save();
       return result;
     } else {
       return {
@@ -398,6 +383,7 @@ const updateCustomer = async (
     return err;
   }
 };
+
 const updateSupplier = async (
   supplier_id,
   name,
@@ -407,18 +393,14 @@ const updateSupplier = async (
   bank
 ) => {
   try {
-    const supplierRepo = databaseConnect.getRepository(Supplier);
-    const foundSupplier = await supplierRepo.findOneBy({ supplier_id });
-    let changes = {
-      name,
-      address,
-      account_balance,
-      account_no,
-      bank,
-    };
+    const foundSupplier = await Supplier.findOne({ supplier_id });
     if (foundSupplier) {
-      supplierRepo.merge(foundSupplier, changes);
-      const result = await supplierRepo.save(foundSupplier);
+      foundSupplier.name = name;
+      foundSupplier.address = address;
+      foundSupplier.account_balance = account_balance;
+      foundSupplier.account_no = account_no;
+      foundSupplier.bank = bank;
+      const result = await foundSupplier.save();
       return result;
     } else {
       return {
@@ -431,6 +413,7 @@ const updateSupplier = async (
     return err;
   }
 };
+
 const updateStaff = async (
   staff_no,
   name,
@@ -441,19 +424,15 @@ const updateStaff = async (
   guarantor
 ) => {
   try {
-    const staffRepo = databaseConnect.getRepository(Staff);
-    const foundStaff = await staffRepo.findOneBy({ staff_no });
-    let changes = {
-      name,
-      level,
-      address,
-      account_no,
-      bank,
-      guarantor,
-    };
+    const foundStaff = await Staff.findOne({ staff_no });
     if (foundStaff) {
-      staffRepo.merge(foundStaff, changes);
-      const result = await staffRepo.save(foundStaff);
+      foundStaff.name = name;
+      foundStaff.level = level;
+      foundStaff.address = address;
+      foundStaff.account_no = account_no;
+      foundStaff.bank = bank;
+      foundStaff.guarantor = guarantor;
+      const result = await foundStaff.save();
       return result;
     } else {
       return {
@@ -466,10 +445,10 @@ const updateStaff = async (
     return err;
   }
 };
+
 const createBirdPen = async (code, name, date, stock, cage_capacity, batch) => {
   try {
-    const birdPenRepo = databaseConnect.getRepository(birdPen);
-    const createdBirdPen = birdPenRepo.create({
+    const createdBirdPen = new BirdPen({
       code,
       name,
       date,
@@ -477,33 +456,31 @@ const createBirdPen = async (code, name, date, stock, cage_capacity, batch) => {
       cage_capacity,
       batch,
     });
-    const result = await birdPenRepo.save(createdBirdPen);
+    const result = await createdBirdPen.save();
     return result;
   } catch (err) {
     console.log(err);
     return err.message;
   }
 };
+
 const updateBirdPen = async (code, cage_capacity, stock, batch) => {
   try {
-    const birdPenRepo = databaseConnect.getRepository(birdPen);
-    const foundBirdPen = await birdPenRepo.findOneBy({ code });
+    const foundBirdPen = await BirdPen.findOne({ code });
     if (!foundBirdPen) {
       return "no birdpen found with this code";
     }
-    let changes = {
-      cage_capacity,
-      stock,
-      batch,
-    };
-    birdPenRepo.merge(foundBirdPen, changes);
-    const result = await birdPenRepo.save(foundBirdPen);
+    foundBirdPen.cage_capacity = cage_capacity;
+    foundBirdPen.stock = stock;
+    foundBirdPen.batch = batch;
+    const result = await foundBirdPen.save();
     return result;
   } catch (err) {
     console.log(err);
     return err.message;
   }
 };
+
 const createBirdRemoved = async (
   batch_code,
   type,
@@ -515,8 +492,7 @@ const createBirdRemoved = async (
   attenedant_staff_no
 ) => {
   try {
-    const birdRemovedRepo = databaseConnect.getRepository(birdRemoved);
-    const createdBirdRemoved = birdRemovedRepo.create({
+    const createdBirdRemoved = new BirdRemoved({
       batch_code,
       type,
       date_taken,
@@ -526,24 +502,23 @@ const createBirdRemoved = async (
       attenedant_name,
       attenedant_staff_no,
     });
-    const result = await birdRemovedRepo.save(createdBirdRemoved);
-    //deduct from the inputed pen in birdpen records
-    const birdPenRepo = databaseConnect.getRepository(birdPen);
-    const foundBirdPen = await birdPenRepo.findOneBy({ name: pen });
-    console.log("found pen:", foundBirdPen);
-    let newStock = Number(foundBirdPen.stock) - Number(no_of_bird);
-    let changes = {
-      stock: newStock,
-    };
-    console.log("changes:", changes);
-    const updatedBirdPen = birdPenRepo.merge(foundBirdPen, changes);
-    await birdPenRepo.save(foundBirdPen);
+
+    //remove from stock in bird pen
+    const foundPen = await BirdPen.findOne({ name: pen });
+    if (foundPen) {
+      let newStock = Number(foundPen.stock) - Number(no_of_bird);
+      foundPen.stock = newStock;
+      await foundPen.save();
+    }
+
+    const result = await createdBirdRemoved.save();
     return result;
   } catch (err) {
     console.log(err);
     return err.message;
   }
 };
+
 const updateFeedDetails = async (
   code,
   unit,
@@ -553,30 +528,25 @@ const updateFeedDetails = async (
   price
 ) => {
   try {
-    const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
-    const foundFeedDetails = await feedDetailsRepo.findOneBy({
-      code: code,
-      unit: unit,
-    });
-    let changes = {
-      stock: stock,
-      reorder_l,
-      supplier,
-      price,
-    };
-    feedDetailsRepo.merge(foundFeedDetails, changes);
-    const result = await feedDetailsRepo.save(foundFeedDetails);
+    const foundFeedDetails = await FeedDetails.findOne({ code, unit });
+    if (!foundFeedDetails) {
+      return "no feed details found with this code and unit";
+    }
+    foundFeedDetails.stock = stock;
+    foundFeedDetails.reorder_L = reorder_l;
+    foundFeedDetails.supplier = supplier;
+    foundFeedDetails.price = price;
+    const result = await foundFeedDetails.save();
     return result;
   } catch (err) {
     console.log(err);
     return err.message;
   }
 };
+
 const createDeletedDailyRecord = async (dailyproduction, staff) => {
   try {
-    const deletedDailyRecordRepo =
-      databaseConnect.getRepository(deletedDailyRecord);
-    const createdDeletedDailyRecord = deletedDailyRecordRepo.create({
+    const createdDeletedDailyRecord = new DeletedDailyRecord({
       pen: dailyproduction.pen,
       date: dailyproduction.date,
       stock_code: dailyproduction.stock_code,
@@ -595,40 +565,14 @@ const createDeletedDailyRecord = async (dailyproduction, staff) => {
       staff_that_delete: staff.name,
       staff_that_delete_no: staff.staff_no,
     });
-    const result = await deletedDailyRecordRepo.save(createdDeletedDailyRecord);
-
-    if (dailyproduction.mortality > 0) {
-      const birdPenRepo = databaseConnect.getRepository(birdPen);
-      const foundBirdPen = await birdPenRepo.findOneBy({
-        name: dailyproduction.pen,
-      });
-      let newStock =
-        Number(foundBirdPen.stock) + Number(dailyproduction.mortality);
-      let changes = {
-        stock: newStock,
-      };
-      birdPenRepo.merge(foundBirdPen, changes);
-      await birdPenRepo.save(foundBirdPen);
-    }
-    if (dailyproduction.feed_qty > 0) {
-      const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
-      const foundFeedDetails = await feedDetailsRepo.findOneBy({
-        code: dailyproduction.feed_code,
-        unit: dailyproduction.feed_unit,
-      });
-      let newStock =
-        Number(foundFeedDetails.stock) + Number(dailyproduction.feed_qty);
-      let changes = {
-        stock: newStock,
-      };
-      feedDetailsRepo.merge(foundFeedDetails, changes);
-      await feedDetailsRepo.save(foundFeedDetails);
-    }
+    const result = await createdDeletedDailyRecord.save();
     return result;
   } catch (err) {
-    throw new Error(err.message);
+    console.log(err);
+    return err.message;
   }
 };
+
 module.exports = {
   createStaff,
   createSupplier,

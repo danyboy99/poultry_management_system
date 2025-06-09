@@ -1,12 +1,9 @@
-const databaseConnect = require("./databaseconfig");
-const feedType = require("../entries/feedtype");
-const birdPen = require("../entries/bird-pen");
-const feedtype = require("../entries/feedtype");
+const FeedType = require("../model/FeedType");
+const BirdPen = require("../model/BirdPen");
 
 const getAllFeedType = async () => {
   try {
-    const feedTypeRepo = databaseConnect.getRepository(feedType);
-    const foundFeedType = await feedTypeRepo.find();
+    const foundFeedType = await FeedType.find();
     let result = [];
     foundFeedType.forEach((feed) => {
       result.push(feed.type);
@@ -16,10 +13,10 @@ const getAllFeedType = async () => {
     throw new Error(err.message);
   }
 };
+
 const getAllBirdPen = async () => {
   try {
-    const birdPenRepo = databaseConnect.getRepository(birdPen);
-    const foundPen = await birdPenRepo.find();
+    const foundPen = await BirdPen.find();
     let result = [];
     foundPen.forEach((pen) => {
       result.push(pen.name);
@@ -29,10 +26,10 @@ const getAllBirdPen = async () => {
     throw new Error(err);
   }
 };
+
 const getAllFeedCode = async () => {
   try {
-    const feedTypeRepo = databaseConnect.getRepository(feedtype);
-    const foundFeedType = await feedTypeRepo.find();
+    const foundFeedType = await FeedType.find();
     let result = [];
     foundFeedType.forEach((feed) => {
       result.push(feed.code);

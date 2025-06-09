@@ -1,13 +1,12 @@
 const managementService = require("../service/management");
-const databaseConnect = require("../config/databaseconfig");
-const suppliesRecord = require("../entries/supplies-record");
-const salesRecord = require("../entries/sales-record");
-const medicationRecord = require("../entries/medication-record");
-const dailyProductionRecord = require("../entries/daily-production-record");
-const feedDetails = require("../entries/feed-details");
-const feedType = require("../entries/feedtype");
-const birdPen = require("../entries/bird-pen");
-const deletedDailyRecord = require("../entries/deleted-daily-record");
+const SuppliesRecord = require("../model/SuppliesRecord");
+const SalesRecord = require("../model/SalesRecord");
+const MedicationRecord = require("../model/MedicationRecord");
+const DailyProductionRecord = require("../model/DailyProductionRecord");
+const FeedDetails = require("../model/FeedDetails");
+const FeedType = require("../model/FeedType");
+const BirdPen = require("../model/BirdPen");
+const DeletedDailyRecord = require("../model/DeletedDailyRecord");
 
 const createSuppliesRecord = async (req, res) => {
   let errMsg = [];
@@ -17,8 +16,7 @@ const createSuppliesRecord = async (req, res) => {
     const user = req.user;
     const amount = price * quantity;
     let date = new Date();
-    const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
-    const foundFeedDetails = await feedDetailsRepo.findOneBy({
+    const foundFeedDetails = await FeedDetails.findOne({
       code: feedtype,
       unit: feed_unit,
     });
@@ -62,16 +60,17 @@ const createSuppliesRecord = async (req, res) => {
     return res.redirect("/record/supplies");
   }
 };
+
 const getAllSuppliesRecord = async (req, res) => {
   try {
-    const suppliesRecordRepo = databaseConnect.getRepository(suppliesRecord);
-    const allSupplies = await suppliesRecordRepo.find();
+    const allSupplies = await SuppliesRecord.find();
     return res.json(allSupplies);
   } catch (err) {
     console.log(err);
     return res.json(err);
   }
 };
+
 const createSalesRecord = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
@@ -109,23 +108,23 @@ const createSalesRecord = async (req, res) => {
     return res.redirect("/record/sales");
   }
 };
+
 const getAllSalesRecord = async (req, res) => {
   try {
-    const salesRecordRepo = databaseConnect.getRepository(salesRecord);
-    const allSalesRecord = await salesRecordRepo.find();
+    const allSalesRecord = await SalesRecord.find();
     return res.json(allSalesRecord);
   } catch (err) {
     console.log(err);
     return err.message;
   }
 };
+
 const createMedicationRecord = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
     const { pen, medication_desc, drug, supplier, quantity, price } = req.body;
-    const birdPenRepo = databaseConnect.getRepository(birdPen);
-    const foundPen = await birdPenRepo.findOneBy({ name: pen });
+    const foundPen = await BirdPen.findOne({ name: pen });
     const stock_code = foundPen.stock;
     const amount = price * quantity;
     const date = new Date();
@@ -158,17 +157,17 @@ const createMedicationRecord = async (req, res) => {
     return res.redirect("/record/medication");
   }
 };
+
 const getAllMedicationRecord = async (req, res) => {
   try {
-    const medicationRecordRepo =
-      databaseConnect.getRepository(medicationRecord);
-    const allMedicationRecord = await medicationRecordRepo.find();
+    const allMedicationRecord = await MedicationRecord.find();
     return res.json(allMedicationRecord);
   } catch (err) {
     console.log(err);
     return res.json(err.message);
   }
 };
+
 const createDailyProductionRecord = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
@@ -185,8 +184,7 @@ const createDailyProductionRecord = async (req, res) => {
       egg_Pieces,
       egg_price,
     } = req.body;
-    const feedDetailsRepo = databaseConnect.getRepository(feedDetails);
-    const foundFeedDetails = await feedDetailsRepo.findOneBy({
+    const foundFeedDetails = await FeedDetails.findOne({
       code: feed_code,
       unit: feed_unit,
     });
@@ -195,16 +193,68 @@ const createDailyProductionRecord = async (req, res) => {
     const total_crates =
       Number(big_Eggs) + Number(unsorted_Eggs) + Number(small);
     let date = new Date();
-    const prod_percent = () => {
-      let result = 0;
-      let sales = Number(total_crates) * Number(egg_price);
-      console.log("sales:", sales);
-      let profit = Number(sales) - Number(totalAmt);
-      console.log("profit:", profit);
-      let rev = profit / Number(totalAmt);
-      console.log("rev:", rev);
-      result = rev * 100;
-      return result;
+    // Get current bird stock to calculate production percentage
+    const foundBirdPen = await BirdPen.findOne({ name: pen });
+    if (!foundBirdPen) {
+      let message = "no bird pen found with this name";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/record/dailyproduction");
+    }
+
+    /**
+     * Calculate Production Percentage for Poultry Farm
+     *
+     * Production Percentage = (Total Eggs Produced / Total Birds) × 100
+     *
+     * This metric shows what percentage of the flock produced eggs on a given day.
+     * - Good production: 70-85% for layers
+     * - Excellent production: 85-95% for layers
+     * - Peak production: 90-95% for layers in their prime
+     *
+     * Note: The calculation uses birds at start of day (before mortality)
+     * since those birds had the opportunity to lay eggs.
+     */
+    const calculateProductionPercentage = () => {
+      // Current live birds (before accounting for today's mortality)
+      const initialBirds = Number(foundBirdPen.stock);
+
+      // Total eggs produced (in pieces, assuming 30 eggs per crate)
+      const eggsPerCrate = 30; // Standard assumption, you can adjust this
+      const totalEggsProduced =
+        Number(total_crates) * eggsPerCrate + Number(egg_Pieces);
+
+      console.log("Production Calculation:");
+      console.log("- Birds in pen at start of day:", initialBirds);
+      console.log("- Mortality today:", mortality);
+      console.log("- Total crates produced:", total_crates);
+      console.log("- Additional egg pieces:", egg_Pieces);
+      console.log("- Total eggs produced:", totalEggsProduced);
+
+      // Production percentage = (Total Eggs Produced / Initial Birds) × 100
+      // This shows what percentage of the flock produced eggs today
+      if (initialBirds <= 0) {
+        console.log("- No birds in pen, production percentage: 0%");
+        return 0; // Avoid division by zero
+      }
+
+      const productionPercentage = (totalEggsProduced / initialBirds) * 100;
+
+      // For layers, production can sometimes exceed 100% due to double-yolk eggs
+      // or if some birds lay more than once, but we'll cap at reasonable limits
+      const finalPercentage = Math.min(productionPercentage, 120); // Allow up to 120%
+
+      console.log(
+        "- Raw production percentage:",
+        productionPercentage.toFixed(2) + "%"
+      );
+      console.log(
+        "- Final production percentage:",
+        finalPercentage.toFixed(2) + "%"
+      );
+
+      // Round to 2 decimal places
+      return Math.round(finalPercentage * 100) / 100;
     };
     // check if no of bag taken is up to no of bag in stock
     if (!foundFeedDetails.code) {
@@ -222,10 +272,7 @@ const createDailyProductionRecord = async (req, res) => {
       return res.redirect("/record/dailyproduction");
     }
     //check if todays record already exist
-    const dailyproductionRecordRepo = databaseConnect.getRepository(
-      dailyProductionRecord
-    );
-    const foundRecord = await dailyproductionRecordRepo.findOneBy({
+    const foundRecord = await DailyProductionRecord.findOne({
       date: date,
       pen: pen,
     });
@@ -252,7 +299,7 @@ const createDailyProductionRecord = async (req, res) => {
         small,
         total_crates,
         egg_Pieces,
-        prod_percent()
+        calculateProductionPercentage()
       );
     if (createdDailyProductionRecord.date) {
       let message = "daily production record  created successfuly";
@@ -272,36 +319,32 @@ const createDailyProductionRecord = async (req, res) => {
     return res.redirect("/record/dailyproduction");
   }
 };
+
 const getAllProductionRecord = async (req, res) => {
   try {
-    const dailyProductionRecordRepo = databaseConnect.getRepository(
-      dailyProductionRecord
-    );
-    const AllProductionRecord = await dailyProductionRecordRepo.find();
+    const AllProductionRecord = await DailyProductionRecord.find();
     return res.json(AllProductionRecord);
   } catch (err) {
     console.log(err);
     return res.json(err.message);
   }
 };
+
 const deleteDailyProduction = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
     const { date, pen } = req.body;
     const staff = req.user;
-    const dailyProductionRecordRepo = databaseConnect.getRepository(
-      dailyProductionRecord
-    );
-    const foundRecord = await dailyProductionRecordRepo.findOneBy({
+    const foundRecord = await DailyProductionRecord.findOne({
       date: date,
       pen: pen,
     });
-    const deletedRecord = await dailyProductionRecordRepo.delete({
+    const deletedRecord = await DailyProductionRecord.deleteOne({
       date: date,
       pen: pen,
     });
-    if (deletedRecord.affected) {
+    if (deletedRecord.deletedCount > 0) {
       await managementService.createDeletedDailyRecord(foundRecord, staff);
       let message = "record deleted successfuly !!";
       successMsg.push(message);
@@ -320,18 +363,17 @@ const deleteDailyProduction = async (req, res) => {
     return res.redirect("/management/homepage");
   }
 };
+
 const deleteMedicationRecord = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
     const { date, pen } = req.body;
-    const medicationRecordRepo =
-      databaseConnect.getRepository(medicationRecord);
-    const deletedRecord = await medicationRecordRepo.delete({
+    const deletedRecord = await MedicationRecord.deleteOne({
       date: date,
       pen: pen,
     });
-    if (deletedRecord.affected) {
+    if (deletedRecord.deletedCount > 0) {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
@@ -349,17 +391,17 @@ const deleteMedicationRecord = async (req, res) => {
     return res.redirect("/management/homepage");
   }
 };
+
 const deleteSuppliesRecord = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
     const { date, pen } = req.body;
-    const suppliesRecordRepo = databaseConnect.getRepository(suppliesRecord);
-    const deletedRecord = await suppliesRecordRepo.delete({
+    const deletedRecord = await SuppliesRecord.deleteOne({
       date: date,
       pen: pen,
     });
-    if (deletedRecord.affected) {
+    if (deletedRecord.deletedCount > 0) {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
@@ -377,17 +419,17 @@ const deleteSuppliesRecord = async (req, res) => {
     return res.redirect("/management/homepage");
   }
 };
+
 const deleteSalesRecord = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
     const { date, pen } = req.body;
-    const salesRecordRepo = databaseConnect.getRepository(salesRecord);
-    const deletedRecord = await salesRecordRepo.delete({
+    const deletedRecord = await SalesRecord.deleteOne({
       date: date,
       pen: pen,
     });
-    if (deletedRecord.affected) {
+    if (deletedRecord.deletedCount > 0) {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
@@ -405,17 +447,17 @@ const deleteSalesRecord = async (req, res) => {
     return res.redirect("/management/homepage");
   }
 };
+
 const getAllDeletedDailyProductionRecords = async (req, res) => {
   try {
-    const deletedDailyRecordRepo =
-      databaseConnect.getRepository(deletedDailyRecord);
-    const allRecords = await deletedDailyRecordRepo.find();
+    const allRecords = await DeletedDailyRecord.find();
     return res.json(allRecords);
   } catch (err) {
     console.log(err);
     return res.json(err.message);
   }
 };
+
 module.exports = {
   createSuppliesRecord,
   getAllSuppliesRecord,
