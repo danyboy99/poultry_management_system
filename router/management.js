@@ -185,6 +185,111 @@ router.post("/createcustomer", managementControll.createCustomer);
 
 router.get("/getallcustomer", managementControll.getAllCustomer);
 
+// View/Check routes for management items
+router.get("/check-birdintake", isLoggedIn, (req, res) => {
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("check-birdintake", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+  });
+});
+
+router.get("/check-birdremoved", isLoggedIn, (req, res) => {
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("check-birdremoved", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+  });
+});
+
+router.get("/check-feedtype", isLoggedIn, (req, res) => {
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("check-feedtype", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+  });
+});
+
+router.get("/check-feeddetails", isLoggedIn, (req, res) => {
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("check-feeddetails", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+  });
+});
+
+router.get("/check-birdpen", isLoggedIn, (req, res) => {
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("check-birdpen", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+  });
+});
+
+// Director-only check routes
+router.get("/check-customers", isLoggedIn, (req, res) => {
+  const user = req.user;
+  if (user.level !== "director") {
+    req.flash("error", ["Access denied. Director level required."]);
+    return res.redirect("/management/homepage");
+  }
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("check-customers", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+  });
+});
+
+router.get("/check-suppliers", isLoggedIn, (req, res) => {
+  const user = req.user;
+  if (user.level !== "director") {
+    req.flash("error", ["Access denied. Director level required."]);
+    return res.redirect("/management/homepage");
+  }
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("check-suppliers", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+  });
+});
+
+router.get("/check-staff", isLoggedIn, (req, res) => {
+  const user = req.user;
+  if (user.level !== "director") {
+    req.flash("error", ["Access denied. Director level required."]);
+    return res.redirect("/management/homepage");
+  }
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("check-staff", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+  });
+});
+
 //unprotected route
 
 router.post(
