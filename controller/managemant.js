@@ -147,6 +147,90 @@ const getAllCustomer = async (req, res) => {
     return res.json(err.message);
   }
 };
+
+const searchCustomerByName = async (req, res) => {
+  try {
+    const { name } = req.params;
+    // Case-insensitive search using regex
+    const customer = await Customer.findOne({
+      name: { $regex: new RegExp(name, "i") },
+    });
+
+    if (customer) {
+      return res.json({
+        found: true,
+        customer: customer,
+      });
+    } else {
+      return res.json({
+        found: false,
+        message: `No customer found with name "${name}"`,
+      });
+    }
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({
+      found: false,
+      message: "Error searching for customer",
+    });
+  }
+};
+
+const searchStaffByName = async (req, res) => {
+  try {
+    const { name } = req.params;
+    // Case-insensitive search using regex
+    const staff = await Staff.findOne({
+      name: { $regex: new RegExp(name, "i") },
+    });
+
+    if (staff) {
+      return res.json({
+        found: true,
+        staff: staff,
+      });
+    } else {
+      return res.json({
+        found: false,
+        message: `No staff found with name "${name}"`,
+      });
+    }
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({
+      found: false,
+      message: "Error searching for staff",
+    });
+  }
+};
+
+const searchSupplierByName = async (req, res) => {
+  try {
+    const { name } = req.params;
+    // Case-insensitive search using regex
+    const supplier = await Supplier.findOne({
+      name: { $regex: new RegExp(name, "i") },
+    });
+
+    if (supplier) {
+      return res.json({
+        found: true,
+        supplier: supplier,
+      });
+    } else {
+      return res.json({
+        found: false,
+        message: `No supplier found with name "${name}"`,
+      });
+    }
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({
+      found: false,
+      message: "Error searching for supplier",
+    });
+  }
+};
 const createBirdIntake = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
@@ -532,10 +616,13 @@ module.exports = {
   createStaff,
   findStaffByStaffNo,
   getAllStaff,
+  searchStaffByName,
   createSupplier,
   getAllSupplier,
+  searchSupplierByName,
   createCustomer,
   getAllCustomer,
+  searchCustomerByName,
   createBirdIntake,
   getAllBirdInTake,
   createFeedTypes,

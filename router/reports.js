@@ -9,30 +9,57 @@ const router = express.Router();
 
 router.get("/dailyproduction", async (req, res) => {
   const allDailyProduction = await DailyProductionRecord.find();
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
 
   return res.render("dailyproductionreport", {
     dailyproduction: allDailyProduction,
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
   });
 });
 
 router.get("/supplies", async (req, res) => {
   const allSuppliesReport = await SuppliesRecord.find();
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
 
   return res.render("suppliesreport", {
     Supplies: allSuppliesReport,
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
   });
 });
+
 router.get("/sales", async (req, res) => {
   const allSalesRecord = await SalesRecord.find();
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+
   return res.render("salesreport", {
     Sales: allSalesRecord,
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
   });
 });
+
 router.get("/medication", async (req, res) => {
   const allMedicationRecord = await MedicationRecord.find();
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
 
   return res.render("medicationreport", {
     Medication: allMedicationRecord,
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
   });
 });
 router.post("/dailyproduction", reportController.getdailyProductionRecord);

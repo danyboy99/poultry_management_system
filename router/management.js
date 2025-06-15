@@ -185,6 +185,15 @@ router.post("/createcustomer", managementControll.createCustomer);
 
 router.get("/getallcustomer", managementControll.getAllCustomer);
 
+// Search customer by name (case-insensitive)
+router.get("/searchcustomer/:name", managementControll.searchCustomerByName);
+
+// Search staff by name (case-insensitive)
+router.get("/searchstaff/:name", managementControll.searchStaffByName);
+
+// Search supplier by name (case-insensitive)
+router.get("/searchsupplier/:name", managementControll.searchSupplierByName);
+
 // View/Check routes for management items
 router.get("/check-birdintake", isLoggedIn, (req, res) => {
   let errMsg = req.flash("error");

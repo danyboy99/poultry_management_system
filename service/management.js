@@ -363,7 +363,10 @@ const updateCustomer = async (
   bank
 ) => {
   try {
-    const foundCustomer = await Customer.findOne({ name: oldname });
+    // Case-insensitive search for the customer
+    const foundCustomer = await Customer.findOne({
+      name: { $regex: new RegExp(oldname, "i") },
+    });
     if (foundCustomer) {
       foundCustomer.name = name;
       foundCustomer.address = address;
@@ -393,7 +396,10 @@ const updateSupplier = async (
   bank
 ) => {
   try {
-    const foundSupplier = await Supplier.findOne({ supplier_id });
+    // Case-insensitive search for the supplier by name (since we're using name for identification)
+    const foundSupplier = await Supplier.findOne({
+      name: { $regex: new RegExp(name, "i") },
+    });
     if (foundSupplier) {
       foundSupplier.name = name;
       foundSupplier.address = address;
@@ -405,7 +411,7 @@ const updateSupplier = async (
     } else {
       return {
         status: "error",
-        msg: "no supplier with this id",
+        msg: "no supplier with this name",
       };
     }
   } catch (err) {
@@ -424,7 +430,10 @@ const updateStaff = async (
   guarantor
 ) => {
   try {
-    const foundStaff = await Staff.findOne({ staff_no });
+    // Case-insensitive search for the staff by name (since we're using name for identification)
+    const foundStaff = await Staff.findOne({
+      name: { $regex: new RegExp(name, "i") },
+    });
     if (foundStaff) {
       foundStaff.name = name;
       foundStaff.level = level;
@@ -437,7 +446,7 @@ const updateStaff = async (
     } else {
       return {
         status: "error",
-        msg: "no staff with this staff no",
+        msg: "no staff with this name",
       };
     }
   } catch (err) {

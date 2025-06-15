@@ -106,115 +106,133 @@
         </div>
       </div>
       <!-- Management Menu -->
-      <div
-        id="management-menu"
-        class="d-none"
-        style="overflow-x: auto; overflow-y: auto; max-height: 80vh"
-      >
-        <!-- Basic Farm Management Section -->
-        <div class="card mb-4">
+      <div id="management-menu" class="d-none management-menu-container">
+        <!-- Create Records Section -->
+        <div class="card mb-3">
           <div class="card-header">
-            <h3 class="card-title">🐔 Basic Farm Management</h3>
-            <p class="card-subtitle">
-              Core farm operations and inventory management
-            </p>
+            <h3 class="card-title">➕ Create Records</h3>
           </div>
           <div class="card-body">
-            <div class="grid grid-3 gap-3">
-              <!-- Create Operations -->
-              <div class="management-section">
-                <h4 class="section-title">➕ Create Records</h4>
-                <div class="d-flex flex-column gap-2">
-                  <a
-                    href="/management/birdintake"
-                    class="btn btn-outline btn-sm"
-                  >
-                    🐔 Create Bird Intake
-                  </a>
-                  <a
-                    href="/management/birdremoved"
-                    class="btn btn-outline btn-sm"
-                  >
-                    🚪 Create Bird Removal
-                  </a>
-                  <a href="/management/feedtype" class="btn btn-outline btn-sm">
-                    🌾 Create Feed Type
-                  </a>
-                  <a
-                    href="/management/feeddetails"
-                    class="btn btn-outline btn-sm"
-                  >
-                    📦 Create/Update Feed Details
-                  </a>
-                  <a href="/management/birdpen" class="btn btn-outline btn-sm">
-                    🏠 Create Bird Pen
-                  </a>
-                </div>
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <a href="/management/birdintake" class="btn btn-outline w-100">
+                  🐔 Create Bird Intake
+                </a>
               </div>
-
-              <!-- View Operations -->
-              <div class="management-section">
-                <h4 class="section-title">👁️ View Records</h4>
-                <div class="d-flex flex-column gap-2">
-                  <a
-                    href="/management/check-birdintake"
-                    class="btn btn-outline btn-sm"
-                  >
-                    📋 View Bird Intake
-                  </a>
-                  <a
-                    href="/management/check-birdremoved"
-                    class="btn btn-outline btn-sm"
-                  >
-                    📋 View Bird Removals
-                  </a>
-                  <a
-                    href="/management/check-feedtype"
-                    class="btn btn-outline btn-sm"
-                  >
-                    📋 View Feed Types
-                  </a>
-                  <a
-                    href="/management/check-feeddetails"
-                    class="btn btn-outline btn-sm"
-                  >
-                    📋 View Feed Details
-                  </a>
-                  <a
-                    href="/management/check-birdpen"
-                    class="btn btn-outline btn-sm"
-                  >
-                    📋 View Bird Pens
-                  </a>
-                </div>
+              <div class="col-md-6 mb-2">
+                <a href="/management/birdremoved" class="btn btn-outline w-100">
+                  🚪 Create Bird Removal
+                </a>
               </div>
+              <div class="col-md-6 mb-2">
+                <a href="/management/feedtype" class="btn btn-outline w-100">
+                  🌾 Create Feed Type
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a href="/management/feeddetails" class="btn btn-outline w-100">
+                  📦 Create/Update Feed Details
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a href="/management/birdpen" class="btn btn-outline w-100">
+                  🏠 Create Bird Pen
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-              <!-- Quick Actions -->
-              <div class="management-section">
-                <h4 class="section-title">⚡ Quick Actions</h4>
-                <div class="d-flex flex-column gap-2">
-                  <a
-                    href="/record/dailyproduction"
-                    class="btn btn-primary btn-sm"
-                  >
-                    📅 Daily Production
-                  </a>
-                  <a href="/record/medication" class="btn btn-primary btn-sm">
-                    💊 Medication Record
-                  </a>
-                  <a href="/record/supplies" class="btn btn-primary btn-sm">
-                    📦 Supplies Record
-                  </a>
-                  <a href="/record/sales" class="btn btn-primary btn-sm">
-                    💰 Sales Record
-                  </a>
-                  <a
-                    href="/report/dailyproduction"
-                    class="btn btn-secondary btn-sm"
-                  >
-                    📊 Production Report
-                  </a>
-                </div>
+        <!-- View Records Section -->
+        <div class="card mb-3">
+          <div class="card-header">
+            <h3 class="card-title">👁️ View Records</h3>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/management/check-birdintake"
+                  class="btn btn-outline w-100"
+                >
+                  📋 View Bird Intake
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/management/check-birdremoved"
+                  class="btn btn-outline w-100"
+                >
+                  📋 View Bird Removals
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/management/check-feedtype"
+                  class="btn btn-outline w-100"
+                >
+                  📋 View Feed Types
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/management/check-feeddetails"
+                  class="btn btn-outline w-100"
+                >
+                  📋 View Feed Details
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/management/check-birdpen"
+                  class="btn btn-outline w-100"
+                >
+                  📋 View Bird Pens
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div class="card mb-3">
+          <div class="card-header">
+            <h3 class="card-title">⚡ Quick Actions</h3>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <a href="/record/dailyproduction" class="btn btn-primary w-100">
+                  📅 Daily Production
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a href="/record/medication" class="btn btn-primary w-100">
+                  💊 Medication Record
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a href="/record/supplies" class="btn btn-primary w-100">
+                  📦 Supplies Record
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a href="/record/sales" class="btn btn-primary w-100">
+                  💰 Sales Record
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/report/dailyproduction"
+                  class="btn btn-secondary w-100"
+                >
+                  📊 Production Report
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a href="/report/sales" class="btn btn-secondary w-100">
+                  💰 Sales Report
+                </a>
               </div>
             </div>
           </div>
@@ -222,138 +240,107 @@
 
         <!-- Director Only Sections -->
         <% if(directorStatus){%>
-        <div
-          class="card mb-4"
-          style="border-left: 4px solid var(--warning-color)"
-        >
-          <div class="card-header bg-warning text-dark">
-            <h3 class="card-title">👑 Director Management Panel</h3>
-            <p class="card-subtitle">
-              Advanced management functions for directors only
-            </p>
+        <!-- Create Accounts Section -->
+        <div class="card mb-3" style="border-left: 4px solid #28a745">
+          <div class="card-header bg-success text-white">
+            <h3 class="card-title">👑 Director - Create Accounts</h3>
           </div>
           <div class="card-body">
-            <div class="grid grid-3 gap-3">
-              <!-- Account Creation -->
-              <div class="management-section">
-                <h4 class="section-title">➕ Create Accounts</h4>
-                <div class="d-flex flex-column gap-2">
-                  <a
-                    href="/management/createcustomer"
-                    class="btn btn-success btn-sm"
-                  >
-                    👥 Create Customer
-                  </a>
-                  <a
-                    href="/management/createsupplier"
-                    class="btn btn-success btn-sm"
-                  >
-                    🏭 Create Supplier
-                  </a>
-                  <a
-                    href="/management/createstaff"
-                    class="btn btn-success btn-sm"
-                  >
-                    👨‍💼 Create Staff
-                  </a>
-                </div>
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/management/createcustomer"
+                  class="btn btn-success w-100"
+                >
+                  👥 Create Customer
+                </a>
               </div>
-
-              <!-- Account Updates -->
-              <div class="management-section">
-                <h4 class="section-title">✏️ Update Accounts</h4>
-                <div class="d-flex flex-column gap-2">
-                  <a
-                    href="/management/updatecustomer"
-                    class="btn btn-warning btn-sm"
-                  >
-                    ✏️ Update Customer
-                  </a>
-                  <a
-                    href="/management/updatesupplier"
-                    class="btn btn-warning btn-sm"
-                  >
-                    ✏️ Update Supplier
-                  </a>
-                  <a
-                    href="/management/updatestaff"
-                    class="btn btn-warning btn-sm"
-                  >
-                    ✏️ Update Staff
-                  </a>
-                </div>
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/management/createsupplier"
+                  class="btn btn-success w-100"
+                >
+                  🏭 Create Supplier
+                </a>
               </div>
+              <div class="col-md-6 mb-2">
+                <a href="/management/createstaff" class="btn btn-success w-100">
+                  👨‍💼 Create Staff
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-              <!-- Account Views -->
-              <div class="management-section">
-                <h4 class="section-title">👁️ View Accounts</h4>
-                <div class="d-flex flex-column gap-2">
-                  <a
-                    href="/management/check-customers"
-                    class="btn btn-info btn-sm"
-                  >
-                    👥 View Customers
-                  </a>
-                  <a
-                    href="/management/check-suppliers"
-                    class="btn btn-info btn-sm"
-                  >
-                    🏭 View Suppliers
-                  </a>
-                  <a href="/management/check-staff" class="btn btn-info btn-sm">
-                    👨‍💼 View Staff
-                  </a>
-                  <a
-                    href="/management/recorddetails"
-                    class="btn btn-info btn-sm"
-                  >
-                    📊 Record Details
-                  </a>
-                </div>
+        <!-- Update Accounts Section -->
+        <div class="card mb-3" style="border-left: 4px solid #ffc107">
+          <div class="card-header bg-warning text-dark">
+            <h3 class="card-title">👑 Director - Update Accounts</h3>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/management/updatecustomer"
+                  class="btn btn-warning w-100"
+                >
+                  ✏️ Update Customer
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/management/updatesupplier"
+                  class="btn btn-warning w-100"
+                >
+                  ✏️ Update Supplier
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a href="/management/updatestaff" class="btn btn-warning w-100">
+                  ✏️ Update Staff
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View Accounts Section -->
+        <div class="card mb-3" style="border-left: 4px solid #17a2b8">
+          <div class="card-header bg-info text-white">
+            <h3 class="card-title">👑 Director - View Accounts</h3>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/management/check-customers"
+                  class="btn btn-info w-100"
+                >
+                  👥 View Customers
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a
+                  href="/management/check-suppliers"
+                  class="btn btn-info w-100"
+                >
+                  🏭 View Suppliers
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a href="/management/check-staff" class="btn btn-info w-100">
+                  👨‍💼 View Staff
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a href="/management/recorddetails" class="btn btn-info w-100">
+                  📊 Record Details
+                </a>
               </div>
             </div>
           </div>
         </div>
         <%}%>
-
-        <!-- Management Summary -->
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">� Management Summary</h3>
-          </div>
-          <div class="card-body">
-            <div class="grid grid-4 gap-3">
-              <div class="stat-card">
-                <div class="stat-icon">🐔</div>
-                <div class="stat-content">
-                  <h4>Bird Management</h4>
-                  <p>Intake, Removal, Pen Management</p>
-                </div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon">🌾</div>
-                <div class="stat-content">
-                  <h4>Feed Management</h4>
-                  <p>Types, Details, Inventory</p>
-                </div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon">👥</div>
-                <div class="stat-content">
-                  <h4>Account Management</h4>
-                  <p>Customers, Suppliers, Staff</p>
-                </div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon">📊</div>
-                <div class="stat-content">
-                  <h4>Records & Reports</h4>
-                  <p>Production, Sales, Analytics</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
       <!-- Records Menu -->
       <div id="record-menu" class="d-none">
@@ -375,11 +362,6 @@
               <a href="/record/sales" class="btn btn-primary"
                 >💰 Create Sales Record</a
               >
-            </div>
-            <div class="mt-3">
-              <button id="delete_daily_production_btn" class="btn btn-danger">
-                🗑️ Delete Daily Production Record
-              </button>
             </div>
           </div>
         </div>
@@ -410,6 +392,33 @@
         </div>
       </div>
     </div>
+
+    <!-- Simple CSS for Management Menu -->
+    <style>
+      /* Management Menu Container */
+      .management-menu-container {
+        width: 100%;
+        padding: 1rem 0;
+      }
+
+      /* Ensure buttons have proper spacing and hover effects */
+      .management-menu-container .btn {
+        transition: all 0.3s ease;
+        margin-bottom: 0.5rem;
+      }
+
+      .management-menu-container .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .management-menu-container .row .col-md-6 {
+          margin-bottom: 0.5rem;
+        }
+      }
+    </style>
 
     <!-- Enhanced JavaScript for smooth interactions -->
     <script>
