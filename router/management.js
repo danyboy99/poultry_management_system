@@ -162,7 +162,14 @@ router.get("/birdremoved", async (req, res) => {
   });
 });
 router.get("/recorddetails", (req, res) => {
-  return res.render("recorddetailsscreen");
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  return res.render("recorddetailsscreen", {
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+  });
 });
 router.post("/birdremoved", managementControll.createBirdRemoved);
 router.get("/allbirdremoved", managementControll.getAllBirdRemoved);

@@ -31,6 +31,25 @@
 
     <!-- Main Container -->
     <div class="app-container">
+      <!-- Alerts -->
+      <% if(hasErr){%>
+      <div class="alert alert-danger">
+        <div>
+          <% errMsg.forEach(message =>{ %>
+          <p class="mb-0"><%= message%></p>
+          <% })%>
+        </div>
+      </div>
+      <%}%> <% if(hasSuccess){%>
+      <div class="alert alert-success">
+        <div>
+          <% successMsg.forEach(message =>{ %>
+          <p class="mb-0"><%= message%></p>
+          <% })%>
+        </div>
+      </div>
+      <%}%>
+
       <!-- Page Header -->
       <div class="page-header">
         <h1 class="page-title">📊 Record Details Dashboard</h1>
