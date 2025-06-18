@@ -455,7 +455,15 @@ const updateStaff = async (
   }
 };
 
-const createBirdPen = async (code, name, date, stock, cage_capacity, batch) => {
+const createBirdPen = async (
+  code,
+  name,
+  date,
+  stock,
+  cage_capacity,
+  batch,
+  type
+) => {
   try {
     const createdBirdPen = new BirdPen({
       code,
@@ -464,6 +472,7 @@ const createBirdPen = async (code, name, date, stock, cage_capacity, batch) => {
       stock,
       cage_capacity,
       batch,
+      type,
     });
     const result = await createdBirdPen.save();
     return result;
@@ -473,7 +482,7 @@ const createBirdPen = async (code, name, date, stock, cage_capacity, batch) => {
   }
 };
 
-const updateBirdPen = async (code, cage_capacity, stock, batch) => {
+const updateBirdPen = async (code, cage_capacity, stock, batch, type) => {
   try {
     const foundBirdPen = await BirdPen.findOne({ code });
     if (!foundBirdPen) {
@@ -482,6 +491,7 @@ const updateBirdPen = async (code, cage_capacity, stock, batch) => {
     foundBirdPen.cage_capacity = cage_capacity;
     foundBirdPen.stock = stock;
     foundBirdPen.batch = batch;
+    foundBirdPen.type = type;
     const result = await foundBirdPen.save();
     return result;
   } catch (err) {

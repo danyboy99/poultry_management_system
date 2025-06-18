@@ -508,7 +508,7 @@ const createBirdPen = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
-    const { code, name, stock, cage_capacity, batch } = req.body;
+    const { code, name, stock, cage_capacity, batch, type } = req.body;
     const date = new Date();
     //check if pen code exist so we can update instead
     const foundBirdPen = await BirdPen.findOne({ code });
@@ -538,7 +538,8 @@ const createBirdPen = async (req, res) => {
       date,
       stock,
       cage_capacity,
-      batch
+      batch,
+      type
     );
     if (createdBirdPen.date) {
       let message = "Bird Pen created successfuly";
