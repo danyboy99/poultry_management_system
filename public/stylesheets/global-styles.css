@@ -807,5 +807,26 @@ body {
   .table-container {
     box-shadow: none;
     border: 1px solid #ddd;
+    width: 100%;
+    font-size: 10pt;
+  }
+
+  .table-container {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  .data-table {
+    font-size: 9pt !important;
+    table-layout: auto !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+  .data-table th,
+  .data-table td {
+    word-break: break-word !important;
+    padding: 4px 6px !important;
+    border: 1px solid #ccc !important;
   }
 }

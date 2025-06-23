@@ -4,6 +4,7 @@ const passport = require("passport");
 const { getAllBirdPen, getAllFeedCode } = require("../config/tools");
 const birdTypes = require("../model/TypeOfBird");
 const router = express.Router();
+const FeedDetails = require("../model/FeedDetails");
 
 //protected route section
 const isLoggedIn = (req, res, next) => {
@@ -71,9 +72,22 @@ router.get("/homepage", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let directorStatus = false;
-  if (user.level == "director") {
+  if (user.level == "director" || user.level == "manager") {
     directorStatus = true;
   }
+
+  const feed_details = await FeedDetails.find();
+  let reorderStatus = false;
+  let reorderMsg = [];
+  feed_details.forEach((list) => {
+    console.log("got outside the condition:", list.reorder_L, list.stock);
+    if (Number(list.reorder_L) >= Number(list.stock)) {
+      reorderStatus = true;
+      reorderMsg.push(`feed ${list.code} is already in reorder level !!!`);
+      console.log("got inside the condition:", list.reorder_L, list.stock);
+    }
+  });
+  console.log("reorder:", reorderStatus, reorderMsg);
   return res.render("homepage", {
     directorStatus,
     profile: user,
@@ -82,6 +96,8 @@ router.get("/homepage", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     pens,
+    reorderStatus,
+    reorderMsg,
   });
 });
 router.get("/allbirdintake", managementControll.getAllBirdInTake);
@@ -205,22 +221,28 @@ router.get("/searchsupplier/:name", managementControll.searchSupplierByName);
 router.get("/check-birdintake", isLoggedIn, (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
+  let dateSample = new Date();
+  let todaysDate = `${dateSample.toLocaleDateString()}  ${dateSample.toLocaleTimeString()}`;
   return res.render("check-birdintake", {
     successMsg,
     errMsg,
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
+    DATE: todaysDate,
   });
 });
 
 router.get("/check-birdremoved", isLoggedIn, (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
+  let dateSample = new Date();
+  let todaysDate = `${dateSample.toLocaleDateString()}  ${dateSample.toLocaleTimeString()}`;
   return res.render("check-birdremoved", {
     successMsg,
     errMsg,
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
+    DATE: todaysDate,
   });
 });
 

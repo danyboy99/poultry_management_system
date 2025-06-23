@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/stylesheets/global-styles.css" />
     <script src="/javascript/homepage.js" defer></script>
-    <title>Farm Management System - Dashboard</title>
+    <title>Desires Poultry System - Dashboard</title>
   </head>
   <body>
     <!-- Modern Header -->
     <header class="app-header">
       <div class="header-content">
-        <div class="app-logo">Farm Management System</div>
+        <div class="app-logo">Desires Poultry Management System</div>
         <div class="user-info">
           <div class="user-avatar">
             <%= profile.name.charAt(0).toUpperCase() %>
@@ -41,21 +41,27 @@
       <% if(hasErr){%>
       <div class="alert alert-danger">
         <div>
-          <% errMsg.forEach(message =>{ %>
-          <p class="mb-0"><%= message%></p>
-          <% })%>
+          <% errMsg.forEach(function(message) { %>
+          <p class="mb-0"><%= message %></p>
+          <% }) %>
         </div>
       </div>
       <%}%> <% if(hasSuccess){%>
       <div class="alert alert-success">
         <div>
-          <% successMsg.forEach(message =>{ %>
+          <% successMsg.forEach(function(message){ %>
           <p class="mb-0"><%= message%></p>
           <% })%>
         </div>
       </div>
-      <%}%>
-
+      <%} %> <% if(reorderStatus){ %>
+      <div class="page-header alert alert-danger" style="display: block">
+        <h1 class="page-title">NOTICE !!!</h1>
+        <% reorderMsg.forEach(function(msg){ %>
+        <p class="page-subtitle"><%= msg %></p>
+        <% }) %>
+      </div>
+      <% } %>
       <!-- Page Header -->
       <div class="page-header">
         <h1 class="page-title">Welcome back, <%= profile.name %>!</h1>
@@ -127,11 +133,6 @@
               <div class="col-md-6 mb-2">
                 <a href="/management/feedtype" class="btn btn-outline w-100">
                   🌾 Create Feed Type
-                </a>
-              </div>
-              <div class="col-md-6 mb-2">
-                <a href="/management/feeddetails" class="btn btn-outline w-100">
-                  📦 Create/Update Feed Details
                 </a>
               </div>
               <div class="col-md-6 mb-2">
@@ -266,6 +267,11 @@
               <div class="col-md-6 mb-2">
                 <a href="/management/createstaff" class="btn btn-success w-100">
                   👨‍💼 Create Staff
+                </a>
+              </div>
+              <div class="col-md-6 mb-2">
+                <a href="/management/feeddetails" class="btn btn-outline w-100">
+                  📦 Create/Update Feed Details
                 </a>
               </div>
             </div>

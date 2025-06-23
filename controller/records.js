@@ -75,17 +75,34 @@ const createSalesRecord = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
-    const { customer, egg_size, price, no_of_crate, remark } = req.body;
+    const {
+      customer,
+      big_egg_crate,
+      big_egg_price,
+      small_egg_crate,
+      small_egg_price,
+      broken_egg_crate,
+      broken_egg_price,
+      remark,
+    } = req.body;
     const user = req.user;
     const date = new Date();
-    const amount = price * no_of_crate;
+    const totalPrice = () => {
+      let bigEggPrice = Number(big_egg_crate) * Number(big_egg_price);
+      let smallEggPrice = Number(small_egg_crate) * Number(small_egg_price);
+      let brokenEggPrice = Number(broken_egg_crate) * Number(broken_egg_price);
+      return bigEggPrice + smallEggPrice + brokenEggPrice;
+    };
     const createdSales = await managementService.createSalesRecord(
       date,
       customer,
-      egg_size,
-      price,
-      no_of_crate,
-      amount,
+      big_egg_crate,
+      big_egg_price,
+      small_egg_crate,
+      small_egg_price,
+      broken_egg_crate,
+      broken_egg_price,
+      totalPrice(),
       remark,
       user.name,
       user.staff_no
@@ -179,90 +196,65 @@ const createDailyProductionRecord = async (req, res) => {
       feed_unit,
       feed_qty,
       big_Eggs,
-      unsorted_Eggs,
-      small,
-      egg_Pieces,
-      egg_price,
+      b_egg_price,
+      small_egg,
+      s_egg_price,
+      broken_eggs_crate,
+      broken_egg_price,
     } = req.body;
-    const foundFeedDetails = await FeedDetails.findOne({
-      code: feed_code,
-      unit: feed_unit,
-    });
-    let price = foundFeedDetails.price;
-    const totalAmt = Number(feed_qty) * Number(price);
-    const total_crates =
-      Number(big_Eggs) + Number(unsorted_Eggs) + Number(small);
+
     let date = new Date();
     // Get current bird stock to calculate production percentage
-    const foundBirdPen = await BirdPen.findOne({ name: pen });
+    const foundBirdPen = await BirdPen.findOne({ code: pen });
     if (!foundBirdPen) {
       let message = "no bird pen found with this name";
       errMsg.push(message);
       req.flash("error", errMsg);
       return res.redirect("/record/dailyproduction");
     }
-
     /**
      * Calculate Production Percentage for Poultry Farm
      *
      * Production Percentage = (Total Eggs Produced / Total Birds) × 100
      *
-     * This metric shows what percentage of the flock produced eggs on a given day.
-     * - Good production: 70-85% for layers
-     * - Excellent production: 85-95% for layers
-     * - Peak production: 90-95% for layers in their prime
-     *
-     * Note: The calculation uses birds at start of day (before mortality)
-     * since those birds had the opportunity to lay eggs.
+     * - Total Eggs Produced = (big_Eggs + unsorted_Eggs + small_egg) * 30
+     *   (Assuming 30 eggs per crate)
+     * - Uses birds at start of day (before mortality)
      */
-    const calculateProductionPercentage = () => {
-      // Current live birds (before accounting for today's mortality)
+    function calculateProductionPercentage() {
       const initialBirds = Number(foundBirdPen.stock);
-
-      // Total eggs produced (in pieces, assuming 30 eggs per crate)
-      const eggsPerCrate = 30; // Standard assumption, you can adjust this
+      const eggsPerCrate = 30;
       const totalEggsProduced =
-        Number(total_crates) * eggsPerCrate + Number(egg_Pieces);
+        (Number(big_Eggs) + Number(broken_eggs_crate) + Number(small_egg)) *
+        eggsPerCrate;
 
-      console.log("Production Calculation:");
-      console.log("- Birds in pen at start of day:", initialBirds);
-      console.log("- Mortality today:", mortality);
-      console.log("- Total crates produced:", total_crates);
-      console.log("- Additional egg pieces:", egg_Pieces);
-      console.log("- Total eggs produced:", totalEggsProduced);
-
-      // Production percentage = (Total Eggs Produced / Initial Birds) × 100
-      // This shows what percentage of the flock produced eggs today
       if (initialBirds <= 0) {
-        console.log("- No birds in pen, production percentage: 0%");
-        return 0; // Avoid division by zero
+        return 0;
       }
 
       const productionPercentage = (totalEggsProduced / initialBirds) * 100;
-
-      // For layers, production can sometimes exceed 100% due to double-yolk eggs
-      // or if some birds lay more than once, but we'll cap at reasonable limits
-      const finalPercentage = Math.min(productionPercentage, 120); // Allow up to 120%
-
-      console.log(
-        "- Raw production percentage:",
-        productionPercentage.toFixed(2) + "%"
-      );
-      console.log(
-        "- Final production percentage:",
-        finalPercentage.toFixed(2) + "%"
-      );
+      // Cap at 120% for rare cases
+      const finalPercentage = Math.min(productionPercentage, 120);
 
       // Round to 2 decimal places
       return Math.round(finalPercentage * 100) / 100;
+    }
+    const calculateTotalEggPrice = () => {
+      let smallEggPrice = small_egg * s_egg_price;
+      let bidEggPrice = big_Eggs * b_egg_price;
+      let brokenEggPrice = broken_eggs_crate * broken_egg_price;
+
+      return smallEggPrice + bidEggPrice + brokenEggPrice;
     };
     // check if no of bag taken is up to no of bag in stock
+    const foundFeedDetails = await FeedDetails.findOne({ code: feed_code });
     if (!foundFeedDetails.code) {
       let message = "no feed found with this code and unit";
       errMsg.push(message);
       req.flash("error", errMsg);
       return res.redirect("/record/dailyproduction");
     }
+
     console.log("foundFeed stock:", foundFeedDetails.stock);
     if (Number(feed_qty) > foundFeedDetails.stock) {
       console.log("get here 001");
@@ -283,6 +275,7 @@ const createDailyProductionRecord = async (req, res) => {
       req.flash("error", errMsg);
       return res.redirect("/record/dailyproduction");
     }
+
     //else create record
     const createdDailyProductionRecord =
       await managementService.createDailyProductionRecord(
@@ -292,13 +285,13 @@ const createDailyProductionRecord = async (req, res) => {
         feed_code,
         feed_unit,
         feed_qty,
-        price,
-        totalAmt,
         big_Eggs,
-        unsorted_Eggs,
-        small,
-        total_crates,
-        egg_Pieces,
+        b_egg_price,
+        small_egg,
+        s_egg_price,
+        broken_eggs_crate,
+        broken_egg_price,
+        calculateTotalEggPrice(),
         calculateProductionPercentage()
       );
     if (createdDailyProductionRecord.date) {

@@ -11,13 +11,15 @@ router.get("/dailyproduction", async (req, res) => {
   const allDailyProduction = await DailyProductionRecord.find();
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
-
+  let dateSample = new Date();
+  let todaysDate = `${dateSample.toLocaleDateString()}  ${dateSample.toLocaleTimeString()}`;
   return res.render("dailyproductionreport", {
     dailyproduction: allDailyProduction,
     successMsg,
     errMsg,
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
+    DATE: todaysDate,
   });
 });
 

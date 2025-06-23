@@ -93,52 +93,85 @@
             <div class="card-body">
               <div class="form-grid">
                 <div class="form-group">
-                  <label for="egg_size" class="form-label">📏 Egg Size</label>
-                  <select
-                    name="egg_size"
-                    class="form-control form-select"
-                    id="egg_size"
-                    required
-                  >
-                    <option value="">Select egg size...</option>
-                    <option value="Big">Big Eggs</option>
-                    <option value="Medium">Medium Eggs</option>
-                    <option value="Small">Small Eggs</option>
-                    <option value="Unsorted">Unsorted Eggs</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
                   <label for="no_of_crate" class="form-label"
-                    >📦 Number of Crates</label
+                    >📦 Big Egg Crates</label
                   >
                   <input
                     type="number"
                     class="form-control"
-                    name="no_of_crate"
-                    id="no_of_crate"
+                    name="big_egg_crate"
+                    id="big_egg_crate"
                     placeholder="Enter number of crates"
                     min="1"
-                    required
                   />
                 </div>
-
                 <div class="form-group">
-                  <label for="price" class="form-label"
-                    >💰 Price per Crate (₦)</label
+                  <label for="no_of_crate" class="form-label"
+                    >📦 Small Egg Crates</label
                   >
                   <input
                     type="number"
                     class="form-control"
-                    name="price"
-                    id="price"
-                    placeholder="Enter price per crate"
-                    min="0"
-                    step="0.01"
-                    required
+                    name="small_egg_crate"
+                    id="small_egg_crate"
+                    placeholder="Enter number of crates"
+                    min="1"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="no_of_crate" class="form-label"
+                    >📦 Broken Egg Crates</label
+                  >
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="broken_egg_crate"
+                    id="broken_egg_crate"
+                    placeholder="Enter number of crates"
+                    min="1"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="no_of_crate" class="form-label"
+                    >📦 Big Egg Price (per crate)</label
+                  >
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="big_egg_price"
+                    id="big_egg_price"
+                    placeholder="Enter number of crates"
+                    min="1"
                   />
                 </div>
 
+                <div class="form-group">
+                  <label for="no_of_crate" class="form-label">
+                    Small Egg Price (per crate)</label
+                  >
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="small_egg_price"
+                    id="small_egg_price"
+                    placeholder="Enter number of crates"
+                    min="1"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="no_of_crate" class="form-label">
+                    Broken Egg Price (per crate)</label
+                  >
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="broken_egg_price"
+                    id="broken_egg_price"
+                    placeholder="Enter number of crates"
+                    min="1"
+                  />
+                </div>
                 <div class="form-group">
                   <label for="remark" class="form-label">📝 Remarks</label>
                   <textarea

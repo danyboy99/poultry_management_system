@@ -192,23 +192,6 @@
                     required
                   />
                 </div>
-
-                <div class="form-group">
-                  <label for="unsorted_Eggs" class="form-label"
-                    >🥚 Unsorted Eggs (Crates)</label
-                  >
-                  <input
-                    type="number"
-                    class="form-control"
-                    name="unsorted_Eggs"
-                    id="unsorted_Eggs"
-                    placeholder="Number of unsorted egg crates"
-                    min="0"
-                    value="0"
-                    required
-                  />
-                </div>
-
                 <div class="form-group">
                   <label for="small" class="form-label"
                     >🥚 Small Eggs (Crates)</label
@@ -216,7 +199,7 @@
                   <input
                     type="number"
                     class="form-control"
-                    name="small"
+                    name="small_egg"
                     id="small"
                     placeholder="Number of small egg crates"
                     min="0"
@@ -224,36 +207,58 @@
                     required
                   />
                 </div>
-
                 <div class="form-group">
                   <label for="egg_Pieces" class="form-label"
-                    >🥚 Loose Egg Pieces</label
+                    >🥚 broken egg crate</label
                   >
                   <input
                     type="number"
                     class="form-control"
-                    name="egg_Pieces"
-                    id="egg_Pieces"
+                    name="broken_eggs_crate"
+                    id="broken_eggs_crate"
                     placeholder="Individual egg pieces"
                     min="0"
                     value="0"
                     required
                   />
                 </div>
-
                 <div class="form-group">
-                  <label for="egg_price" class="form-label"
-                    >💰 Egg Price per Crate (₦)</label
+                  <label for="big_Eggs" class="form-label"
+                    >🥚 Big Eggs Crates(Price)
+                  </label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="b_egg_price"
+                    id="b_egg_price"
+                    placeholder="Number of big egg crates"
+                    min="0"
+                    value="0"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="unsorted_Eggs" class="form-label"
+                    >🥚 small Eggs Crates (Price)</label
                   >
                   <input
                     type="number"
                     class="form-control"
-                    name="egg_price"
-                    id="egg_price"
-                    placeholder="Current market price per crate"
+                    name="s_egg_price"
+                    id="s_egg_price"
+                    placeholder="Number of unsorted egg crates"
                     min="0"
-                    step="0.01"
+                    value="0"
                     required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="egg_Pieces" class="form-label"
+                    >🥚 broken egg price</label
+                  >
+                  <input type="number" class="form-control"
+                  name="broken_egg_price" id="broken_egg_price
+                  placeholder="Individual egg pieces" min="0" value="0" required
                   />
                 </div>
               </div>
@@ -307,11 +312,12 @@
         const bigEggsInput = document.getElementById("big_Eggs");
         const unsortedEggsInput = document.getElementById("unsorted_Eggs");
         const smallEggsInput = document.getElementById("small");
-        const eggPiecesInput = document.getElementById("egg_Pieces");
-        const eggPriceInput = document.getElementById("egg_price");
 
         const totalCratesDisplay = document.getElementById("totalCrates");
         const totalValueDisplay = document.getElementById("totalValue");
+        let bigEggPrice = document.getElementById("b_egg_price");
+        let smallEggPrice = document.getElementById("s_egg_price");
+
         const productionPercentDisplay =
           document.getElementById("productionPercent");
 
@@ -323,12 +329,15 @@
           const eggPrice = parseFloat(eggPriceInput.value) || 0;
 
           // Calculate totals
-          const totalCrates = bigEggs + unsortedEggs + smallEggs;
-          const totalValue = totalCrates * eggPrice;
+          const totalCrates = bigEggs + smallEggs;
+          let bigEggTotal = bigEggs * 30 * bigEggPrice;
+          let smallEggTotal = smallEggs * 30 * smallEggPrice;
+
+          const totalValue = bigEggTotal + smallEggTotal;
 
           // Estimate production percentage (assuming 1000 birds per pen)
           const estimatedBirds = 1000; // This should come from pen data
-          const totalEggsProduced = totalCrates * 30 + eggPieces;
+          const totalEggsProduced = totalValue;
           const productionPercent = (totalEggsProduced / estimatedBirds) * 100;
 
           // Update displays

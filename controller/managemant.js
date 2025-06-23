@@ -21,6 +21,7 @@ const createStaff = async (req, res) => {
       bank,
       guarantor,
       password,
+      Expected_salary,
     } = req.body;
     const createdStaff = await managementService.createStaff(
       staff_no,
@@ -30,7 +31,8 @@ const createStaff = async (req, res) => {
       account_no,
       bank,
       guarantor,
-      password
+      password,
+      Expected_salary
     );
     if (createdStaff.name) {
       let message = "staff account created successfuly";
@@ -251,6 +253,15 @@ const createBirdIntake = async (req, res) => {
     const batch_code =
       type_select + "-" + qty + "-" + date_taken + "-" + supplier_batch;
     const cost = price * stock;
+    //check if bird intake will exceed pen capacity
+    let foundBirdPen = await BirdPen.findOne({ code: pen });
+    let expectedBirds = foundBirdPen.no_of_cage * foundBirdPen.cage_capacity;
+    if (Number(qty) > Number(expectedBirds)) {
+      let message = "bird intake as exceeded cage capacity reduce bird !!";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/birdintake");
+    }
     const createdBirdIntake = await managementService.createBirdIntake(
       batch_code,
       type,
@@ -296,12 +307,21 @@ const createFeedTypes = async (req, res) => {
   let successMsg = [];
   try {
     const { code, type, Disc } = req.body;
+    // check if feed code already exist
+    const foundFeedType = await FeedType.findOne({ code: code });
+    //if feed if found throw an error
+    if (foundFeedType) {
+      let message = "Duplicate Feed Type (change the feed code).";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/feedtype");
+    }
     const createdFeedType = await managementService.createFeedType(
       code,
       type,
       Disc
     );
-    if (createdFeedType.Disc) {
+    if (createdFeedType.code) {
       let message = "feed type created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
@@ -471,8 +491,16 @@ const updateStaff = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
-    const { staff_no, name, level, address, account_no, bank, guarantor } =
-      req.body;
+    const {
+      staff_no,
+      name,
+      level,
+      address,
+      account_no,
+      bank,
+      guarantor,
+      Expected_salary,
+    } = req.body;
     const updatedResult = await managementService.updateStaff(
       staff_no,
       name,
@@ -480,7 +508,8 @@ const updateStaff = async (req, res) => {
       address,
       account_no,
       bank,
-      guarantor
+      guarantor,
+      Expected_salary
     );
     if (updatedResult.status === "error") {
       errMsg.push(updatedResult.msg);
@@ -508,35 +537,54 @@ const createBirdPen = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
-    const { code, name, stock, cage_capacity, batch, type } = req.body;
+    const { code, name, stock, no_of_cage, cage_capacity, batch, type } =
+      req.body;
     const date = new Date();
     //check if pen code exist so we can update instead
     const foundBirdPen = await BirdPen.findOne({ code });
+    // if (foundBirdPen) {
+    //   //if birdpen found update instead
+    //   const updatedBirdPen = await managementService.updateBirdPen(
+    //     code,
+    //     cage_capacity,
+    //     stock,
+    //     batch,
+    //     type
+    //   );
+    //   if (updatedBirdPen.date) {
+    //     let message = "Bird Pen updated successfuly";
+    //     successMsg.push(message);
+    //     req.flash("success", successMsg);
+    //     return res.redirect("/management/birdpen");
+    //   } else {
+    //     let message = "something went wrong try again later";
+    //     errMsg.push(message);
+    //     req.flash("error", errMsg);
+    //     return res.redirect("/management/birdpen");
+    //   }
+    // }
+    //check if pen already exist if so return an error
     if (foundBirdPen) {
-      //if birdpen found update instead
-      const updatedBirdPen = await managementService.updateBirdPen(
-        code,
-        cage_capacity,
-        stock,
-        batch
-      );
-      if (updatedBirdPen.date) {
-        let message = "Bird Pen updated successfuly";
-        successMsg.push(message);
-        req.flash("success", successMsg);
-        return res.redirect("/management/birdpen");
-      } else {
-        let message = "something went wrong try again later";
-        errMsg.push(message);
-        req.flash("error", errMsg);
-        return res.redirect("/management/birdpen");
-      }
+      let message = "Bird Pen already created cannot duplicate !!";
+      successMsg.push(message);
+      req.flash("success", successMsg);
+      return res.redirect("/management/birdpen");
+    }
+    //check if expected bird exceed current stock
+    let expectedBirds = no_of_cage * cage_capacity;
+    if (stock > expectedBirds) {
+      let message =
+        "stock already exceed all cage capacity which shouldn't be, try again! ";
+      successMsg.push(message);
+      req.flash("success", successMsg);
+      return res.redirect("/management/birdpen");
     }
     const createdBirdPen = await managementService.createBirdPen(
       code,
       name,
       date,
       stock,
+      no_of_cage,
       cage_capacity,
       batch,
       type
@@ -575,6 +623,14 @@ const createBirdRemoved = async (req, res) => {
     const { type_select, qty, type, date_taken, stock, pen, level } = req.body;
     const user = req.user;
     const batch_code = type_select + "-" + qty + "-" + date_taken;
+    //check if removed bird is more than stock
+    let currentStock = await BirdPen.findOne({ code: pen }).stock;
+    if (Number(qty) > Number(currentStock)) {
+      let message = "requested removed bird is more than the current stock";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/birdremoved");
+    }
     const createdBirdRemoved = await managementService.createBirdRemoved(
       batch_code,
       type,

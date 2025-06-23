@@ -11,17 +11,19 @@ function loadStaffData() {
       let htmlContent = "";
       if (data && data.length > 0) {
         data.forEach((record) => {
-          const dateFormatted = record.createdAt ? new Date(record.createdAt).toLocaleDateString() : 'N/A';
+          const dateFormatted = record.createdAt
+            ? new Date(record.createdAt).toLocaleDateString()
+            : "N/A";
           // Color code based on staff level
-          let levelColor = '';
-          if (record.level === 'director') {
-            levelColor = ' style="background-color: #e3f2fd; color: #1565c0;"'; // Blue for director
-          } else if (record.level === 'manager') {
-            levelColor = ' style="background-color: #f3e5f5; color: #7b1fa2;"'; // Purple for manager
-          } else if (record.level === 'supervisor') {
-            levelColor = ' style="background-color: #fff3e0; color: #ef6c00;"'; // Orange for supervisor
+          let levelColor = "";
+          if (record.level === "director") {
+            levelColor = ' style="background-color: #e3f2fd; color: #1565c0;"';
+          } else if (record.level === "manager") {
+            levelColor = ' style="background-color: #f3e5f5; color: #7b1fa2;"';
+          } else if (record.level === "supervisor") {
+            levelColor = ' style="background-color: #fff3e0; color: #ef6c00;"';
           }
-          
+
           htmlContent += `
             <tr${levelColor}>
               <td>${record.staff_no}</td>
@@ -30,6 +32,7 @@ function loadStaffData() {
               <td>${record.address}</td>
               <td>${record.account_no}</td>
               <td>${record.bank}</td>
+              <td>${record.expected_salary || "-"}</td>
               <td>${record.guarantor}</td>
               <td>${dateFormatted}</td>
             </tr>
@@ -38,7 +41,7 @@ function loadStaffData() {
       } else {
         htmlContent = `
           <tr>
-            <td colspan="8" style="text-align: center; padding: 20px;">
+            <td colspan="9" style="text-align: center; padding: 20px;">
               No staff records found
             </td>
           </tr>
@@ -50,7 +53,7 @@ function loadStaffData() {
       console.error("Error loading staff data:", error);
       dataTableBody.innerHTML = `
         <tr>
-          <td colspan="8" style="text-align: center; padding: 20px; color: red;">
+          <td colspan="9" style="text-align: center; padding: 20px; color: red;">
             Error loading data. Please try again.
           </td>
         </tr>

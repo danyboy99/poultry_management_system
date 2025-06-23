@@ -21,7 +21,8 @@ const createStaff = async (
   account_no,
   bank,
   guarantor,
-  password
+  password,
+  Expected_salary
 ) => {
   try {
     let hashPassword = await argon.hash(password);
@@ -35,6 +36,7 @@ const createStaff = async (
       bank,
       guarantor,
       password: hashPassword,
+      expected_salary: Expected_salary,
     });
 
     const result = await createdStaff.save();
@@ -169,17 +171,18 @@ const createDailyProductionRecord = async (
   feed_code,
   feed_unit,
   feed_qty,
-  price,
-  totalAmt,
-  big_Eggs,
-  unsorted_Eggs,
-  small,
-  total_crates,
-  egg_Pieces,
+  big_eggs,
+  b_egg_price,
+  small_eggs,
+  s_egg_price,
+  broken_eggs_crate,
+  broken_egg_price,
+  total_egg_price,
   prod_percent
 ) => {
   try {
-    const foundBirdPen = await BirdPen.findOne({ name: pen });
+    const foundBirdPen = await BirdPen.findOne({ code: pen });
+    console.log("got here service:", foundBirdPen.stock);
     let stock_code = Number(foundBirdPen.stock) - Number(mortality);
 
     const createdDailyProductionRecord = new DailyProductionRecord({
@@ -190,20 +193,20 @@ const createDailyProductionRecord = async (
       feed_code,
       feed_unit,
       feed_qty,
-      price,
-      totalAmt,
-      big_Eggs,
-      unsorted_Eggs,
-      small,
-      total_crates,
-      egg_Pieces,
+      big_eggs,
+      b_egg_price,
+      small_eggs,
+      s_egg_price,
+      broken_eggs_crate,
+      broken_egg_price,
+      total_egg_price,
       prod_percent,
     });
 
     const result = await createdDailyProductionRecord.save();
-
+    // transactions after record is been confirmed
     if (mortality > 0) {
-      const foundBirdPen = await BirdPen.findOne({ name: pen });
+      const foundBirdPen = await BirdPen.findOne({ code: pen });
       if (foundBirdPen) {
         let newStock = Number(foundBirdPen.stock) - Number(mortality);
         foundBirdPen.stock = newStock;
@@ -263,10 +266,13 @@ const createMedicationRecord = async (
 const createSalesRecord = async (
   date,
   customer,
-  egg_size,
-  price,
-  no_of_crate,
-  amount,
+  big_egg_crate,
+  big_egg_price,
+  small_egg_crate,
+  small_egg_price,
+  broken_egg_crate,
+  broken_egg_price,
+  total_price,
   remark,
   staff_name,
   staff_no
@@ -275,10 +281,13 @@ const createSalesRecord = async (
     const createdSales = new SalesRecord({
       date,
       customer,
-      egg_size,
-      price,
-      no_of_crate,
-      amount,
+      big_egg_crate: big_egg_crate ? big_egg_crate : 0,
+      big_egg_price: big_egg_price ? big_egg_price : 0,
+      small_egg_crate: small_egg_crate ? small_egg_crate : 0,
+      small_egg_price: small_egg_price ? small_egg_price : 0,
+      broken_egg_crate: broken_egg_crate ? broken_egg_crate : 0,
+      broken_egg_price: broken_egg_price ? broken_egg_price : 0,
+      total_price,
       remark,
       staff_name,
       staff_no,
@@ -427,7 +436,8 @@ const updateStaff = async (
   address,
   account_no,
   bank,
-  guarantor
+  guarantor,
+  Expected_salary
 ) => {
   try {
     // Case-insensitive search for the staff by name (since we're using name for identification)
@@ -441,6 +451,7 @@ const updateStaff = async (
       foundStaff.account_no = account_no;
       foundStaff.bank = bank;
       foundStaff.guarantor = guarantor;
+      foundStaff.expected_salary = Expected_salary;
       const result = await foundStaff.save();
       return result;
     } else {
@@ -460,6 +471,7 @@ const createBirdPen = async (
   name,
   date,
   stock,
+  no_of_cage,
   cage_capacity,
   batch,
   type
@@ -470,6 +482,7 @@ const createBirdPen = async (
       name,
       date,
       stock,
+      no_of_cage,
       cage_capacity,
       batch,
       type,

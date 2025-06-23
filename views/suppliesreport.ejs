@@ -112,7 +112,11 @@
       <!-- Report Data Table -->
       <div class="table-container" id="printableSection">
         <div class="table-header">
-          <h3 class="table-title">Supplies Purchase Report</h3>
+          <h3 class="table-title">
+            Desire's Supplies Purchase Report For: <%= new
+            Date().toLocaleDateString() %> <%= new Date().toLocaleTimeString()
+            %>
+          </h3>
           <div class="table-actions no-print">
             <span class="text-muted"
               ><%= Supplies.length %> supply records found</span

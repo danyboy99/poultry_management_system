@@ -111,7 +111,9 @@
       <!-- Report Data Table -->
       <div class="table-container" id="printableSection">
         <div class="table-header">
-          <h3 class="table-title">Daily Production Report</h3>
+          <h3 class="table-title">
+            Desire's Poultry Daily Production Report For: <%= DATE %>
+          </h3>
           <div class="table-actions no-print">
             <span class="text-muted"
               ><%= dailyproduction.length %> records found</span
@@ -129,13 +131,13 @@
               <th>Feed Code</th>
               <th>Feed Unit</th>
               <th>Feed Qty</th>
-              <th>Price</th>
-              <th>Total Amount</th>
               <th>Big Eggs</th>
-              <th>Unsorted Eggs</th>
+              <th>B_Eggs P</th>
               <th>Small Eggs</th>
-              <th>Total Crates</th>
-              <th>Egg Pieces</th>
+              <th>S_Eggs P</th>
+              <th>broken Eggs</th>
+              <th>broken egg p</th>
+              <th>Total Price</th>
               <th>Production %</th>
             </tr>
           </thead>
@@ -163,17 +165,26 @@
               <td><%= record.feed_code %></td>
               <td><%= record.feed_unit %></td>
               <td><%= record.feed_qty %></td>
-              <td>₦<%= Number(record.price).toLocaleString() %></td>
+              <td><%= record.big_eggs %></td>
               <td>
                 <strong
-                  >₦<%= Number(record.totalAmt).toLocaleString() %></strong
+                  >₦<%= Number(record.b_egg_price).toLocaleString() %></strong
                 >
               </td>
-              <td><%= record.big_Eggs %></td>
-              <td><%= record.unsorted_Eggs %></td>
-              <td><%= record.small %></td>
-              <td><strong><%= record.total_crates %></strong></td>
-              <td><%= record.egg_Pieces %></td>
+              <td><%= record.small_eggs %></td>
+              <td>
+                <strong
+                  >₦<%= Number(record.s_egg_price).toLocaleString() %></strong
+                >
+              </td>
+              <td><%= record.broken_eggs_crate %></td>
+              <td>
+                <strong
+                  >₦<%= Number(record.broken_egg_price).toLocaleString()
+                  %></strong
+                >
+              </td>
+              <td><strong><%= record.total_egg_price %></strong></td>
               <td>
                 <span
                   class="status-indicator <%= Number(record.prod_percent) >= 80 ? 'status-success' : Number(record.prod_percent) >= 60 ? 'status-warning' : 'status-danger' %>"

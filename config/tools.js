@@ -1,4 +1,4 @@
-const FeedType = require("../model/FeedType");
+const FeedDetails = require("../model/FeedDetails");
 const BirdPen = require("../model/BirdPen");
 
 const getAllFeedType = async () => {
@@ -19,7 +19,7 @@ const getAllBirdPen = async () => {
     const foundPen = await BirdPen.find();
     let result = [];
     foundPen.forEach((pen) => {
-      result.push(pen.name);
+      result.push(pen.code);
     });
     return result;
   } catch (err) {
@@ -29,7 +29,7 @@ const getAllBirdPen = async () => {
 
 const getAllFeedCode = async () => {
   try {
-    const foundFeedType = await FeedType.find();
+    const foundFeedType = await FeedDetails.find();
     let result = [];
     foundFeedType.forEach((feed) => {
       result.push(feed.code);
@@ -39,8 +39,29 @@ const getAllFeedCode = async () => {
     throw new Error(err.message);
   }
 };
+// const reorderList = async () => {
+//   let status = false;
+//   let reorderMsg = [];
+//   const feed_details = await FeedDetails.find();
+//   feed_details.forEach((feed) => {
+//     console.log("rer:", feed.reorder_L, feed.stock);
+//     if (feed.reorder_L >= feed.stock) {
+//       status = true;
+//       reorderMsg.push(`feed ${feed.code} as reached reorder level !!!`);
+//     } else {
+//       status = false;
+//       reorderMsg = [];
+//     }
+//   });
+
+//   return {
+//     status,
+//     reorderMsg,
+//   };
+// };
 module.exports = {
   getAllFeedType,
   getAllBirdPen,
   getAllFeedCode,
+  // reorderList,
 };

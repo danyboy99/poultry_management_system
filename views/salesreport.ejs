@@ -112,7 +112,11 @@
       <!-- Report Data Table -->
       <div class="table-container" id="printableSection">
         <div class="table-header">
-          <h3 class="table-title">Sales Report</h3>
+          <h3 class="table-title">
+            Desire's Poultry Sales Report For: <%= new
+            Date().toLocaleDateString() %> <%= new Date().toLocaleTimeString()
+            %>
+          </h3>
           <div class="table-actions no-print">
             <span class="text-muted"
               ><%= Sales.length %> sales records found</span

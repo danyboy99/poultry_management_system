@@ -30,7 +30,7 @@ submitBtn.addEventListener("click", (e) => {
       <th>egg_size</th>
       <th>price</th>
       <th>no_of_crate</th>
-      <th>amount</th>
+      <th>amount</th> 
       <th>remark</th>
       <th>staff name</th>
       <th>staff No</th></tr>`;

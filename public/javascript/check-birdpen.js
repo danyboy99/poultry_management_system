@@ -11,30 +11,39 @@ function loadBirdPenData() {
       let htmlContent = "";
       if (data && data.length > 0) {
         data.forEach((record) => {
-          const dateFormatted = record.date ? new Date(record.date).toLocaleDateString() : 'N/A';
-          const occupancyPercent = record.cage_capacity > 0 ? 
-            ((record.stock / record.cage_capacity) * 100).toFixed(1) : 0;
-          
+          const dateFormatted = record.date
+            ? new Date(record.date).toLocaleDateString()
+            : "N/A";
+          const occupancyPercent = () => {
+            let expectedBirds = record.no_of_cage * record.cage_capacity;
+            let divResult = record.stock / expectedBirds;
+            let mainResult = divResult * 100;
+            return mainResult.toFixed(1);
+          };
           // Color code based on occupancy
-          let occupancyColor = '';
-          if (occupancyPercent >= 90) {
-            occupancyColor = ' style="background-color: #ffebee; color: #c62828;"'; // Red for overcrowded
-          } else if (occupancyPercent >= 75) {
-            occupancyColor = ' style="background-color: #fff3e0; color: #ef6c00;"'; // Orange for high occupancy
-          } else if (occupancyPercent >= 50) {
-            occupancyColor = ' style="background-color: #e8f5e8; color: #2e7d32;"'; // Green for good occupancy
+          let occupancyColor = "";
+          if (occupancyPercent() >= 90) {
+            occupancyColor =
+              ' style="background-color: #ffebee; color: #c62828;"'; // Red for overcrowded
+          } else if (occupancyPercent() >= 75) {
+            occupancyColor =
+              ' style="background-color: #fff3e0; color: #ef6c00;"'; // Orange for high occupancy
+          } else if (occupancyPercent() >= 50) {
+            occupancyColor =
+              ' style="background-color: #e8f5e8; color: #2e7d32;"'; // Green for good occupancy
           }
-          
+
           htmlContent += `
             <tr${occupancyColor}>
               <td>${record.code}</td>
               <td>${record.name}</td>
-              <td>${record.type || 'N/A'}</td>
+              <td>${record.type || "N/A"}</td>
               <td>${dateFormatted}</td>
+              <td>${record.no_of_cage}</td>
               <td>${record.cage_capacity}</td>
               <td>${record.stock}</td>
               <td>${record.batch}</td>
-              <td>${occupancyPercent}%</td>
+              <td>${occupancyPercent()}%</td>
             </tr>
           `;
         });
