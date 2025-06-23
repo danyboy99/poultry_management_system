@@ -1,4 +1,4 @@
-const FeedDetails = require("../model/FeedDetails");
+const FeedType = require("../model/FeedType");
 const BirdPen = require("../model/BirdPen");
 
 const getAllFeedType = async () => {
@@ -29,7 +29,7 @@ const getAllBirdPen = async () => {
 
 const getAllFeedCode = async () => {
   try {
-    const foundFeedType = await FeedDetails.find();
+    const foundFeedType = await FeedType.find();
     let result = [];
     foundFeedType.forEach((feed) => {
       result.push(feed.code);

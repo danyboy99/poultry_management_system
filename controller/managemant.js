@@ -367,7 +367,6 @@ const createFeedDetails = async (req, res) => {
         supplier,
         price
       );
-      console.log("controller createdFeeds", updatedFeedDetails);
       if (updatedFeedDetails.code) {
         let message = "feed details updated successfuly";
         successMsg.push(message);

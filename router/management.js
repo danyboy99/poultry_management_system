@@ -177,10 +177,10 @@ router.get("/birdremoved", async (req, res) => {
     birdType,
   });
 });
-router.get("/recorddetails", (req, res) => {
+router.get("/deleterecord", (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
-  return res.render("recorddetailsscreen", {
+  return res.render("deletemenuscreen", {
     successMsg,
     errMsg,
     hasErr: errMsg.length > 0,
