@@ -124,7 +124,7 @@ const createBirdIntake = async (
     });
 
     //add to stock in bird pen
-    const foundPen = await BirdPen.findOne({ name: pen });
+    const foundPen = await BirdPen.findOne({ code: pen });
     if (foundPen) {
       let newStock = Number(foundPen.stock) + Number(no_of_bird);
       foundPen.stock = newStock;
@@ -536,7 +536,7 @@ const createBirdRemoved = async (
     });
 
     //remove from stock in bird pen
-    const foundPen = await BirdPen.findOne({ name: pen });
+    const foundPen = await BirdPen.findOne({ code: pen });
     if (foundPen) {
       let newStock = Number(foundPen.stock) - Number(no_of_bird);
       foundPen.stock = newStock;

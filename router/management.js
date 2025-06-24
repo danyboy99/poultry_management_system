@@ -84,10 +84,8 @@ router.get("/homepage", isLoggedIn, async (req, res) => {
     if (Number(list.reorder_L) >= Number(list.stock)) {
       reorderStatus = true;
       reorderMsg.push(`feed ${list.code} is already in reorder level !!!`);
-      console.log("got inside the condition:", list.reorder_L, list.stock);
     }
   });
-  console.log("reorder:", reorderStatus, reorderMsg);
   return res.render("homepage", {
     directorStatus,
     profile: user,
@@ -175,16 +173,6 @@ router.get("/birdremoved", async (req, res) => {
     hasSuccess: successMsg.length > 0,
     pens,
     birdType,
-  });
-});
-router.get("/deleterecord", (req, res) => {
-  let errMsg = req.flash("error");
-  let successMsg = req.flash("success");
-  return res.render("deletemenuscreen", {
-    successMsg,
-    errMsg,
-    hasErr: errMsg.length > 0,
-    hasSuccess: successMsg.length > 0,
   });
 });
 router.post("/birdremoved", managementControll.createBirdRemoved);

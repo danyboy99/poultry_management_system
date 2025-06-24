@@ -256,8 +256,17 @@ const createBirdIntake = async (req, res) => {
     //check if bird intake will exceed pen capacity
     let foundBirdPen = await BirdPen.findOne({ code: pen });
     let expectedBirds = foundBirdPen.no_of_cage * foundBirdPen.cage_capacity;
-    if (Number(qty) > Number(expectedBirds)) {
+    let totalBird = Number(qty) + foundBirdPen.stock;
+    if (Number(totalBird) > Number(expectedBirds)) {
       let message = "bird intake as exceeded cage capacity reduce bird !!";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/birdintake");
+    }
+    // also check if the bird intake march the existing bird
+    if (type.toLocaleLowerCase() !== foundBirdPen.type.toLocaleLowerCase()) {
+      let message =
+        "the type of bird you want to put in this pen doesn't march the existing once";
       errMsg.push(message);
       req.flash("error", errMsg);
       return res.redirect("/management/birdintake");
@@ -623,12 +632,21 @@ const createBirdRemoved = async (req, res) => {
     const user = req.user;
     const batch_code = type_select + "-" + qty + "-" + date_taken;
     //check if removed bird is more than stock
-    let currentStock = await BirdPen.findOne({ code: pen }).stock;
-    if (Number(qty) > Number(currentStock)) {
+    let currentStock = await BirdPen.findOne({ code: pen });
+    if (Number(stock) > Number(currentStock.stock)) {
+      console.log("got inside the condition");
       let message = "requested removed bird is more than the current stock";
       errMsg.push(message);
       req.flash("error", errMsg);
       return res.redirect("/management/birdremoved");
+    }
+    // also check if the bird removedtake march the existing bird
+    if (type == foundBirdPen.type) {
+      let message =
+        "the type of bird you want to remove in this pen doesn't march the existing once";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/birdintake");
     }
     const createdBirdRemoved = await managementService.createBirdRemoved(
       batch_code,

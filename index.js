@@ -12,6 +12,7 @@ const passport = require("./config/passport");
 const mongoose = require("mongoose");
 const flash = require("connect-flash");
 const mongoStore = require("connect-mongo"); // Import the connect-mongo module
+const deleteRoutes = require("./router/deleterecord");
 
 const app = express();
 
@@ -73,6 +74,7 @@ app.use("/management", managemantRoutes);
 app.use("/record", recordRoutes);
 // set report routes
 app.use("/report", reportRoutes);
+app.use("/deleterecord", deleteRoutes);
 app.get("/", (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
