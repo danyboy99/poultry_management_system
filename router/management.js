@@ -316,6 +316,18 @@ router.get("/check-staff", isLoggedIn, (req, res) => {
   });
 });
 
+router.get("/filter-birdintake/:from/:to", managementControll.filterBirdIntake);
+router.get("/filter-birdpen/:from/:to", managementControll.filterBirdPen);
+router.get("/filter-birdremove/:from/:to", managementControll.filterBirdRemove);
+router.get("/filter-feedtype/:from/:to", managementControll.filterFeedType);
+router.get(
+  "/filter-feeddetails/:from/:to",
+  managementControll.filterFeedDetails
+);
+router.get("/filter-customer/:from/:to", managementControll.filterCustomer);
+router.get("/filter-staff/:from/:to", managementControll.filterStaff);
+router.get("/filter-supplier/:from/:to", managementControll.filterSupplier);
+
 //unprotected route
 
 router.post(

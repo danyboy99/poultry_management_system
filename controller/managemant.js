@@ -686,6 +686,159 @@ const getAllBirdRemoved = async (req, res) => {
     return err.message;
   }
 };
+const filterBirdIntake = async (req, res) => {
+  try {
+    const { from, to } = req.params;
+
+    const foundRecord = await BirdIntake.find({
+      date_taken: {
+        $gte: new Date(from),
+        $lte: new Date(to),
+      },
+    }).sort({ date: 1 });
+    if (!foundRecord || foundRecord.length === 0) {
+      return res.json([]);
+    }
+    return res.json(foundRecord);
+  } catch (err) {
+    console.log(err);
+    return res.json(err.message);
+  }
+};
+
+const filterBirdPen = async (req, res) => {
+  try {
+    const { from, to } = req.params;
+
+    const foundRecord = await BirdPen.find({
+      date: {
+        $gte: new Date(from),
+        $lte: new Date(to),
+      },
+    }).sort({ date: 1 });
+    if (!foundRecord || foundRecord.length === 0) {
+      return res.json([]);
+    }
+    return res.json(foundRecord);
+  } catch (err) {
+    console.log(err);
+    return res.json(err.message);
+  }
+};
+const filterBirdRemove = async (req, res) => {
+  try {
+    const { from, to } = req.params;
+
+    const foundRecord = await BirdRemoved.find({
+      date_taken: {
+        $gte: new Date(from),
+        $lte: new Date(to),
+      },
+    }).sort({ date: 1 });
+    if (!foundRecord || foundRecord.length === 0) {
+      return res.json([]);
+    }
+    return res.json(foundRecord);
+  } catch (err) {
+    console.log(err);
+    return res.json(err.message);
+  }
+};
+const filterFeedType = async (req, res) => {
+  try {
+    const { from, to } = req.params;
+
+    const foundRecord = await FeedType.find({
+      createdAt: {
+        $gte: new Date(from),
+        $lte: new Date(to),
+      },
+    }).sort({ date: 1 });
+    if (!foundRecord || foundRecord.length === 0) {
+      return res.json([]);
+    }
+    return res.json(foundRecord);
+  } catch (err) {
+    console.log(err);
+    return res.json(err.message);
+  }
+};
+const filterFeedDetails = async (req, res) => {
+  try {
+    const { from, to } = req.params;
+
+    const foundRecord = await FeedDetails.find({
+      createdAt: {
+        $gte: new Date(from),
+        $lte: new Date(to),
+      },
+    }).sort({ date: 1 });
+    if (!foundRecord || foundRecord.length === 0) {
+      return res.json([]);
+    }
+    return res.json(foundRecord);
+  } catch (err) {
+    console.log(err);
+    return res.json(err.message);
+  }
+};
+const filterCustomer = async (req, res) => {
+  try {
+    const { from, to } = req.params;
+
+    const foundRecord = await Customer.find({
+      createdAt: {
+        $gte: new Date(from),
+        $lte: new Date(to),
+      },
+    }).sort({ date: 1 });
+    if (!foundRecord || foundRecord.length === 0) {
+      return res.json([]);
+    }
+    return res.json(foundRecord);
+  } catch (err) {
+    console.log(err);
+    return res.json(err.message);
+  }
+};
+const filterStaff = async (req, res) => {
+  try {
+    const { from, to } = req.params;
+
+    const foundRecord = await Staff.find({
+      createdAt: {
+        $gte: new Date(from),
+        $lte: new Date(to),
+      },
+    }).sort({ date: 1 });
+    if (!foundRecord || foundRecord.length === 0) {
+      return res.json([]);
+    }
+    return res.json(foundRecord);
+  } catch (err) {
+    console.log(err);
+    return res.json(err.message);
+  }
+};
+const filterSupplier = async (req, res) => {
+  try {
+    const { from, to } = req.params;
+
+    const foundRecord = await Supplier.find({
+      createdAt: {
+        $gte: new Date(from),
+        $lte: new Date(to),
+      },
+    }).sort({ date: 1 });
+    if (!foundRecord || foundRecord.length === 0) {
+      return res.json([]);
+    }
+    return res.json(foundRecord);
+  } catch (err) {
+    console.log(err);
+    return res.json(err.message);
+  }
+};
 module.exports = {
   createStaff,
   findStaffByStaffNo,
@@ -710,4 +863,12 @@ module.exports = {
   getAllBirdPen,
   createBirdRemoved,
   getAllBirdRemoved,
+  filterBirdIntake,
+  filterBirdPen,
+  filterBirdRemove,
+  filterFeedType,
+  filterFeedDetails,
+  filterCustomer,
+  filterStaff,
+  filterSupplier,
 };

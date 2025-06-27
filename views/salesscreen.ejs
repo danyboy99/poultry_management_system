@@ -232,32 +232,56 @@
     <!-- Enhanced JavaScript for real-time calculations -->
     <script>
       document.addEventListener("DOMContentLoaded", function () {
-        const cratesInput = document.getElementById("no_of_crate");
-        const priceInput = document.getElementById("price");
+        const bigCrateInput = document.getElementById("big_egg_crate");
+        const smallCrateInput = document.getElementById("small_egg_crate");
+        const brokenCrateInput = document.getElementById("broken_egg_crate");
+        const bigPriceInput = document.getElementById("big_egg_price");
+        const smallPriceInput = document.getElementById("small_egg_price");
+        const brokenPriceInput = document.getElementById("broken_egg_price");
 
         const totalCratesDisplay = document.getElementById("totalCrates");
         const pricePerCrateDisplay = document.getElementById("pricePerCrate");
         const totalAmountDisplay = document.getElementById("totalAmount");
 
         function calculateTotals() {
-          const crates = parseFloat(cratesInput.value) || 0;
-          const price = parseFloat(priceInput.value) || 0;
-          const total = crates * price;
+          const bigCrates = parseFloat(bigCrateInput.value) || 0;
+          const smallCrates = parseFloat(smallCrateInput.value) || 0;
+          const brokenCrates = parseFloat(brokenCrateInput.value) || 0;
+          const bigPrice = parseFloat(bigPriceInput.value) || 0;
+          const smallPrice = parseFloat(smallPriceInput.value) || 0;
+          const brokenPrice = parseFloat(brokenPriceInput.value) || 0;
 
-          totalCratesDisplay.textContent = crates.toLocaleString();
+          const totalCrates = bigCrates + smallCrates + brokenCrates;
+          const totalAmount =
+            bigCrates * bigPrice +
+            smallCrates * smallPrice +
+            brokenCrates * brokenPrice;
+
+          // Optionally, show average price per crate
+          const pricePerCrate =
+            totalCrates > 0 ? totalAmount / totalCrates : 0;
+
+          totalCratesDisplay.textContent = totalCrates.toLocaleString();
           pricePerCrateDisplay.textContent = new Intl.NumberFormat("en-NG", {
             style: "currency",
             currency: "NGN",
-          }).format(price);
+          }).format(pricePerCrate);
           totalAmountDisplay.textContent = new Intl.NumberFormat("en-NG", {
             style: "currency",
             currency: "NGN",
-          }).format(total);
+          }).format(totalAmount);
         }
 
-        // Add event listeners for real-time calculation
-        cratesInput.addEventListener("input", calculateTotals);
-        priceInput.addEventListener("input", calculateTotals);
+        [
+          bigCrateInput,
+          smallCrateInput,
+          brokenCrateInput,
+          bigPriceInput,
+          smallPriceInput,
+          brokenPriceInput,
+        ].forEach((input) => {
+          input.addEventListener("input", calculateTotals);
+        });
 
         // Form submission enhancement
         const form = document.getElementById("salesForm");

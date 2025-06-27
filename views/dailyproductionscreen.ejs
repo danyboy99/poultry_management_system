@@ -257,7 +257,7 @@
                     >🥚 broken egg price</label
                   >
                   <input type="number" class="form-control"
-                  name="broken_egg_price" id="broken_egg_price
+                  name="broken_egg_price" id="broken_egg_price"
                   placeholder="Individual egg pieces" min="0" value="0" required
                   />
                 </div>
@@ -310,35 +310,35 @@
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const bigEggsInput = document.getElementById("big_Eggs");
-        const unsortedEggsInput = document.getElementById("unsorted_Eggs");
         const smallEggsInput = document.getElementById("small");
+        const brokenEggsInput = document.getElementById("broken_eggs_crate");
+        const bigEggPriceInput = document.getElementById("b_egg_price");
+        const smallEggPriceInput = document.getElementById("s_egg_price");
+        const brokenEggPriceInput = document.getElementById("broken_egg_price");
 
         const totalCratesDisplay = document.getElementById("totalCrates");
         const totalValueDisplay = document.getElementById("totalValue");
-        let bigEggPrice = document.getElementById("b_egg_price");
-        let smallEggPrice = document.getElementById("s_egg_price");
-
-        const productionPercentDisplay =
-          document.getElementById("productionPercent");
+        const productionPercentDisplay = document.getElementById("productionPercent");
 
         function calculateTotals() {
           const bigEggs = parseFloat(bigEggsInput.value) || 0;
-          const unsortedEggs = parseFloat(unsortedEggsInput.value) || 0;
           const smallEggs = parseFloat(smallEggsInput.value) || 0;
-          const eggPieces = parseFloat(eggPiecesInput.value) || 0;
-          const eggPrice = parseFloat(eggPriceInput.value) || 0;
+          const brokenEggs = parseFloat(brokenEggsInput.value) || 0;
+          const bigEggPrice = parseFloat(bigEggPriceInput.value) || 0;
+          const smallEggPrice = parseFloat(smallEggPriceInput.value) || 0;
+          const brokenEggPrice = parseFloat(brokenEggPriceInput.value) || 0;
 
           // Calculate totals
-          const totalCrates = bigEggs + smallEggs;
-          let bigEggTotal = bigEggs * 30 * bigEggPrice;
-          let smallEggTotal = smallEggs * 30 * smallEggPrice;
-
-          const totalValue = bigEggTotal + smallEggTotal;
+          const totalCrates = bigEggs + smallEggs + brokenEggs;
+          const bigEggTotal = bigEggs * 30 * bigEggPrice;
+          const smallEggTotal = smallEggs * 30 * smallEggPrice;
+          const brokenEggTotal = brokenEggs * 30 * brokenEggPrice;
+          const totalValue = bigEggTotal + smallEggTotal + brokenEggTotal;
 
           // Estimate production percentage (assuming 1000 birds per pen)
-          const estimatedBirds = 1000; // This should come from pen data
-          const totalEggsProduced = totalValue;
-          const productionPercent = (totalEggsProduced / estimatedBirds) * 100;
+          const estimatedBirds = 1000; // This should come from pen data if available
+          const totalEggsProduced = (bigEggs + smallEggs + brokenEggs) * 30;
+          const productionPercent = estimatedBirds > 0 ? (totalEggsProduced / estimatedBirds) * 100 : 0;
 
           // Update displays
           totalCratesDisplay.textContent = totalCrates.toFixed(1);
@@ -346,17 +346,17 @@
             style: "currency",
             currency: "NGN",
           }).format(totalValue);
-          productionPercentDisplay.textContent =
-            Math.min(productionPercent, 100).toFixed(1) + "%";
+          productionPercentDisplay.textContent = Math.min(productionPercent, 120).toFixed(1) + "%";
         }
 
         // Add event listeners
         [
           bigEggsInput,
-          unsortedEggsInput,
           smallEggsInput,
-          eggPiecesInput,
-          eggPriceInput,
+          brokenEggsInput,
+          bigEggPriceInput,
+          smallEggPriceInput,
+          brokenEggPriceInput,
         ].forEach((input) => {
           input.addEventListener("input", calculateTotals);
         });

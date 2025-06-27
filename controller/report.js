@@ -13,7 +13,7 @@ const getdailyProductionRecord = async (req, res) => {
       },
     }).sort({ date: 1 });
     if (!foundRecord || foundRecord.length === 0) {
-      return res.json("no record found");
+      return res.json([]);
     }
     return res.json(foundRecord);
   } catch (err) {
@@ -32,7 +32,7 @@ const getMedicationRecord = async (req, res) => {
       },
     }).sort({ date: 1 });
     if (!foundRecord || foundRecord.length === 0) {
-      return res.json("no record found");
+      return res.json([]);
     }
     return res.json(foundRecord);
   } catch (err) {
@@ -51,7 +51,7 @@ const getSuppliesRecord = async (req, res) => {
       },
     }).sort({ date: 1 });
     if (!foundRecord || foundRecord.length === 0) {
-      return res.json("no record found");
+      return res.json([]);
     }
     return res.json(foundRecord);
   } catch (err) {
@@ -70,7 +70,7 @@ const getSalesRecord = async (req, res) => {
       },
     }).sort({ date: 1 });
     if (!foundRecord || foundRecord.length === 0) {
-      return res.json("no record found");
+      return res.json([]);
     }
     return res.json(foundRecord);
   } catch (err) {

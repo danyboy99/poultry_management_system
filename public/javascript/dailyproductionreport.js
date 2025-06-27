@@ -6,6 +6,7 @@ const printableSection = document.getElementById("printableSection");
 const displayTr = document.getElementById("display-tr");
 const printBtn = document.getElementById("printbtn");
 const hideSec = document.getElementById("main-table");
+const mainTableBody = document.querySelector("#main-table tbody");
 
 submitBtn.addEventListener("click", (e) => {
   e.preventDefault();
@@ -22,36 +23,42 @@ submitBtn.addEventListener("click", (e) => {
   })
     .then((res) => res.json())
     .then((data) => {
-      hideSec.style.display = "none";
       let htmlContent = "";
-      htmlContent += `<tr> <th>_id</th>
-      <th>date</th>
-          <th>pen</th>
-          <th>stock_code</th>
-          <th>mortality</th>
-          <th>feed_code</th>
-          <th>feed_unit</th>
-          <th>feed_qty</th>
-          <th>price</th>
-          <th>total amount</th>
-          <th>big Egg</th>
-          <th>unsorted eggs</th>
-          <th>small</th>
-          <th>total crates</th>
-          <th>egg pieces</th>
-          <th>prod percent</th></tr>`;
-      data.forEach((item) => {
-        htmlContent += `<tr>`;
-        for (let key in item) {
-          htmlContent += `<td> ${item[key]} </td>`;
-        }
-        htmlContent += `</tr>`;
-      });
-
-      displayTr.innerHTML = htmlContent;
+      console.log("got outside:", data);
+      if (data.length > 0) {
+        console.log("got inside:", data);
+        data.forEach((item) => {
+          htmlContent += `<tr>
+            <td>${new Date(item.date).toLocaleDateString()}</td>
+            <td>${item.pen}</td>
+            <td>${item.stock_code}</td>
+            <td>${item.mortality}</td>
+            <td>${item.feed_code}</td>
+            <td>${item.feed_unit}</td>
+            <td>${item.feed_qty}</td>
+            <td>${item.big_eggs}</td>
+            <td>₦${Number(item.b_egg_price).toLocaleString()}</td>
+            <td>${item.small_eggs}</td>
+            <td>₦${Number(item.s_egg_price).toLocaleString()}</td>
+            <td>${item.broken_eggs_crate}</td>
+            <td>₦${Number(item.broken_egg_price).toLocaleString()}</td>
+            <td><strong>${item.total_egg_price}</strong></td>
+            <td>${Number(item.prod_percent).toFixed(1)}%</td>
+          </tr>`;
+        });
+      } else {
+        htmlContent = `<tr>
+          <td colspan="15" class="text-center p-4">
+            <div class="text-muted">
+              <h5>📭 No Records Found</h5>
+              <p>No daily production records found for the selected date range.</p>
+            </div>
+          </td>
+        </tr>`;
+      }
+      mainTableBody.innerHTML = htmlContent;
     });
 });
-
 printBtn.addEventListener("click", (e) => {
   e.preventDefault();
   searchDiv.style.display = "none";

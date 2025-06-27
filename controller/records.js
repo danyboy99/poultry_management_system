@@ -141,7 +141,7 @@ const createMedicationRecord = async (req, res) => {
   let successMsg = [];
   try {
     const { pen, medication_desc, drug, supplier, quantity, price } = req.body;
-    const foundPen = await BirdPen.findOne({ name: pen });
+    const foundPen = await BirdPen.findOne({ code: pen });
     const stock_code = foundPen.stock;
     const amount = price * quantity;
     const date = new Date();

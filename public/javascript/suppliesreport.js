@@ -6,6 +6,7 @@ const printableSection = document.getElementById("printableSection");
 const displayTr = document.getElementById("display-tr");
 const printBtn = document.getElementById("printbtn");
 const hideSec = document.getElementById("main-table");
+const mainTableBody = document.querySelector("#main-table tbody");
 
 submitBtn.addEventListener("click", (e) => {
   e.preventDefault();
@@ -22,33 +23,39 @@ submitBtn.addEventListener("click", (e) => {
   })
     .then((res) => res.json())
     .then((data) => {
-      hideSec.style.display = "none";
       let htmlContent = "";
-      htmlContent += `<tr> <th>_id</th>
-      <th>date</th>
-      <th>supplier</th>
-      <th>feed type</th>
-      <th>feed unit</th>
-      <th>stock bf</th>
-      <th>price</th>
-      <th>quantity</th>
-      <th>amount</th>
-      <th>remark</th>
-      <th>stock cf</th>
-      <th>staff name</th>
-      <th>staff No</th></tr>`;
-      data.forEach((item) => {
-        htmlContent += `<tr>`;
-        for (let key in item) {
-          htmlContent += `<td> ${item[key]} </td>`;
-        }
-        htmlContent += `</tr>`;
-      });
-
-      displayTr.innerHTML = htmlContent;
+      console.log("got outside:", data);
+      if (data.length > 0) {
+        console.log("got inside:", data);
+        data.forEach((item) => {
+          htmlContent += `<tr>
+            <td>${new Date(item.date).toLocaleDateString()}</td>
+            <td>${item.supplier}</td>
+            <td>${item.feed_type}</td>
+            <td>${item.feed_unit}</td>
+            <td>${item.stock_bf}</td>
+             <td>${Number(item.quantity).toLocaleString()}</td>
+            <td>₦${Number(item.price).toLocaleString()}</td>
+            <td>₦${Number(item.amount).toLocaleString()}</td>
+            <td>₦${Number(item.stock_cf).toLocaleString()}</td>
+            <td>₦${item.staff_name}</td>
+            <td>${item.staff_no}</td>
+             <td>${item.remark}</td>
+          </tr>`;
+        });
+      } else {
+        htmlContent = `<tr>
+          <td colspan="15" class="text-center p-4">
+            <div class="text-muted">
+              <h5>📭 No Records Found</h5>
+              <p>No daily production records found for the selected date range.</p>
+            </div>
+          </td>
+        </tr>`;
+      }
+      mainTableBody.innerHTML = htmlContent;
     });
 });
-
 printBtn.addEventListener("click", (e) => {
   e.preventDefault();
   searchDiv.style.display = "none";

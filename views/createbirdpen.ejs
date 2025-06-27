@@ -254,13 +254,15 @@
 
         function updateDisplays() {
           const code = codeInput.value || "-";
+          const noOfCage = parseInt(noOfCageInput.value) || 0;
           const capacity = parseInt(capacityInput.value) || 0;
           const stock = parseInt(stockInput.value) || 0;
+          const maxCapacity = noOfCage * capacity;
           const occupancy =
-            capacity > 0 ? ((stock / capacity) * 100).toFixed(1) : 0;
+            maxCapacity > 0 ? ((stock / maxCapacity) * 100).toFixed(1) : 0;
 
           penCodeDisplay.textContent = code;
-          maxCapacityDisplay.textContent = capacity.toLocaleString();
+          maxCapacityDisplay.textContent = maxCapacity.toLocaleString();
           currentStockDisplay.textContent = stock.toLocaleString();
           occupancyRateDisplay.textContent = occupancy + "%";
 
@@ -275,18 +277,20 @@
         }
 
         // Add event listeners
-        [codeInput, capacityInput, stockInput].forEach((input) => {
-          input.addEventListener("input", updateDisplays);
-        });
+        [codeInput, capacityInput, stockInput, noOfCageInput].forEach(
+          (input) => {
+            input.addEventListener("input", updateDisplays);
+          }
+        );
 
-        // Validate stock doesn't exceed capacity
+        // Validate stock doesn't exceed max capacity
         stockInput.addEventListener("input", function () {
+          const noOfCage = parseInt(noOfCageInput.value) || 0;
           const capacity = parseInt(capacityInput.value) || 0;
-          const no_of_cage = perseInt(noOfCageInput.value) || 0;
+          const maxCapacity = noOfCage * capacity;
           const stock = parseInt(this.value) || 0;
-          const totalExpectedBirds = capacity * no_of_cage;
-          if (stock > totalExpectedBirds && totalExpectedBirds > 0) {
-            this.setCustomValidity("Stock cannot exceed cage capacity");
+          if (stock > maxCapacity && maxCapacity > 0) {
+            this.setCustomValidity("Stock cannot exceed total pen capacity");
           } else {
             this.setCustomValidity("");
           }
