@@ -5,6 +5,7 @@ const { getAllBirdPen, getAllFeedCode } = require("../config/tools");
 const birdTypes = require("../model/TypeOfBird");
 const router = express.Router();
 const FeedDetails = require("../model/FeedDetails");
+const Supplier = require("../model/Supplier");
 
 //protected route section
 const isLoggedIn = (req, res, next) => {
@@ -60,7 +61,7 @@ router.get("/birdintake", async (req, res) => {
     birdType,
   });
 });
-router.post("/birdintake", managementControll.createBirdIntake);
+
 router.get(
   "/findstaffbystaffno/:staffno",
   managementControll.findStaffByStaffNo
@@ -175,6 +176,7 @@ router.get("/birdremoved", async (req, res) => {
     birdType,
   });
 });
+router.post("/birdintake", managementControll.createBirdIntake);
 router.post("/birdremoved", managementControll.createBirdRemoved);
 router.get("/allbirdremoved", managementControll.getAllBirdRemoved);
 router.get("/allbirdpen", managementControll.getAllBirdPen);
@@ -204,6 +206,12 @@ router.get("/searchstaff/:name", managementControll.searchStaffByName);
 
 // Search supplier by name (case-insensitive)
 router.get("/searchsupplier/:name", managementControll.searchSupplierByName);
+
+//search birdpen by code
+router.get("/searchbirdpen/:code", managementControll.searchBirdPenByCode);
+
+//search feedtype by code
+router.get("/searchfeedtype/:code", managementControll.searchFeedTypeByCode);
 
 // View/Check routes for management items
 router.get("/check-birdintake", isLoggedIn, (req, res) => {
@@ -327,7 +335,49 @@ router.get(
 router.get("/filter-customer/:from/:to", managementControll.filterCustomer);
 router.get("/filter-staff/:from/:to", managementControll.filterStaff);
 router.get("/filter-supplier/:from/:to", managementControll.filterSupplier);
+router.get("/logout", (req, res) => {
+  req.logout();
+  res.redirect("/");
+});
+router.get("/homepage-migrate", isLoggedIn, async (req, res) => {
+  const pens = await getAllBirdPen();
+  const birdType = birdTypes;
+  const user = req.user;
+  const supplier = await Supplier.find();
+  let errMsg = req.flash("error");
+  let successMsg = req.flash("success");
+  let directorStatus = false;
+  if (user.level == "director" || user.level == "manager") {
+    directorStatus = true;
+  }
 
+  const feed_details = await FeedDetails.find();
+  let reorderStatus = false;
+  let reorderMsg = [];
+  feed_details.forEach((list) => {
+    console.log("got outside the condition:", list.reorder_L, list.stock);
+    if (Number(list.reorder_L) >= Number(list.stock)) {
+      reorderStatus = true;
+      reorderMsg.push(`feed ${list.code} is already in reorder level !!!`);
+    }
+  });
+  console.log("supplier:", supplier);
+  const feedcode = await getAllFeedCode();
+  return res.render("homepage-M", {
+    directorStatus,
+    profile: user,
+    successMsg,
+    errMsg,
+    hasErr: errMsg.length > 0,
+    hasSuccess: successMsg.length > 0,
+    pens,
+    reorderStatus,
+    reorderMsg,
+    birdType,
+    supplier: supplier,
+    feedcode,
+  });
+});
 //unprotected route
 
 router.post(

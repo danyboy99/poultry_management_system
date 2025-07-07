@@ -1,0 +1,82 @@
+<div class="bird-group">
+  <h4>Create Medication Record</h4>
+  <form action="/record/medication" method="post">
+    <div class="bird-form-grid">
+      <div class="form-group">
+        <label for="pen" class="form-label">🏠 Select Pen</label>
+        <select name="pen" class="form-control form-select" id="pen" required>
+          <option value="">Choose pen to treat...</option>
+          <% pens.forEach(pen =>{ %>
+          <option value="<%= pen %>"><%= pen %></option>
+          <%}) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="drug" class="form-label">💊 Drug/Medicine Name</label>
+        <input
+          type="text"
+          class="form-control"
+          name="drug"
+          id="drug"
+          placeholder="Enter drug or medicine name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="supplier" class="form-label">🏪 Supplier/Pharmacy</label>
+        <input
+          type="text"
+          class="form-control"
+          name="supplier"
+          id="supplier"
+          placeholder="Enter supplier or pharmacy name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="quantity" class="form-label">📏 Quantity/Dosage</label>
+        <input
+          type="text"
+          class="form-control"
+          name="quantity"
+          id="quantity"
+          placeholder="Enter quantity and unit (e.g., 500ml, 10 tablets)"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="price" class="form-label">💰 Total Cost (₦)</label>
+        <input
+          type="number"
+          class="form-control"
+          name="price"
+          id="price"
+          placeholder="Enter total cost of medication"
+          min="0"
+          step="0.01"
+          required
+        />
+      </div>
+
+      <div class="form-group" style="grid-column: 1 / -1">
+        <label for="medication_desc" class="form-label"
+          >📝 Treatment Description</label
+        >
+        <textarea
+          class="form-control"
+          name="medication_desc"
+          id="medication_desc"
+          placeholder="Describe the condition being treated and treatment plan"
+          rows="3"
+          required
+        ></textarea>
+      </div>
+      <button type="submit" class="btn btn-success btn-save">
+        create medication record
+      </button>
+    </div>
+  </form>
+</div>

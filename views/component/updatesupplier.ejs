@@ -1,0 +1,152 @@
+<div class="bird-group">
+  <h4>Update Supplier</h4>
+  <form action="/management/birdremove" method="post">
+    <div class="search-supplier">
+      <div class="form-group">
+        <label for="supplier-name" class="form-label"> Supplier name</label>
+        <input
+          type="text"
+          class="form-control"
+          name="supplier-name"
+          id="search-supplier-name"
+          placeholder="Enter supplier name"
+          required
+        />
+      </div>
+      <button
+        type="button"
+        class="search-btn btn btn-success btn-save"
+        id="supplier-search-btn"
+      >
+        🔍 search
+      </button>
+    </div>
+    <div class="no-result" style="display: none" id="supplier-no-result">
+      <p>No staff found ..... try inputing the exact name .....</p>
+    </div>
+    <div class="loader" style="display: none" id="update-supplier-loader"></div>
+    <div
+      class="bird-form-grid"
+      id="supplier-update-container"
+      style="display: none"
+    >
+      <div class="form-group">
+        <label for="name" class="form-label">🏷️ Supplier ID</label>
+        <input
+          type="text"
+          class="form-control"
+          name="supplier_id"
+          id="update-supplier-supplier_id"
+          placeholder="Enter supplier ID"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="name" class="form-label">🏭 Supplier Name</label>
+        <input
+          type="text"
+          class="form-control"
+          name="name"
+          id="update-supplier-name"
+          placeholder="Enter supplier company name"
+          required
+        />
+      </div>
+      <div class="form-group" style="grid-column: 1 / -1">
+        <label for="address" class="form-label">📍 Supplier Address</label>
+        <textarea
+          class="form-control"
+          name="address"
+          id="update-supplier-address"
+          placeholder="Enter supplier complete address"
+          rows="3"
+          required
+        ></textarea>
+      </div>
+      <div class="form-group">
+        <label for="account_balance" class="form-label"
+          >💰 Initial Account Balance (₦)</label
+        >
+        <input
+          type="number"
+          class="form-control"
+          name="account_balance"
+          id="update-supplier-account_balance"
+          placeholder="Enter initial balance"
+          min="0"
+          step="0.01"
+          value="0"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="account_no" class="form-label">🏦 Account Number</label>
+        <input
+          type="text"
+          class="form-control"
+          name="account_no"
+          id="update-supplier-account_no"
+          placeholder="Enter bank account number"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="bank" class="form-label">🏛️ Bank Name</label>
+        <input
+          type="text"
+          class="form-control"
+          name="bank"
+          id="update-supplier-bank"
+          placeholder="Enter bank name"
+          required
+        />
+      </div>
+      <button type="submit" class="btn btn-success btn-save">
+        🏭 Update Supplier
+      </button>
+    </div>
+  </form>
+</div>
+<script>
+  const searchSupplierInput = document.getElementById("search-supplier-name");
+  const supplierSearchBtn = document.getElementById("supplier-search-btn");
+  const supplierNoResultDiv = document.getElementById("supplier-no-result");
+  const supplierUpdateContainer = document.getElementById(
+    "supplier-update-container"
+  );
+  const updateSupplierLoader = document.getElementById(
+    "update-supplier-loader"
+  );
+  supplierSearchBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    supplierNoResultDiv.style.display = "none";
+    supplierUpdateContainer.style.display = "none";
+    updateSupplierLoader.style.display = "block";
+    fetch(
+      `/management/searchsupplier/${encodeURIComponent(searchSupplierInput)}`
+    )
+      .then((response) => response.json())
+      .then((data) => {
+        updateSupplierLoader.style.display = "none";
+        if (!data) {
+          supplierNoResultDiv.style.display = "block";
+          return;
+        }
+        //show update form input
+        supplierUpdateContainer.style.display = "grid";
+        document.getElementById("update-supplier-name").value = data.name || "";
+
+        document.getElementById("update-supplier-supplier_id").value =
+          data.supplier_id || "";
+
+        document.getElementById("update-supplier-address").value =
+          data.address || "";
+
+        document.getElementById("update-supplier-account_no").value =
+          data.account_no || "";
+        document.getElementById("update-supplier-account_balance").value =
+          data.account_balance || "";
+        document.getElementById("update-supplier-bank").value = data.bank || "";
+      });
+  });
+</script>

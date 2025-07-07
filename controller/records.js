@@ -24,7 +24,7 @@ const createSuppliesRecord = async (req, res) => {
       let message = "no feed details found with this code and unit";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/record/supplies");
+      return res.redirect("/management/homepage-migrate");
     }
     let stock_bf = foundFeedDetails.stock;
     let stock_cf = Number(foundFeedDetails.stock) + Number(quantity);
@@ -46,18 +46,18 @@ const createSuppliesRecord = async (req, res) => {
       let message = "supplies record  created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/record/supplies");
+      return res.redirect("/management/homepage-migrate");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/record/supplies");
+      return res.redirect("/management/homepage-migrate");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/record/supplies");
+    return res.redirect("/management/homepage-migrate");
   }
 };
 
@@ -111,18 +111,18 @@ const createSalesRecord = async (req, res) => {
       let message = "sales record  created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/record/sales");
+      return res.redirect("/management/homepage-migrate");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/record/sales");
+      return res.redirect("/management/homepage-migrate");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/record/sales");
+    return res.redirect("/management/homepage-migrate");
   }
 };
 
@@ -160,18 +160,18 @@ const createMedicationRecord = async (req, res) => {
       let message = "medication record  created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/record/medication");
+      return res.redirect("/management/homepage-migrate");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/record/medication");
+      return res.redirect("/management/homepage-migrate");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/record/medication");
+    return res.redirect("/management/homepage-migrate");
   }
 };
 
@@ -210,7 +210,7 @@ const createDailyProductionRecord = async (req, res) => {
       let message = "no bird pen found with this name";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/record/dailyproduction");
+      return res.redirect("/management/homepage-migrate");
     }
     /**
      * Calculate Production Percentage for Poultry Farm
@@ -234,7 +234,7 @@ const createDailyProductionRecord = async (req, res) => {
 
       const productionPercentage = (totalEggsProduced / initialBirds) * 100;
       // Cap at 120% for rare cases
-      const finalPercentage = Math.min(productionPercentage, 120);
+      const finalPercentage = Math.min(productionPercentage, 100);
 
       // Round to 2 decimal places
       return Math.round(finalPercentage * 100) / 100;
@@ -252,7 +252,7 @@ const createDailyProductionRecord = async (req, res) => {
       let message = "no feed found with this code and unit";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/record/dailyproduction");
+      return res.redirect("/management/homepage-migrate");
     }
 
     console.log("foundFeed stock:", foundFeedDetails.stock);
@@ -261,7 +261,7 @@ const createDailyProductionRecord = async (req, res) => {
       let message = "the feed avalable is not up to the feed inputed";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/record/dailyproduction");
+      return res.redirect("/management/homepage-migrate");
     }
     //check if todays record already exist
     const foundRecord = await DailyProductionRecord.findOne({
@@ -273,7 +273,7 @@ const createDailyProductionRecord = async (req, res) => {
         "dailyproduction record already created for this pen today if to made a mistake delete the existing one";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/record/dailyproduction");
+      return res.redirect("/management/homepage-migrate");
     }
 
     //else create record
@@ -298,18 +298,18 @@ const createDailyProductionRecord = async (req, res) => {
       let message = "daily production record  created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/record/dailyproduction");
+      return res.redirect("/management/homepage-migrate");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/record/dailyproduction");
+      return res.redirect("/management/homepage-migrate");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/record/dailyproduction");
+    return res.redirect("/management/homepage-migrate");
   }
 };
 

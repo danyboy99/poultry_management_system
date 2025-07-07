@@ -1,0 +1,158 @@
+<div class="bird-group">
+  <h4>Create Daily Production Record</h4>
+  <form action="/record/dailyproduction" method="post">
+    <div class="bird-form-grid">
+      <div class="form-group">
+        <label for="pen" class="form-label">🏠 Select Pen</label>
+        <select name="pen" class="form-control form-select" id="pen" required>
+          <option value="">Choose a pen...</option>
+          <% pens.forEach(pen =>{ %>
+          <option value="<%= pen %>"><%= pen %></option>
+          <%}) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="mortality" class="form-label">💀 Mortality Count</label>
+        <input
+          type="number"
+          class="form-control"
+          name="mortality"
+          id="mortality"
+          placeholder="Number of birds that died today"
+          min="0"
+          value="0"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="feed_code" class="form-label">🏷️ Feed Code</label>
+        <select
+          name="feed_code"
+          class="form-control form-select"
+          id="feed_code"
+          required
+        >
+          <option value="">Select feed type...</option>
+          <% feedcode.forEach(feed =>{ %>
+          <option value="<%= feed %>"><%= feed %></option>
+          <%}) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="feed_unit" class="form-label">📏 Feed Unit</label>
+        <select
+          name="feed_unit"
+          class="form-control form-select"
+          id="feed_unit"
+          required
+        >
+          <option value="">Select unit...</option>
+          <option value="bag">Bag</option>
+          <option value="boxes">Boxes</option>
+          <option value="bottles">Bottles</option>
+          <option value="pieces">Pieces</option>
+          <option value="sachets">Sachets</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="feed_qty" class="form-label">🔢 Feed Quantity</label>
+        <input
+          type="number"
+          class="form-control"
+          name="feed_qty"
+          id="feed_qty"
+          placeholder="Enter quantity consumed"
+          min="0"
+          step="0.1"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="big_Eggs" class="form-label">🥚 Big Eggs (Crates)</label>
+        <input
+          type="number"
+          class="form-control"
+          name="big_Eggs"
+          id="big_Eggs"
+          placeholder="Number of big egg crates"
+          min="0"
+          value="0"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="small" class="form-label">🥚 Small Eggs (Crates)</label>
+        <input
+          type="number"
+          class="form-control"
+          name="small_egg"
+          id="small"
+          placeholder="Number of small egg crates"
+          min="0"
+          value="0"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="egg_Pieces" class="form-label">🥚 broken egg crate</label>
+        <input
+          type="number"
+          class="form-control"
+          name="broken_eggs_crate"
+          id="broken_eggs_crate"
+          placeholder="Individual egg pieces"
+          min="0"
+          value="0"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="big_Eggs" class="form-label"
+          >🥚 Big Eggs Crates(Price)
+        </label>
+        <input
+          type="number"
+          class="form-control"
+          name="b_egg_price"
+          id="b_egg_price"
+          placeholder="Number of big egg crates"
+          min="0"
+          value="0"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="unsorted_Eggs" class="form-label"
+          >🥚 small Eggs Crates (Price)</label
+        >
+        <input
+          type="number"
+          class="form-control"
+          name="s_egg_price"
+          id="s_egg_price"
+          placeholder="Number of unsorted egg crates"
+          min="0"
+          value="0"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="egg_Pieces" class="form-label">🥚 broken egg price</label>
+        <input
+          type="number"
+          class="form-control"
+          name="broken_egg_price"
+          id="broken_egg_price"
+          placeholder="Individual egg pieces"
+          min="0"
+          value="0"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-success btn-save">
+        Create Daily Production Record
+      </button>
+    </div>
+  </form>
+</div>

@@ -105,10 +105,13 @@ const createBirdIntake = async (
   price,
   cost,
   level,
+  stock_bf,
+  stock_af,
   attenedant_name,
   attenedant_staff_no
 ) => {
   try {
+    console.log("got here service");
     const createdBirdIntake = new BirdIntake({
       batch_code,
       type,
@@ -119,6 +122,8 @@ const createBirdIntake = async (
       price,
       cost,
       level,
+      stock_bf,
+      stock_af,
       attenedant_name,
       attenedant_staff_no,
     });
@@ -372,10 +377,12 @@ const updateCustomer = async (
   bank
 ) => {
   try {
+    console.log("oldname service:", oldname);
     // Case-insensitive search for the customer
     const foundCustomer = await Customer.findOne({
-      name: { $regex: new RegExp(oldname, "i") },
+      name: oldname,
     });
+    console.log("foundCustomer inside service:", foundCustomer);
     if (foundCustomer) {
       foundCustomer.name = name;
       foundCustomer.address = address;
@@ -520,6 +527,9 @@ const createBirdRemoved = async (
   no_of_bird,
   pen,
   level,
+  reason_for_removal,
+  stock_bf,
+  stock_af,
   attenedant_name,
   attenedant_staff_no
 ) => {
@@ -531,6 +541,9 @@ const createBirdRemoved = async (
       no_of_bird,
       pen,
       level,
+      reason_for_removal,
+      stock_bf,
+      stock_af,
       attenedant_name,
       attenedant_staff_no,
     });

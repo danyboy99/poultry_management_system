@@ -1,0 +1,137 @@
+<nav class="sidebar-nav">
+  <ul id="navMenu">
+    <li>
+      <button class="nav-btn home-btn" data-target="main-container">
+        Home
+      </button>
+    </li>
+    <li class="has-dropdown">
+      <button class="dropdown-toggle">management</button>
+      <ul>
+        <li>
+          <button class="nav-btn" data-target="birdintake-input">
+            Create Bird Intake
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="birdremove-input">
+            Create Bird Removal
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="feedtype-input">
+            Create Feed Type
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="birdpen-input">
+            Create Bird Pen
+          </button>
+        </li>
+        <% if(directorStatus){ %>
+        <li>
+          <button class="nav-btn" data-target="staff-input">
+            Create Staff
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="customer-input">
+            Create Customer
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="supplier-input">
+            Create Supplier
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="feeddetails-input">
+            Create/update Feed Details
+          </button>
+        </li>
+        <%}%>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <button class="dropdown-toggle">record</button>
+      <ul>
+        <li>
+          <button class="nav-btn" data-target="dailyproductionrecord-input">
+            Create Daily Production Record
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="medicationrecord-input">
+            Create Medication Record
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="suppliesrecord-input">
+            Create Supplies Record
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="salesrecord-input">
+            Create Sales Record
+          </button>
+        </li>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <button class="dropdown-toggle">report</button>
+      <ul>
+        <li>
+          <button class="nav-btn" data-target="dailyproduction-view">
+            Daily Production Report
+          </button>
+        </li>
+        <li><button>Medication Report</button></li>
+        <li><button>Supplies Report</button></li>
+        <li><button>Sales Report</button></li>
+        <li><button>Bird Intake Report</button></li>
+        <li><button>Bird Removed Report</button></li>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <button class="dropdown-toggle">Views</button>
+      <ul>
+        <li><button>Bird Pen</button></li>
+        <li><button>Feed Details</button></li>
+        <li><button>Feed Type</button></li>
+      </ul>
+    </li>
+    <% if(directorStatus){ %>
+    <li><a href="/deleterecord/">Delete Record Page</a></li>
+    <li class="has-dropdown">
+      <button class="dropdown-toggle">Update Records</button>
+      <ul>
+        <li>
+          <button class="nav-btn" data-target="updatestaff-input">
+            Update Staff
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="updatecustomer-input">
+            Update Customer
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="updatesupplier-input">
+            Update Supplier
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="updatebirdpen-input">
+            update Bird Pen
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="updatefeedtype-input">
+            update Feed Type
+          </button>
+        </li>
+      </ul>
+    </li>
+    <%}%>
+  </ul>
+</nav>

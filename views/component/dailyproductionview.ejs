@@ -1,0 +1,46 @@
+<div class="dailyproductionview" id="dailyproductionview">
+  <h4>Daily Production Report</h4>
+  <div class="filter-container">
+    <div class="form-group">
+      <label for="from" class="form-label">📅 From Date</label>
+      <input type="date" class="form-control" name="from" id="from" required />
+    </div>
+    <div class="form-group">
+      <label for="to" class="form-label">📅 To Date</label>
+      <input type="date" class="form-control" name="to" id="to" required />
+    </div>
+    <button id="dailyproduction_fiter_btn">Generate Report</button>
+  </div>
+  <div
+    class="loader"
+    style="display: none"
+    id="view-dailyproduction-loader"
+  ></div>
+  <div
+    class="dailyproduction-record"
+    id="dailyproduction-record"
+    style="display: none"
+  >
+    <div class="dailyproduction-header" id="dailyproduction-header">
+      <p>Date</p>
+      <p>Pen</p>
+      <p>Stock Code</p>
+      <p>Mortality</p>
+      <p>Feed Code</p>
+      <p>Feed Unit</p>
+      <p>Feed Qty</p>
+      <p>Big Eggs</p>
+      <p>B_Eggs Price</p>
+      <p>Small Eggs</p>
+      <p>S_Eggs Price</p>
+      <p>broken Eggs</p>
+      <p>Broken Egg Price</p>
+      <p>Total Price</p>
+      <p>Production %</p>
+    </div>
+    <div
+      class="dailyproduction-record-row"
+      id="dailyproduction-record-row"
+    ></div>
+  </div>
+</div>

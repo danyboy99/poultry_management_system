@@ -1,0 +1,176 @@
+<div class="bird-group">
+  <h4>Update Bird Pen</h4>
+  <form action="/management/birdremove" method="post">
+    <div class="search-birdpen">
+      <div class="form-group">
+        <label for="pen" class="form-label">🏠 pick Pen </label>
+        <select
+          name="pen"
+          class="form-control form-select"
+          id="search-birdpen"
+          required
+        >
+          <option value="">Select pen...</option>
+          <% pens.forEach(pen =>{ %>
+          <option value="<%= pen %>"><%= pen %></option>
+          <%}) %>
+        </select>
+      </div>
+      <button
+        type="button"
+        class="search-btn btn btn-success btn-save"
+        id="birdpen-search-btn"
+      >
+        🔍 search
+      </button>
+    </div>
+    <div class="no-result" style="display: none" id="birdpen-no-result">
+      <p>No staff found ..... try inputing the exact name .....</p>
+    </div>
+    <div class="loader" style="display: none" id="update-birdpen-loader"></div>
+    <div
+      class="bird-form-grid"
+      id="update-birdpen-container"
+      style="display: none"
+    >
+      <div class="form-group">
+        <label for="code" class="form-label">🏷️ Pen Code</label>
+        <input
+          type="text"
+          class="form-control"
+          name="code"
+          id="update-birdprn-code"
+          placeholder="Enter unique pen code (e.g., PEN001)"
+          required
+          style="text-transform: uppercase"
+        />
+        <small class="text-muted">Use a unique identifier for this pen</small>
+      </div>
+
+      <div class="form-group">
+        <label for="name" class="form-label">🏠 Pen Name</label>
+        <input
+          type="text"
+          class="form-control"
+          name="name"
+          id="update-birdprn-name"
+          placeholder="Enter descriptive pen name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cage_capacity" class="form-label">🏠No Of Cage</label>
+        <input
+          type="number"
+          class="form-control"
+          name="no_of_cage"
+          id="update-birdprn-no_of_cage"
+          placeholder="Enter maximum bird capacity"
+          required
+        />
+        <small class="text-muted"
+          >Maximum number of cages this pen can hold</small
+        >
+      </div>
+      <div class="form-group">
+        <label for="cage_capacity" class="form-label">🏠 Cage Capacity</label>
+        <input
+          type="number"
+          class="form-control"
+          name="cage_capacity"
+          id="update-birdprn-cage_capacity"
+          placeholder="Enter maximum bird capacity"
+          required
+        />
+        <small class="text-muted"
+          >Maximum number of birds this cage can hold</small
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="stock" class="form-label">🐔 Total Current Stock</label>
+        <input
+          type="number"
+          class="form-control"
+          name="stock"
+          id="update-birdprn-stock"
+          placeholder="Enter current bird count"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="type" class="form-label">🐔 Bird Type</label>
+        <select
+          name="type"
+          class="form-control form-select"
+          id="update-birdprn-type"
+          required
+        >
+          <option value="">Select bird type...</option>
+          <option value="Layer">Layer</option>
+          <option value="Broiler">Broiler</option>
+          <option value="Cockerel">Cockerel</option>
+          <option value="Native">Native</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="batch" class="form-label">📋 Batch Code</label>
+        <input
+          type="text"
+          class="form-control"
+          name="batch"
+          id="update-birdprn-batch"
+          placeholder="Enter batch identifier"
+          required
+        />
+      </div>
+      <button type="submit" class="btn btn-success btn-save">
+        Update Bird Pen
+      </button>
+    </div>
+  </form>
+</div>
+<script>
+  const updateBirdPenContainer = document.getElementById(
+    "update-birdpen-container"
+  );
+  const birdPenSearchInput = document.getElementById("search-birdpen");
+  const birdPenSearchBtn = document.getElementById("birdpen-search-btn");
+  const birdPenNoResult = document.getElementById("birdpen-no-result");
+  const updateBirdPenLoader = document.getElementById("update-birdpen-loader");
+  birdPenSearchBtn.addEventListener("click", () => {
+    birdPenNoResult.style.display = "none";
+    updateBirdPenContainer.style.display = "none";
+    updateBirdPenLoader.style.display = "block";
+    fetch(
+      `/management/searchbirdpen/${encodeURIComponent(
+        birdPenSearchInput.value
+      )}`
+    )
+      .then((response) => response.json())
+      .then((data) => {
+        if (!data) {
+          updateBirdPenLoader.style.display = "none";
+          birdPenNoResult.style.display = "block";
+          return;
+        }
+        //show input with current details
+        updateBirdPenLoader.style.display = "none";
+        updateBirdPenContainer.style.display = "grid";
+        document.getElementById("update-birdprn-code").value = data.code || "";
+        document.getElementById("update-birdprn-name").value = data.name || "";
+        document.getElementById("update-birdprn-no_of_cage").value =
+          data.no_of_cage || "";
+        document.getElementById("update-birdprn-cage_capacity").value =
+          data.cage_capacity || "";
+        document.getElementById("update-birdprn-stock").value =
+          data.stock || "";
+        document.getElementById("update-birdprn-type").value = data.type || "";
+        document.getElementById("update-birdprn-batch").value =
+          data.batch || "";
+      });
+  });
+</script>

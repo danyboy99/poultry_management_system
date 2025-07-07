@@ -1,0 +1,103 @@
+<div class="bird-group">
+  <h4>Create Sales Record</h4>
+  <form action="/record/sales" method="post">
+    <div class="bird-form-grid">
+      <div class="form-group">
+        <label for="customer" class="form-label">👤 Customer Name</label>
+        <input
+          type="text"
+          class="form-control"
+          name="customer"
+          id="customer"
+          placeholder="Enter customer name"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="no_of_crate" class="form-label">📦 Big Egg Crates</label>
+        <input
+          type="number"
+          class="form-control"
+          name="big_egg_crate"
+          id="big_egg_crate"
+          placeholder="Enter number of crates"
+          min="1"
+        />
+      </div>
+      <div class="form-group">
+        <label for="no_of_crate" class="form-label">📦 Small Egg Crates</label>
+        <input
+          type="number"
+          class="form-control"
+          name="small_egg_crate"
+          id="small_egg_crate"
+          placeholder="Enter number of crates"
+          min="1"
+        />
+      </div>
+      <div class="form-group">
+        <label for="no_of_crate" class="form-label">📦 Broken Egg Crates</label>
+        <input
+          type="number"
+          class="form-control"
+          name="broken_egg_crate"
+          id="broken_egg_crate"
+          placeholder="Enter number of crates"
+          min="1"
+        />
+      </div>
+      <div class="form-group">
+        <label for="no_of_crate" class="form-label"
+          >📦 Big Egg Price (per crate)</label
+        >
+        <input
+          type="number"
+          class="form-control"
+          name="big_egg_price"
+          id="big_egg_price"
+          placeholder="Enter number of crates"
+          min="1"
+        />
+      </div>
+      <div class="form-group">
+        <label for="no_of_crate" class="form-label">
+          Small Egg Price (per crate)</label
+        >
+        <input
+          type="number"
+          class="form-control"
+          name="small_egg_price"
+          id="small_egg_price"
+          placeholder="Enter number of crates"
+          min="1"
+        />
+      </div>
+      <div class="form-group">
+        <label for="no_of_crate" class="form-label">
+          Broken Egg Price (per crate)</label
+        >
+        <input
+          type="number"
+          class="form-control"
+          name="broken_egg_price"
+          id="broken_egg_price"
+          placeholder="Enter number of crates"
+          min="1"
+        />
+      </div>
+      <div class="form-group">
+        <label for="remark" class="form-label">📝 Remarks</label>
+        <textarea
+          class="form-control"
+          name="remark"
+          id="remark"
+          placeholder="Enter any additional remarks or notes"
+          rows="3"
+        ></textarea>
+      </div>
+      <button type="submit" class="btn btn-success btn-save">
+        Create Sales Record
+      </button>
+    </div>
+  </form>
+</div>
