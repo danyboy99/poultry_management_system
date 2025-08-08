@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Bird Removal - Farm Management System</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f8f5f0;
+        color: #4a4a4a;
+        line-height: 1.6;
+      }
+
+      main {
+        margin-left: 280px;
+        margin-top: 70px;
+        padding: 1.5rem;
+        min-height: calc(100vh - 70px);
+        max-width: 800px;
+      }
+
+      .page-header {
+        background: #d9c7a3;
+        border: 1px solid #3c4f3e;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #3c4f3e;
+      }
+
+      .page-header h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #3c4f3e;
+        margin-bottom: 0.5rem;
+      }
+
+      .page-header p {
+        color: #4a4a4a;
+        font-size: 0.9rem;
+      }
+
+      .form-container {
+        background: #d9c7a3;
+        border: 1px solid #3c4f3e;
+        border-radius: 8px;
+        padding: 1.5rem;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+
+      .form-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #3c4f3e;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        padding: 0.75rem;
+        border: 1px solid #3c4f3e;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: border-color 0.2s ease;
+        background: #f8f5f0;
+      }
+
+      .form-textarea {
+        resize: vertical;
+        min-height: 80px;
+        font-family: inherit;
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: #9c3d25;
+        box-shadow: 0 0 0 3px rgba(156, 61, 37, 0.1);
+      }
+
+      .form-input::placeholder,
+      .form-textarea::placeholder {
+        color: #4a4a4a;
+      }
+
+      .form-select {
+        cursor: pointer;
+      }
+
+      .submit-btn {
+        background: #9c3d25;
+        color: white;
+        padding: 0.875rem 2rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      .submit-btn:hover {
+        background: #7a2f1c;
+      }
+
+      /* Details Cards Styles */
+      .details-card {
+        background: #f8f5f0;
+        border: 1px solid #3c4f3e;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-top: 1rem;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+      }
+
+      .details-card.show {
+        opacity: 1;
+        transform: translateY(0);
+        display: block !important;
+      }
+
+      .details-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #3c4f3e;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0.75rem;
+      }
+
+      .detail-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem;
+        background: #d9c7a3;
+        border-radius: 6px;
+        border: 1px solid #3c4f3e;
+      }
+
+      .detail-label {
+        font-weight: 500;
+        color: #3c4f3e;
+        font-size: 0.85rem;
+      }
+
+      .detail-value {
+        font-weight: 600;
+        color: #4a4a4a;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        main {
+          margin-left: 0;
+          padding: 1rem;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .page-header {
+          padding: 1rem;
+        }
+
+        .form-container {
+          padding: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- header -->
+    <%- include('component/header') %>
+    <!--navigation-->
+    <%- include('component/navigation') %>
+
+    <!-- Flash Messages -->
+    <%- include('component/flash-messages') %>
+    <main>
+      <div class="page-header">
+        <h1>Create Bird Removal Record</h1>
+        <p>Record birds being removed from the farm with reasons and details</p>
+      </div>
+
+      <div class="form-container">
+        <form action="/management/birdremoved" method="POST">
+          <div class="form-grid">
+            <!-- 1. Pen Location (First) -->
+            <div class="form-group">
+              <label class="form-label">Pen Location</label>
+              <select name="pen" id="penSelect" class="form-select" required>
+                <option value="">Select pen</option>
+                <% pens.forEach(pen =>{ %>
+                <option
+                  value="<%= pen.code %>"
+                  data-name="<%= pen.name %>"
+                  data-type="<%= pen.type %>"
+                  data-stock="<%= pen.stock %>"
+                  data-capacity="<%= pen.capacity %>"
+                >
+                  <%= pen.code %> - <%= pen.name %>
+                </option>
+                <%}) %>
+              </select>
+            </div>
+
+            <!-- Pen Details Display -->
+            <div class="details-card" id="penDetails" style="display: none">
+              <h4 class="details-title">🏠 Pen Details</h4>
+              <div class="details-grid">
+                <div class="detail-item">
+                  <span class="detail-label">Code:</span>
+                  <span class="detail-value" id="penCode">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Name:</span>
+                  <span class="detail-value" id="penName">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Type:</span>
+                  <span class="detail-value" id="penType">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Current Stock:</span>
+                  <span class="detail-value" id="penStock">0</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Capacity:</span>
+                  <span class="detail-value" id="penCapacity">0</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Available Space:</span>
+                  <span class="detail-value" id="penAvailable">0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Other Details (After pen selection) -->
+            <div class="form-group">
+              <label class="form-label">Bird Quantity</label>
+              <input
+                type="number"
+                class="form-input"
+                placeholder="Enter number of birds"
+                name="qty"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Date of Removal</label>
+              <input
+                type="date"
+                class="form-input"
+                name="date_taken"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Bird Level</label>
+              <select name="level" id="level" class="form-select" required>
+                <option value="">Select level</option>
+                <option value="DOC">DOC - Day Old Chicks</option>
+                <option value="POC">POC - Point of Cage</option>
+                <option value="POL">POL - Point of Lay</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Batch Code</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="e.g., BATCH001"
+                name="batch_code"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Price Per Bird</label>
+              <input
+                type="number"
+                class="form-input"
+                placeholder="Enter price per bird"
+                name="price_per_bird"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Amount Paid</label>
+              <input
+                type="number"
+                class="form-input"
+                placeholder="Enter amount paid"
+                name="amount_paid"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Reason for Removal</label>
+              <textarea
+                class="form-textarea"
+                placeholder="Describe the reason for bird removal (e.g., mortality, sale, transfer)"
+                name="reason_for_removal"
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Create Bird Removal Record
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const penSelect = document.getElementById("penSelect");
+
+        // Pen selection handler
+        penSelect.addEventListener("change", function () {
+          const selectedOption = this.options[this.selectedIndex];
+          const penDetails = document.getElementById("penDetails");
+
+          if (this.value) {
+            // Show pen details
+            const stock = parseInt(selectedOption.dataset.stock) || 0;
+            const capacity = parseInt(selectedOption.dataset.capacity) || 0;
+            const available = capacity - stock;
+
+            document.getElementById("penCode").textContent = this.value;
+            document.getElementById("penName").textContent =
+              selectedOption.dataset.name || "-";
+            document.getElementById("penType").textContent =
+              selectedOption.dataset.type || "-";
+            document.getElementById("penStock").textContent =
+              stock.toLocaleString();
+            document.getElementById("penCapacity").textContent =
+              capacity.toLocaleString();
+            document.getElementById("penAvailable").textContent =
+              available.toLocaleString();
+
+            penDetails.style.display = "block";
+            setTimeout(() => penDetails.classList.add("show"), 10);
+          } else {
+            penDetails.classList.remove("show");
+            setTimeout(() => (penDetails.style.display = "none"), 300);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

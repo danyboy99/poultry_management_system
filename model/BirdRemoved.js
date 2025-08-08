@@ -38,6 +38,18 @@ const birdRemovedSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    sales_price_per_bird: {
+      type: Number,
+      required: true,
+    },
+    total_amount: {
+      type: Number,
+      required: true,
+    },
+    amount_paid: {
+      type: Number,
+      required: true,
+    },
     attenedant_name: {
       type: String,
       required: true,

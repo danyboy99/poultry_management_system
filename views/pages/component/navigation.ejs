@@ -1,0 +1,590 @@
+<!-- Side Navigation -->
+<nav class="sidebar" id="sidebar">
+  <!-- Logo Section -->
+  <div class="sidebar-logo">
+    <div class="logo-content">
+      <div class="logo-icon">🐔</div>
+      <div class="logo-text">
+        <h3>Desires Poultry</h3>
+        <span>Management System</span>
+      </div>
+    </div>
+    <!-- Mobile Close Button -->
+    <button class="mobile-close-btn" onclick="toggleSidebar()">
+      <span class="close-icon">✕</span>
+    </button>
+  </div>
+
+  <!-- Navigation Menu -->
+  <ul class="nav-menu">
+    <!-- Home -->
+    <li class="nav-item">
+      <a href="/management/homepage" class="nav-link">
+        <i class="nav-icon">🏠</i>
+        <span class="nav-text">Dashboard</span>
+      </a>
+    </li>
+
+    <!-- Management Dropdown -->
+    <li class="nav-item dropdown">
+      <button class="nav-link dropdown-toggle" data-dropdown="management">
+        <i class="nav-icon">⚙️</i>
+        <span class="nav-text">Management</span>
+        <i class="dropdown-arrow">▼</i>
+      </button>
+      <ul class="dropdown-menu" id="management">
+        <li>
+          <a href="/management/create-feedtype" class="dropdown-link">
+            Create Feed Type</a
+          >
+        </li>
+        <li>
+          <a href="/management/create-birdpen" class="dropdown-link">
+            Create Bird Pen</a
+          >
+        </li>
+        <% if(typeof adminstatus !== 'undefined' && adminstatus){ %>
+        <li>
+          <a href="/management/create-feeddetails" class="dropdown-link">
+            Create Feed Details</a
+          >
+        </li>
+        <li>
+          <a href="/management/create-staff" class="dropdown-link">
+            Create Staff</a
+          >
+        </li>
+        <li>
+          <a href="/management/create-customer" class="dropdown-link">
+            Create Customer</a
+          >
+        </li>
+        <li>
+          <a href="/management/create-supplier" class="dropdown-link">
+            Create Supplier</a
+          >
+        </li>
+        <% }%>
+        <li>
+          <a href="/management/create-eggtype" class="dropdown-link">
+            Create EggType</a
+          >
+        </li>
+      </ul>
+    </li>
+
+    <!-- Records Dropdown -->
+    <li class="nav-item dropdown">
+      <button class="nav-link dropdown-toggle" data-dropdown="records">
+        <i class="nav-icon">📊</i>
+        <span class="nav-text">Records</span>
+        <i class="dropdown-arrow">▼</i>
+      </button>
+      <ul class="dropdown-menu" id="records">
+        <li>
+          <a href="/record/create-dailyproductionrecord" class="dropdown-link">
+            Daily Production</a
+          >
+        </li>
+        <li>
+          <a href="/record/create-medicationrecord" class="dropdown-link">
+            Medication Record</a
+          >
+        </li>
+        <li>
+          <a href="/record/create-suppliesrecord" class="dropdown-link">
+            Supplies Record</a
+          >
+        </li>
+        <li>
+          <a href="/record/create-salesrecord" class="dropdown-link">
+            Sales Record</a
+          >
+        </li>
+        <li>
+          <a href="/management/create-birdintake" class="dropdown-link">
+            Bird Intake</a
+          >
+        </li>
+        <li>
+          <a href="/management/create-birdremoval" class="dropdown-link">
+            Bird Removal</a
+          >
+        </li>
+      </ul>
+    </li>
+
+    <!-- Reports Dropdown -->
+    <li class="nav-item dropdown">
+      <button class="nav-link dropdown-toggle" data-dropdown="reports">
+        <i class="nav-icon">📈</i>
+        <span class="nav-text">Reports</span>
+        <i class="dropdown-arrow">▼</i>
+      </button>
+      <ul class="dropdown-menu" id="reports">
+        <li>
+          <a href="/report/view-dailyproduction" class="dropdown-link">
+            Production Report</a
+          >
+        </li>
+        <li>
+          <a href="/report/view-medication" class="dropdown-link">
+            Medication Report</a
+          >
+        </li>
+        <li>
+          <a href="/report/view-supplies" class="dropdown-link">
+            Supplies Report</a
+          >
+        </li>
+        <li>
+          <a href="/report/view-sales" class="dropdown-link"> Sales Report</a>
+        </li>
+        <li>
+          <a href="/management/view-birdintake" class="dropdown-link">
+            Intake Report</a
+          >
+        </li>
+        <li>
+          <a href="/management/view-birdremove" class="dropdown-link">
+            Removal Report</a
+          >
+        </li>
+      </ul>
+    </li>
+
+    <!-- Views Dropdown -->
+    <li class="nav-item dropdown">
+      <button class="nav-link dropdown-toggle" data-dropdown="views">
+        <i class="nav-icon">👁️</i>
+        <span class="nav-text">Views</span>
+        <i class="dropdown-arrow">▼</i>
+      </button>
+      <ul class="dropdown-menu" id="views">
+        <li>
+          <a href="/management/view-birdpen" class="dropdown-link">
+            View Bird Pen</a
+          >
+        </li>
+        <li>
+          <a href="/management/view-feedtype" class="dropdown-link">
+            View Feed Type</a
+          >
+        </li>
+        <li>
+          <a href="/management/view-eggtype" class="dropdown-link">
+            View Egg Type</a
+          >
+        </li>
+        <li>
+          <a href="/management/view-feeddetails" class="dropdown-link">
+            View Feed Details</a
+          >
+        </li>
+        <% if(typeof adminstatus !== 'undefined' && adminstatus){ %>
+
+        <li>
+          <a href="/management/view-customer" class="dropdown-link">
+            View Customer</a
+          >
+        </li>
+        <li>
+          <a href="/management/view-staff" class="dropdown-link"> View Staff</a>
+        </li>
+        <li>
+          <a href="/management/view-supplier" class="dropdown-link">
+            View Supplier</a
+          >
+        </li>
+        <% } %>
+      </ul>
+    </li>
+
+    <!-- Update Records -->
+    <% if(typeof adminstatus !== 'undefined' && adminstatus) { %>
+    <li class="nav-item dropdown">
+      <button class="nav-link dropdown-toggle" data-dropdown="views">
+        <i class="nav-icon">✏️</i>
+        <span class="nav-text">Update Records</span>
+        <i class="dropdown-arrow">▼</i>
+      </button>
+      <ul class="dropdown-menu" id="views">
+        <li>
+          <a href="/management/update-birdpen" class="dropdown-link">
+            update Bird Pen</a
+          >
+        </li>
+        <li>
+          <a href="/management/update-feedtype" class="dropdown-link">
+            update Feed type
+          </a>
+        </li>
+        <li>
+          <a href="/management/update-eggtype" class="dropdown-link">
+            update Egg Type</a
+          >
+        </li>
+        <li>
+          <a href="/management/update-staff" class="dropdown-link">
+            update Staff</a
+          >
+        </li>
+        <li>
+          <a href="/management/update-customer" class="dropdown-link">
+            update Customer</a
+          >
+        </li>
+        <li>
+          <a href="/management/update-supplier" class="dropdown-link">
+            update Supplier</a
+          >
+        </li>
+        <li>
+          <a href="/management/update-staffpassword" class="dropdown-link">
+            update Staff - password</a
+          >
+        </li>
+      </ul>
+    </li>
+    <% } %>
+  </ul>
+</nav>
+
+<!-- Mobile Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Navigation Styles -->
+<style>
+  /* Sidebar Styles */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(135deg, #3c4f3e 0%, #2d3a2f 100%);
+    color: #f8f5f0;
+    z-index: 1000;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+  }
+
+  /* Logo Section */
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid rgba(248, 245, 240, 0.2);
+    background: rgba(217, 199, 163, 0.1);
+  }
+
+  .logo-content {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Mobile Close Button */
+  .mobile-close-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: #f8f5f0;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+
+  .mobile-close-btn:hover {
+    background: rgba(217, 199, 163, 0.2);
+  }
+
+  .close-icon {
+    display: block;
+    line-height: 1;
+  }
+
+  .logo-icon {
+    font-size: 2rem;
+    margin-right: 0.75rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-5px);
+    }
+    60% {
+      transform: translateY(-2px);
+    }
+  }
+
+  .logo-text h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .logo-text span {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    font-weight: 300;
+  }
+
+  /* Navigation Menu */
+  .nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.875rem 1rem;
+    color: #f8f5f0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    background: none;
+    width: 100%;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .nav-link:hover {
+    background: rgba(217, 199, 163, 0.2);
+    padding-left: 1.5rem;
+  }
+
+  .nav-link.active {
+    background: rgba(156, 61, 37, 0.3);
+    border-right: 3px solid #9c3d25;
+  }
+
+  .nav-icon {
+    margin-right: 0.75rem;
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+  }
+
+  .nav-text {
+    flex: 1;
+    font-weight: 500;
+  }
+
+  .dropdown-arrow {
+    font-size: 0.7rem;
+    transition: transform 0.3s ease;
+  }
+
+  .dropdown.active .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown Menu */
+  .dropdown-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    background: rgba(45, 58, 47, 0.8);
+    transition: max-height 0.3s ease;
+  }
+
+  .dropdown.active .dropdown-menu {
+    max-height: 500px;
+  }
+
+  .dropdown-link {
+    display: block;
+    padding: 0.75rem 1rem 0.75rem 3rem;
+    color: rgba(248, 245, 240, 0.9);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+  }
+
+  .dropdown-link:hover {
+    background: rgba(217, 199, 163, 0.2);
+    color: #f8f5f0;
+    padding-left: 3.5rem;
+  }
+
+  /* Sidebar Footer */
+  .sidebar-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+  .footer-text small {
+    opacity: 0.7;
+    font-size: 0.75rem;
+  }
+
+  /* Mobile Overlay */
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar.active {
+      transform: translateX(0);
+    }
+
+    .sidebar-logo {
+      padding: 1rem;
+    }
+
+    .mobile-close-btn {
+      display: block;
+    }
+
+    .logo-text h3 {
+      font-size: 1rem;
+    }
+
+    .nav-link {
+      padding: 1rem;
+    }
+
+    .dropdown-link {
+      padding: 0.75rem 1rem 0.75rem 2.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .sidebar {
+      width: 100%;
+    }
+  }
+</style>
+
+<!-- Navigation JavaScript -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Get elements
+    const sidebar = document.getElementById("sidebar");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+    const dropdownToggles = document.querySelectorAll(".dropdown-toggle");
+
+    // Handle dropdown toggles
+    dropdownToggles.forEach((toggle) => {
+      toggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        const dropdownId = this.getAttribute("data-dropdown");
+        const dropdown = this.closest(".nav-item");
+        const dropdownMenu = document.getElementById(dropdownId);
+
+        // Close other dropdowns
+        dropdownToggles.forEach((otherToggle) => {
+          if (otherToggle !== this) {
+            const otherDropdown = otherToggle.closest(".nav-item");
+            otherDropdown.classList.remove("active");
+          }
+        });
+
+        // Toggle current dropdown
+        dropdown.classList.toggle("active");
+      });
+    });
+
+    // Handle mobile overlay click
+    sidebarOverlay.addEventListener("click", function () {
+      sidebar.classList.remove("active");
+      sidebarOverlay.classList.remove("active");
+    });
+
+    // Set active nav item based on current URL
+    const currentPath = window.location.pathname;
+    const navLinks = document.querySelectorAll(
+      ".nav-link[href], .dropdown-link[href]"
+    );
+
+    navLinks.forEach((link) => {
+      if (link.getAttribute("href") === currentPath) {
+        link.classList.add("active");
+
+        // If it's a dropdown link, open the parent dropdown
+        if (link.classList.contains("dropdown-link")) {
+          const parentDropdown = link.closest(".dropdown");
+          if (parentDropdown) {
+            parentDropdown.classList.add("active");
+          }
+        }
+      }
+    });
+
+    // Handle window resize
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 768) {
+        sidebar.classList.remove("active");
+        sidebarOverlay.classList.remove("active");
+      }
+    });
+  });
+
+  // Function to toggle sidebar (can be called from header)
+  function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+    sidebar.classList.toggle("active");
+    sidebarOverlay.classList.toggle("active");
+  }
+</script>

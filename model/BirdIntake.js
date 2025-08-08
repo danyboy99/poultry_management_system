@@ -46,6 +46,10 @@ const birdIntakeSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+    amount_paid: {
+      type: Number,
+      required: true,
+    },
     attenedant_name: {
       type: String,
       required: true,

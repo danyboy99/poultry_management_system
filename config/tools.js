@@ -1,5 +1,7 @@
 const FeedType = require("../model/FeedType");
+const FeedDetails = require("../model/FeedDetails");
 const BirdPen = require("../model/BirdPen");
+const Supplier = require("../model/Supplier");
 
 const getAllFeedType = async () => {
   try {
@@ -13,13 +15,20 @@ const getAllFeedType = async () => {
     throw new Error(err.message);
   }
 };
-
+const getAllFeedDetails = async () => {
+  try {
+    const foundFeedDetails = await FeedDetails.find();
+    return foundFeedDetails;
+  } catch (err) {
+    throw new Error(err.message);
+  }
+};
 const getAllBirdPen = async () => {
   try {
     const foundPen = await BirdPen.find();
     let result = [];
     foundPen.forEach((pen) => {
-      result.push(pen.code);
+      result.push(pen);
     });
     return result;
   } catch (err) {
@@ -32,7 +41,7 @@ const getAllFeedCode = async () => {
     const foundFeedType = await FeedType.find();
     let result = [];
     foundFeedType.forEach((feed) => {
-      result.push(feed.code);
+      result.push(feed.name);
     });
     return result;
   } catch (err) {
@@ -59,9 +68,33 @@ const getAllFeedCode = async () => {
 //     reorderMsg,
 //   };
 // };
+const getAllSupplier = async () => {
+  try {
+    const foundSupplier = await Supplier.find();
+    let result = [];
+    foundSupplier.forEach((supplier) => {
+      result.push(supplier.name);
+    });
+    return result;
+  } catch (err) {
+    throw new Error(err.message);
+  }
+};
+const desideAdminStatus = (User) => {
+  if (!User || !User.level) {
+    return false;
+  }
+  if (User.level == "director" || User.level == "manager") {
+    return true;
+  } else {
+    return false;
+  }
+};
 module.exports = {
   getAllFeedType,
   getAllBirdPen,
   getAllFeedCode,
-  // reorderList,
+  getAllSupplier,
+  getAllFeedDetails,
+  desideAdminStatus,
 };

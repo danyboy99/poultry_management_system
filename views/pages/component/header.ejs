@@ -1,0 +1,543 @@
+<!-- Top Header -->
+<header class="main-header">
+  <!-- Mobile Menu Button -->
+  <button class="mobile-menu-btn" onclick="toggleSidebar()">
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+  </button>
+
+  <!-- Page Title -->
+  <div class="header-title">
+    <h1>Farm Dashboard</h1>
+    <span class="breadcrumb">Home / Dashboard</span>
+  </div>
+
+  <!-- Header Actions -->
+  <div class="header-actions">
+    <!-- Quick Actions -->
+    <div class="header-action-item dropdown">
+      <button
+        class="action-btn quick-actions-btn"
+        data-dropdown="quick-actions"
+      >
+        <i class="action-icon">⚡</i>
+        <span class="action-text">Quick Actions</span>
+      </button>
+      <div class="action-dropdown" id="quick-actions">
+        <a href="/record/dailyproduction" class="action-dropdown-item">
+          <i class="dropdown-icon">📅</i>
+          <span>Daily Production</span>
+        </a>
+        <a href="/record/sales" class="action-dropdown-item">
+          <i class="dropdown-icon">💰</i>
+          <span>Sales Record</span>
+        </a>
+        <a href="/report/dailyproduction" class="action-dropdown-item">
+          <i class="dropdown-icon">📊</i>
+          <span>View Reports</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- User Profile -->
+    <% if (typeof user !== 'undefined' && user) { %>
+    <div class="header-action-item dropdown">
+      <button class="action-btn user-profile-btn" data-dropdown="user-profile">
+        <div class="user-avatar">
+          <i class="avatar-icon">👨‍💼</i>
+        </div>
+        <div class="user-info">
+          <span class="user-name"><%= user.name || 'User' %></span>
+          <span class="user-role"><%= user.level || 'Staff' %></span>
+        </div>
+        <i class="dropdown-arrow">▼</i>
+      </button>
+      <div class="action-dropdown user-dropdown" id="user-profile">
+        <div class="user-dropdown-header">
+          <div class="user-avatar-large">
+            <i class="avatar-icon">👨‍💼</i>
+          </div>
+          <div class="user-details">
+            <h4><%= user.name || 'User' %></h4>
+            <p><%= user.level || 'Staff' %></p>
+            <small>Staff ID: <%= user.staff_no || 'N/A' %></small>
+          </div>
+        </div>
+        <div class="user-dropdown-menu">
+          <a href="/auth/logout" class="action-dropdown-item logout-item">
+            <i class="dropdown-icon">🚪</i>
+            <span>Logout</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <% } else { %>
+    <div class="header-action-item">
+      <a href="/auth/login" class="action-btn">
+        <i class="action-icon">👤</i>
+        <span class="action-text">Login</span>
+      </a>
+    </div>
+    <% } %>
+  </div>
+</header>
+
+<!-- Header Styles -->
+<style>
+  /* Main Header */
+  .main-header {
+    position: fixed;
+    top: 0;
+    left: 280px;
+    right: 0;
+    height: 70px;
+    background: #d9c7a3;
+    border-bottom: 1px solid #3c4f3e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    z-index: 900;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: left 0.3s ease;
+  }
+
+  /* Mobile Menu Button */
+  .mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-right: 1rem;
+  }
+
+  .hamburger-line {
+    width: 20px;
+    height: 2px;
+    background: #3c4f3e;
+    margin: 2px 0;
+    transition: all 0.3s ease;
+    border-radius: 1px;
+  }
+
+  .mobile-menu-btn:hover .hamburger-line {
+    background: #9c3d25;
+  }
+
+  /* Header Title */
+  .header-title {
+    flex: 1;
+  }
+
+  .header-title h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #3c4f3e;
+    line-height: 1.2;
+  }
+
+  .breadcrumb {
+    font-size: 0.85rem;
+    color: #4a4a4a;
+    font-weight: 400;
+  }
+
+  /* Header Actions */
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .header-action-item {
+    position: relative;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: none;
+    border: 1px solid #3c4f3e;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    color: #3c4f3e;
+  }
+
+  .action-btn:hover {
+    background: #f8f5f0;
+    border-color: #9c3d25;
+    transform: translateY(-1px);
+  }
+
+  .action-icon {
+    font-size: 1.1rem;
+  }
+
+  .action-text {
+    font-weight: 500;
+  }
+
+  /* Notification Button */
+  .notification-btn {
+    position: relative;
+    padding: 0.75rem;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+  }
+
+  .notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #9c3d25;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  /* User Profile Button */
+  .user-profile-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #3c4f3e;
+    background: #f8f5f0;
+  }
+
+  .user-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3c4f3e 0%, #2d3a2f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f8f5f0;
+    font-size: 1.2rem;
+  }
+
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .user-name {
+    font-weight: 600;
+    color: #3c4f3e;
+    font-size: 0.9rem;
+  }
+
+  .user-role {
+    font-size: 0.75rem;
+    color: #4a4a4a;
+  }
+
+  .dropdown-arrow {
+    font-size: 0.7rem;
+    color: #4a4a4a;
+    transition: transform 0.3s ease;
+  }
+
+  .dropdown.active .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+
+  /* Action Dropdowns */
+  .action-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 200px;
+    background: #f8f5f0;
+    border: 1px solid #3c4f3e;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+  }
+
+  .dropdown.active .action-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .action-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #3c4f3e;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #d9c7a3;
+  }
+
+  .action-dropdown-item:last-child {
+    border-bottom: none;
+  }
+
+  .action-dropdown-item:hover {
+    background: #d9c7a3;
+    color: #3c4f3e;
+  }
+
+  .dropdown-icon {
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+  }
+
+  /* User Dropdown Specific */
+  .user-dropdown {
+    min-width: 280px;
+  }
+
+  .user-dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+    background: linear-gradient(135deg, #3c4f3e 0%, #2d3a2f 100%);
+    color: #f8f5f0;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .user-avatar-large {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(248, 245, 240, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .user-details h4 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .user-details p {
+    margin: 0 0 0.25rem 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  .user-details small {
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+  .user-dropdown-menu {
+    padding: 0.5rem 0;
+  }
+
+  .dropdown-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 0.5rem 0;
+  }
+
+  .logout-item {
+    color: #9c3d25;
+  }
+
+  .logout-item:hover {
+    background: #f8f5f0;
+    color: #7a2f1c;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .main-header {
+      left: 0;
+      padding: 0 1rem;
+    }
+
+    .mobile-menu-btn {
+      display: flex;
+    }
+
+    .header-title h1 {
+      font-size: 1.25rem;
+    }
+
+    .header-actions {
+      gap: 0.5rem;
+    }
+
+    .action-text {
+      display: none;
+    }
+
+    .user-info {
+      display: none;
+    }
+
+    .user-profile-btn {
+      padding: 0.5rem;
+    }
+
+    .action-dropdown {
+      right: -50px;
+      min-width: 250px;
+    }
+
+    .user-dropdown {
+      right: -100px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header-title h1 {
+      font-size: 1.1rem;
+    }
+
+    .breadcrumb {
+      display: none;
+    }
+
+    .quick-actions-btn {
+      display: none;
+    }
+  }
+</style>
+
+<!-- Header JavaScript -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Handle header dropdown toggles
+    const headerDropdownToggles = document.querySelectorAll(
+      ".header-actions .action-btn[data-dropdown]"
+    );
+
+    headerDropdownToggles.forEach((toggle) => {
+      toggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const dropdownId = this.getAttribute("data-dropdown");
+        const dropdown = this.closest(".header-action-item");
+
+        // Close other header dropdowns
+        headerDropdownToggles.forEach((otherToggle) => {
+          if (otherToggle !== this) {
+            const otherDropdown = otherToggle.closest(".header-action-item");
+            otherDropdown.classList.remove("active");
+          }
+        });
+
+        // Toggle current dropdown
+        dropdown.classList.toggle("active");
+      });
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".header-action-item")) {
+        headerDropdownToggles.forEach((toggle) => {
+          const dropdown = toggle.closest(".header-action-item");
+          dropdown.classList.remove("active");
+        });
+      }
+    });
+
+    // Handle notification button
+    const notificationBtn = document.querySelector(".notification-btn");
+    if (notificationBtn) {
+      notificationBtn.addEventListener("click", function () {
+        // Add notification handling logic here
+        console.log("Notifications clicked");
+      });
+    }
+
+    // Update page title dynamically based on current page
+    function updatePageTitle() {
+      const currentPath = window.location.pathname;
+      const headerTitle = document.querySelector(".header-title h1");
+      const breadcrumb = document.querySelector(".breadcrumb");
+
+      let title = "Farm Dashboard";
+      let breadcrumbText = "Home / Dashboard";
+
+      // Map routes to titles
+      const routeTitles = {
+        "/management/homepage": {
+          title: "Farm Dashboard",
+          breadcrumb: "Home / Dashboard",
+        },
+        "/record/dailyproduction": {
+          title: "Daily Production",
+          breadcrumb: "Records / Daily Production",
+        },
+        "/record/sales": {
+          title: "Sales Record",
+          breadcrumb: "Records / Sales",
+        },
+        "/record/medication": {
+          title: "Medication Record",
+          breadcrumb: "Records / Medication",
+        },
+        "/record/supplies": {
+          title: "Supplies Record",
+          breadcrumb: "Records / Supplies",
+        },
+        "/report/dailyproduction": {
+          title: "Production Report",
+          breadcrumb: "Reports / Production",
+        },
+        "/report/sales": {
+          title: "Sales Report",
+          breadcrumb: "Reports / Sales",
+        },
+        "/management/staff": {
+          title: "Staff Management",
+          breadcrumb: "Management / Staff",
+        },
+        "/management/customer": {
+          title: "Customer Management",
+          breadcrumb: "Management / Customer",
+        },
+        "/management/supplier": {
+          title: "Supplier Management",
+          breadcrumb: "Management / Supplier",
+        },
+      };
+
+      if (routeTitles[currentPath]) {
+        title = routeTitles[currentPath].title;
+        breadcrumbText = routeTitles[currentPath].breadcrumb;
+      }
+
+      if (headerTitle) headerTitle.textContent = title;
+      if (breadcrumb) breadcrumb.textContent = breadcrumbText;
+    }
+
+    // Update title on page load
+    updatePageTitle();
+  });
+</script>

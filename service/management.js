@@ -12,6 +12,7 @@ const FeedType = require("../model/FeedType");
 const BirdPen = require("../model/BirdPen");
 const BirdRemoved = require("../model/BirdRemoved");
 const DeletedDailyRecord = require("../model/DeletedDailyRecord");
+const EggType = require("../model/eggType");
 
 const createStaff = async (
   staff_no,
@@ -107,6 +108,7 @@ const createBirdIntake = async (
   level,
   stock_bf,
   stock_af,
+  amount_paid,
   attenedant_name,
   attenedant_staff_no
 ) => {
@@ -124,6 +126,7 @@ const createBirdIntake = async (
       level,
       stock_bf,
       stock_af,
+      amount_paid,
       attenedant_name,
       attenedant_staff_no,
     });
@@ -136,6 +139,13 @@ const createBirdIntake = async (
       await foundPen.save();
     }
 
+    // update supplier balance
+    const foundSupplier = await Supplier.findOne({ name: supplier });
+    if (foundSupplier) {
+      const balance = amount_paid - cost;
+      foundSupplier.account_balance = foundSupplier.account_balance + balance;
+      await foundSupplier.save();
+    }
     const result = await createdBirdIntake.save();
     return result;
   } catch (err) {
@@ -146,6 +156,8 @@ const createBirdIntake = async (
 
 const createFeedDetails = async (
   code,
+  type,
+  name,
   stock,
   reorder_L,
   supplier,
@@ -155,6 +167,8 @@ const createFeedDetails = async (
   try {
     const createdFeedDetails = new FeedDetails({
       code,
+      type,
+      feed_name: name,
       stock,
       reorder_L,
       supplier,
@@ -176,40 +190,39 @@ const createDailyProductionRecord = async (
   feed_code,
   feed_unit,
   feed_qty,
-  big_eggs,
-  b_egg_price,
-  small_eggs,
-  s_egg_price,
-  broken_eggs_crate,
-  broken_egg_price,
+  egg_production,
+  total_egg_crate,
   total_egg_price,
-  prod_percent
+  prod_percent,
+  attendant_name,
+  attendant_staff_no
 ) => {
   try {
     const foundBirdPen = await BirdPen.findOne({ code: pen });
-    console.log("got here service:", foundBirdPen.stock);
     let stock_code = Number(foundBirdPen.stock) - Number(mortality);
-
+    // check if found pen
+    if (!foundBirdPen) {
+      throw new Error("No bird pen found with this code");
+    }
     const createdDailyProductionRecord = new DailyProductionRecord({
       pen,
       date,
-      stock_code: stock_code,
+      stock_code,
       mortality,
       feed_code,
       feed_unit,
       feed_qty,
-      big_eggs,
-      b_egg_price,
-      small_eggs,
-      s_egg_price,
-      broken_eggs_crate,
-      broken_egg_price,
+      egg_production,
+      total_egg_crate,
       total_egg_price,
       prod_percent,
+      attendant_name,
+      attendant_staff_no,
     });
 
     const result = await createdDailyProductionRecord.save();
-    // transactions after record is been confirmed
+
+    // Update bird pen stock if there's mortality
     if (mortality > 0) {
       const foundBirdPen = await BirdPen.findOne({ code: pen });
       if (foundBirdPen) {
@@ -219,6 +232,7 @@ const createDailyProductionRecord = async (
       }
     }
 
+    // Update feed stock if feed was consumed
     if (feed_qty > 0) {
       const foundFeedDetails = await FeedDetails.findOne({
         code: feed_code,
@@ -246,7 +260,9 @@ const createMedicationRecord = async (
   supplier,
   quantity,
   price,
-  amount
+  amount,
+  amount_paid,
+  staff
 ) => {
   try {
     const createdMedication = new MedicationRecord({
@@ -259,8 +275,21 @@ const createMedicationRecord = async (
       quantity,
       price,
       amount,
+      amount_paid,
+      staff,
     });
     const result = await createdMedication.save();
+    // calculate and update suppliers  account
+    const calculateAccountBalance = (user_balance) => {
+      let balance = amount_paid - amount;
+      return user_balance + balance;
+    };
+    const foundSupplier = await Supplier.findOne({ name: supplier });
+    if (foundSupplier) {
+      let new_balance = calculateAccountBalance(foundSupplier.account_balance);
+      foundSupplier.account_balance = new_balance;
+      await foundSupplier.save();
+    }
     return result;
   } catch (err) {
     console.log(err);
@@ -271,33 +300,40 @@ const createMedicationRecord = async (
 const createSalesRecord = async (
   date,
   customer,
-  big_egg_crate,
-  big_egg_price,
-  small_egg_crate,
-  small_egg_price,
-  broken_egg_crate,
-  broken_egg_price,
+  egg_production,
+  amount_paid,
+  total_crate,
   total_price,
   remark,
   staff_name,
   staff_no
 ) => {
   try {
+    //fuction to calculate customer account balance
+    const calculateAccountBalance = (user_balance) => {
+      let balance = amount_paid - total_price;
+      return user_balance + balance;
+    };
+    //create Sales record
     const createdSales = new SalesRecord({
       date,
       customer,
-      big_egg_crate: big_egg_crate ? big_egg_crate : 0,
-      big_egg_price: big_egg_price ? big_egg_price : 0,
-      small_egg_crate: small_egg_crate ? small_egg_crate : 0,
-      small_egg_price: small_egg_price ? small_egg_price : 0,
-      broken_egg_crate: broken_egg_crate ? broken_egg_crate : 0,
-      broken_egg_price: broken_egg_price ? broken_egg_price : 0,
+      egg_production,
+      amount_paid,
+      total_crate,
       total_price,
       remark,
       staff_name,
       staff_no,
     });
     const result = await createdSales.save();
+    // calculate and update customer account
+    const foundCustomer = await Customer.findOne({ name: customer });
+    if (foundCustomer) {
+      let newBalance = calculateAccountBalance(foundCustomer.account_balance);
+      foundCustomer.account_balance = newBalance;
+      await foundCustomer.save();
+    }
     return result;
   } catch (err) {
     console.log(err);
@@ -316,6 +352,7 @@ const createSuppliesRecord = async (
   amount,
   remark,
   stock_cf,
+  amount_paid,
   staff_name,
   staff_no
 ) => {
@@ -331,6 +368,7 @@ const createSuppliesRecord = async (
       amount,
       remark,
       stock_cf,
+      amount_paid,
       staff_name,
       staff_no,
     });
@@ -346,6 +384,18 @@ const createSuppliesRecord = async (
       foundFeedDetails.stock = newStock;
       await foundFeedDetails.save();
     }
+    // calculate and update suppliers  account
+    //fuction to calculate customer account balance
+    const calculateAccountBalance = (user_balance) => {
+      let balance = amount_paid - amount;
+      return user_balance + balance;
+    };
+    const foundSupplier = await Supplier.findOne({ name: supplier });
+    if (foundSupplier) {
+      let new_balance = calculateAccountBalance(foundSupplier.account_balance);
+      foundSupplier.account_balance = new_balance;
+      await foundSupplier.save();
+    }
     return result;
   } catch (err) {
     console.log(err);
@@ -353,11 +403,12 @@ const createSuppliesRecord = async (
   }
 };
 
-const createFeedType = async (code, type, Disc) => {
+const createFeedType = async (code, type, name, Disc) => {
   try {
     const createdFeedType = new FeedType({
       code,
       type,
+      name,
       Disc,
     });
     const result = await createdFeedType.save();
@@ -502,24 +553,6 @@ const createBirdPen = async (
   }
 };
 
-const updateBirdPen = async (code, cage_capacity, stock, batch, type) => {
-  try {
-    const foundBirdPen = await BirdPen.findOne({ code });
-    if (!foundBirdPen) {
-      return "no birdpen found with this code";
-    }
-    foundBirdPen.cage_capacity = cage_capacity;
-    foundBirdPen.stock = stock;
-    foundBirdPen.batch = batch;
-    foundBirdPen.type = type;
-    const result = await foundBirdPen.save();
-    return result;
-  } catch (err) {
-    console.log(err);
-    return err.message;
-  }
-};
-
 const createBirdRemoved = async (
   batch_code,
   type,
@@ -530,6 +563,9 @@ const createBirdRemoved = async (
   reason_for_removal,
   stock_bf,
   stock_af,
+  price_per_bird,
+  amount_paid,
+  total_amount,
   attenedant_name,
   attenedant_staff_no
 ) => {
@@ -544,6 +580,9 @@ const createBirdRemoved = async (
       reason_for_removal,
       stock_bf,
       stock_af,
+      sales_price_per_bird: price_per_bird,
+      amount_paid,
+      total_amount,
       attenedant_name,
       attenedant_staff_no,
     });
@@ -555,7 +594,6 @@ const createBirdRemoved = async (
       foundPen.stock = newStock;
       await foundPen.save();
     }
-
     const result = await createdBirdRemoved.save();
     return result;
   } catch (err) {
@@ -566,6 +604,8 @@ const createBirdRemoved = async (
 
 const updateFeedDetails = async (
   code,
+  type,
+  name,
   unit,
   stock,
   reorder_l,
@@ -577,6 +617,8 @@ const updateFeedDetails = async (
     if (!foundFeedDetails) {
       return "no feed details found with this code and unit";
     }
+    foundFeedDetails.type = type;
+    foundFeedDetails.feed_name = name;
     foundFeedDetails.stock = stock;
     foundFeedDetails.reorder_L = reorder_l;
     foundFeedDetails.supplier = supplier;
@@ -617,7 +659,92 @@ const createDeletedDailyRecord = async (dailyproduction, staff) => {
     return err.message;
   }
 };
-
+const createEggType = async (type, production_price, sales_price) => {
+  try {
+    const createdEggType = new EggType({
+      type,
+      production_price,
+      sales_price,
+    });
+    const result = await createdEggType.save();
+    return result;
+  } catch (err) {
+    console.log(err);
+    return err.message;
+  }
+};
+const updateBirdPen = async (
+  code,
+  name,
+  cage_capacity,
+  no_of_cage,
+  stock,
+  batch,
+  type
+) => {
+  try {
+    const foundBirdPen = await BirdPen.findOne({ code });
+    if (!foundBirdPen) {
+      return "no birdpen found with this code";
+    }
+    foundBirdPen.name = name;
+    foundBirdPen.cage_capacity = cage_capacity;
+    foundBirdPen.no_of_cage = no_of_cage;
+    foundBirdPen.stock = stock;
+    foundBirdPen.batch = batch;
+    foundBirdPen.type = type;
+    const result = await foundBirdPen.save();
+    return result;
+  } catch (err) {
+    console.log(err);
+    return err.message;
+  }
+};
+const updateFeedType = async (code, name, type, Disc) => {
+  try {
+    const foundFeedType = await FeedType.findOne({ code });
+    if (!foundFeedType) {
+      return "no feed type found with this code";
+    }
+    foundFeedType.name = name;
+    foundFeedType.type = type;
+    foundFeedType.Disc = Disc;
+    const result = await foundFeedType.save();
+    return result;
+  } catch (err) {
+    console.log(err);
+    return err.message;
+  }
+};
+const updateEggType = async (type, production_price, sales_price) => {
+  try {
+    const foundEggType = await EggType.findOne({ type });
+    if (!foundEggType) {
+      return "no egg type found with this type";
+    }
+    foundEggType.production_price = production_price;
+    foundEggType.sales_price = sales_price;
+    const result = await foundEggType.save();
+    return result;
+  } catch (err) {
+    console.log(err);
+    return err.message;
+  }
+};
+const updateStaffPassword = async (staff_no, password) => {
+  try {
+    const foundStaff = await Staff.findOne({ staff_no });
+    if (!foundStaff) {
+      return "no staff found with this staff_no";
+    }
+    foundStaff.password = password;
+    const result = await foundStaff.save();
+    return result;
+  } catch (err) {
+    console.log(err);
+    return err.message;
+  }
+};
 module.exports = {
   createStaff,
   createSupplier,
@@ -636,5 +763,9 @@ module.exports = {
   updateBirdPen,
   createBirdRemoved,
   updateFeedDetails,
+  updateFeedType,
   createDeletedDailyRecord,
+  createEggType,
+  updateEggType,
+  updateStaffPassword,
 };

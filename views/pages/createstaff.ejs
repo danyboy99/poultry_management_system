@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Staff - Farm Management System</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f8f5f0;
+        color: #4a4a4a;
+        line-height: 1.6;
+      }
+
+      main {
+        margin-left: 280px;
+        margin-top: 70px;
+        padding: 1.5rem;
+        min-height: calc(100vh - 70px);
+        max-width: 900px;
+      }
+
+      .page-header {
+        background: #d9c7a3;
+        border: 1px solid #3c4f3e;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #3c4f3e;
+      }
+
+      .page-header h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #3c4f3e;
+        margin-bottom: 0.5rem;
+      }
+
+      .page-header p {
+        color: #4a4a4a;
+        font-size: 0.9rem;
+      }
+
+      .form-container {
+        background: #d9c7a3;
+        border: 1px solid #3c4f3e;
+        border-radius: 8px;
+        padding: 1.5rem;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #3c4f3e;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-input,
+      .form-select {
+        padding: 0.75rem;
+        border: 1px solid #3c4f3e;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: border-color 0.2s ease;
+        background: #f8f5f0;
+      }
+
+      .form-input:focus,
+      .form-select:focus {
+        outline: none;
+        border-color: #9c3d25;
+        box-shadow: 0 0 0 3px rgba(156, 61, 37, 0.1);
+      }
+
+      .form-input::placeholder {
+        color: #4a4a4a;
+      }
+
+      .form-select {
+        cursor: pointer;
+      }
+
+      .submit-btn {
+        background: #9c3d25;
+        color: white;
+        padding: 0.875rem 2rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      .submit-btn:hover {
+        background: #7a2f1c;
+      }
+
+      @media (max-width: 768px) {
+        main {
+          margin-left: 0;
+          padding: 1rem;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .page-header {
+          padding: 1rem;
+        }
+
+        .form-container {
+          padding: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- header -->
+    <%- include('component/header') %>
+    <!--navigation-->
+    <%- include('component/navigation') %>
+
+    <!-- Flash Messages -->
+    <%- include('component/flash-messages') %>
+    <main>
+      <div class="page-header">
+        <h1>Create Staff Member</h1>
+        <p>Add a new staff member to the farm management system</p>
+      </div>
+
+      <div class="form-container">
+        <form action="/management/createstaff" method="POST">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Staff Number</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="e.g., STF001"
+                name="staff_no"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Enter full name"
+                name="name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Staff Level</label>
+              <select name="level" id="level" class="form-select" required>
+                <option value="">Select staff level</option>
+                <option value="attendant">Attendant</option>
+                <option value="supervisor">Supervisor</option>
+                <option value="manager">Manager</option>
+                <option value="director">Director</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Address</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Enter address"
+                name="address"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Account Number</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Enter account number"
+                name="account_no"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Bank Name</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Enter bank name"
+                name="bank"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Guarantor Name</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Enter guarantor name"
+                name="guarantor"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Expected Salary</label>
+              <input
+                type="number"
+                class="form-input"
+                placeholder="Enter expected salary"
+                name="expected_salary"
+                step="0.01"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-input"
+                placeholder="Enter password"
+                name="password"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Create Staff Member</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

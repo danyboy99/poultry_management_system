@@ -1,72 +1,98 @@
 const express = require("express");
+const passport = require("passport");
 const reportController = require("../controller/report");
-const SuppliesRecord = require("../model/SuppliesRecord");
-const SalesRecord = require("../model/SalesRecord");
-const DailyProductionRecord = require("../model/DailyProductionRecord");
-const MedicationRecord = require("../model/MedicationRecord");
-
+const { desideAdminStatus } = require("../config/tools");
 const router = express.Router();
 
-router.get("/dailyproduction", async (req, res) => {
-  const allDailyProduction = await DailyProductionRecord.find();
+//protected route section
+const isLoggedIn = (req, res, next) => {
+  let errMsg = [];
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  errMsg.push("Please login to access this page");
+  req.flash("error", errMsg);
+  res.redirect("/");
+};
+
+router.post(
+  "/dailyproduction",
+  isLoggedIn,
+  reportController.getdailyProductionRecord
+);
+router.post("/medication", isLoggedIn, reportController.getMedicationRecord);
+router.post("/sales", isLoggedIn, reportController.getSalesRecord);
+router.post("/supplies", isLoggedIn, reportController.getSuppliesRecord);
+// new migrating view
+// view dailyproduction record
+router.get("/view-dailyproduction", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
-  let dateSample = new Date();
-  let todaysDate = `${dateSample.toLocaleDateString()}  ${dateSample.toLocaleTimeString()}`;
-  return res.render("dailyproductionreport", {
-    dailyproduction: allDailyProduction,
+  let records = await require("../model/DailyProductionRecord").find();
+  let eggTypes = await require("../model/eggType").find();
+  let adminstatus = desideAdminStatus(req.user);
+  return res.render("pages/view-dailyproduction", {
+    records,
+    eggTypes,
+    adminstatus,
     successMsg,
     errMsg,
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
-    DATE: todaysDate,
+    user: req.user, // Add user info for header
   });
 });
 
-router.get("/supplies", async (req, res) => {
-  const allSuppliesReport = await SuppliesRecord.find();
+// viwe sales record
+router.get("/view-sales", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
-
-  return res.render("suppliesreport", {
-    Supplies: allSuppliesReport,
+  let records = await require("../model/SalesRecord").find();
+  let eggTypes = await require("../model/eggType").find();
+  let adminstatus = desideAdminStatus(req.user);
+  return res.render("pages/view-sales", {
+    records,
+    eggTypes,
+    adminstatus,
     successMsg,
     errMsg,
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
+    user: req.user, // Add user info for header
   });
 });
 
-router.get("/sales", async (req, res) => {
-  const allSalesRecord = await SalesRecord.find();
+//view supplies record
+router.get("/view-supplies", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
-
-  return res.render("salesreport", {
-    Sales: allSalesRecord,
+  let records = await require("../model/SuppliesRecord").find();
+  let adminstatus = desideAdminStatus(req.user);
+  return res.render("pages/view-supplies", {
+    records,
+    adminstatus,
     successMsg,
     errMsg,
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
+    user: req.user, // Add user info for header
   });
 });
 
-router.get("/medication", async (req, res) => {
-  const allMedicationRecord = await MedicationRecord.find();
+//view medication record
+router.get("/view-medication", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
-
-  return res.render("medicationreport", {
-    Medication: allMedicationRecord,
+  let records = await require("../model/MedicationRecord").find();
+  let adminstatus = desideAdminStatus(req.user);
+  return res.render("pages/view-medication", {
+    records,
+    adminstatus,
     successMsg,
     errMsg,
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
+    user: req.user, // Add user info for header
   });
 });
-router.post("/dailyproduction", reportController.getdailyProductionRecord);
-router.post("/medication", reportController.getMedicationRecord);
-router.post("/sales", reportController.getSalesRecord);
-router.post("/supplies", reportController.getSuppliesRecord);
-
 module.exports = router;

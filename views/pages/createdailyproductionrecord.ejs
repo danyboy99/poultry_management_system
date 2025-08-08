@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Daily Production - Farm Management System</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f8f5f0;
+        color: #4a4a4a;
+        line-height: 1.6;
+      }
+
+      main {
+        margin-left: 280px;
+        margin-top: 70px;
+        padding: 1.5rem;
+        min-height: calc(100vh - 70px);
+        max-width: 1000px;
+      }
+
+      .page-header {
+        background: #d9c7a3;
+        border: 1px solid #3c4f3e;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #3c4f3e;
+      }
+
+      .page-header h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #3c4f3e;
+        margin-bottom: 0.5rem;
+      }
+
+      .page-header p {
+        color: #4a4a4a;
+        font-size: 0.9rem;
+      }
+
+      .form-container {
+        background: #d9c7a3;
+        border: 1px solid #3c4f3e;
+        border-radius: 8px;
+        padding: 1.5rem;
+      }
+
+      .form-section {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        border: 1px solid #3c4f3e;
+        border-radius: 8px;
+        background: #f8f5f0;
+      }
+
+      .section-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #4a5568;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-input,
+      .form-select {
+        padding: 0.75rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: border-color 0.2s ease;
+        background: #ffffff;
+      }
+
+      .form-input:focus,
+      .form-select:focus {
+        outline: none;
+        border-color: #4a5568;
+        box-shadow: 0 0 0 3px rgba(74, 85, 104, 0.1);
+      }
+
+      .form-input::placeholder {
+        color: #a0aec0;
+      }
+
+      .form-select {
+        cursor: pointer;
+      }
+
+      /* Details Display */
+      .details-display {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        display: none;
+      }
+
+      .details-display.show {
+        display: block;
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.75rem;
+      }
+
+      .detail-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .detail-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+      }
+
+      .detail-value {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-top: 0.25rem;
+      }
+
+      /* Egg Production Section */
+      .egg-production-grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .egg-type-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 1rem;
+      }
+
+      .egg-type-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .egg-type-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #2d3748;
+      }
+
+      .egg-prices {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.8rem;
+        color: #718096;
+      }
+
+      .price-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .price-label {
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+      }
+
+      .price-value {
+        font-weight: 600;
+        color: #2d3748;
+        margin-top: 0.25rem;
+      }
+
+      /* Summary Section */
+      .summary-section {
+        background: #f0f9ff;
+        border: 1px solid #bae6fd;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .summary-item {
+        background: #ffffff;
+        padding: 1rem;
+        border-radius: 6px;
+        border: 1px solid #e0f2fe;
+        text-align: center;
+      }
+
+      .summary-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #0369a1;
+        margin-bottom: 0.5rem;
+      }
+
+      .summary-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1e40af;
+      }
+
+      .submit-btn {
+        background: #4a5568;
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        width: 100%;
+        margin-top: 1.5rem;
+      }
+
+      .submit-btn:hover {
+        background: #2d3748;
+      }
+
+      @media (max-width: 768px) {
+        main {
+          margin-left: 0;
+          padding: 1rem;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .details-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .summary-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .egg-prices {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- header -->
+    <%- include('component/header') %>
+    <!--navigation-->
+    <%- include('component/navigation') %>
+
+    <!-- Flash Messages -->
+    <%- include('component/flash-messages') %>
+
+    <main>
+      <div class="page-header">
+        <h1>Create Daily Production Record</h1>
+        <p>
+          Record daily farm production data including pen details, feed
+          consumption, and egg production
+        </p>
+      </div>
+
+      <div class="form-container">
+        <form
+          action="/record/dailyproduction"
+          method="POST"
+          id="productionForm"
+        >
+          <!-- Pen Selection Section -->
+          <div class="form-section">
+            <h3 class="section-title">🏠 Pen Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Select Pen</label>
+                <select name="pen" id="penSelect" class="form-select" required>
+                  <option value="">Choose a pen...</option>
+                  <% pens.forEach(pen => { %>
+                  <option
+                    value="<%= pen.code %>"
+                    data-name="<%= pen.name %>"
+                    data-type="<%= pen.type %>"
+                    data-stock="<%= pen.stock %>"
+                    data-cages="<%= pen.no_of_cage %>"
+                    data-capacity="<%= pen.cage_capacity %>"
+                  >
+                    <%= pen.code %> - <%= pen.name %>
+                  </option>
+                  <% }) %>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Mortality Count</label>
+                <input
+                  type="number"
+                  class="form-input"
+                  placeholder="Enter mortality count"
+                  name="mortality"
+                  min="0"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Pen Details Display -->
+            <div class="details-display" id="penDetails">
+              <div class="details-grid">
+                <div class="detail-item">
+                  <span class="detail-label">Pen Name</span>
+                  <span class="detail-value" id="penName">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Bird Type</span>
+                  <span class="detail-value" id="penType">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Current Stock</span>
+                  <span class="detail-value" id="penStock">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Number of Cages</span>
+                  <span class="detail-value" id="penCages">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Cage Capacity</span>
+                  <span class="detail-value" id="penCapacity">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Total Capacity</span>
+                  <span class="detail-value" id="penTotalCapacity">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feed Selection Section -->
+          <div class="form-section">
+            <h3 class="section-title">🌾 Feed Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Select Feed Code</label>
+                <select
+                  name="feed_code"
+                  id="feedSelect"
+                  class="form-select"
+                  required
+                >
+                  <option value="">Choose feed code...</option>
+                  <% feedcode.forEach(feed => { %>
+                  <option
+                    value="<%= feed.code %>"
+                    data-type="<%= feed.type %>"
+                    data-description="<%= feed.description %>"
+                    data-stock="<%= feed.stock %>"
+                    data-price="<%= feed.price %>"
+                    data-unit="<%= feed.unit %>"
+                  >
+                    <%= feed.code %> - <%= feed.type %>
+                  </option>
+                  <% }) %>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Feed Quantity (Bags)</label>
+                <input
+                  type="number"
+                  class="form-input"
+                  placeholder="Enter feed quantity"
+                  name="feed_qty"
+                  min="0"
+                  step="0.1"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Feed Details Display -->
+            <div class="details-display" id="feedDetails">
+              <div class="details-grid">
+                <div class="detail-item">
+                  <span class="detail-label">Feed Type</span>
+                  <span class="detail-value" id="feedType">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Description</span>
+                  <span class="detail-value" id="feedDescription">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Current Stock</span>
+                  <span class="detail-value" id="feedStock">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Unit Price</span>
+                  <span class="detail-value" id="feedPrice">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Unit</span>
+                  <span class="detail-value" id="feedUnit">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Egg Production Section -->
+          <div class="form-section">
+            <h3 class="section-title">🥚 Egg Production</h3>
+            <div class="egg-production-grid" id="eggProductionContainer">
+              <% eggType.forEach((egg, index) => { %>
+              <div class="egg-type-card">
+                <div class="egg-type-header">
+                  <div class="egg-type-name"><%= egg.type %> Eggs</div>
+                  <div class="egg-prices">
+                    <div class="price-item">
+                      <span class="price-label">Production</span>
+                      <span class="price-value"
+                        >₦<%= egg.production_price %></span
+                      >
+                    </div>
+                    <div class="price-item">
+                      <span class="price-label">Sales</span>
+                      <span class="price-value">₦<%= egg.sales_price %></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Number of Crates</label>
+                  <input
+                    type="number"
+                    class="form-input egg-crate-input"
+                    placeholder="Enter crates collected"
+                    name="egg_production[<%= index %>][egg_crate]"
+                    min="0"
+                    step="0.1"
+                    data-eggtype="<%= egg.type %>"
+                    data-production-price="<%= egg.production_price %>"
+                    data-sales-price="<%= egg.sales_price %>"
+                    data-index="<%= index %>"
+                  />
+
+                  <!-- Hidden fields for egg type data -->
+                  <input
+                    type="hidden"
+                    name="egg_production[<%= index %>][eggtype]"
+                    value="<%= egg.type %>"
+                  />
+                  <input
+                    type="hidden"
+                    name="egg_production[<%= index %>][egg_production_price]"
+                    value="<%= egg.production_price %>"
+                  />
+                  <input
+                    type="hidden"
+                    name="egg_production[<%= index %>][egg_sales_price]"
+                    value="<%= egg.sales_price %>"
+                  />
+                </div>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+
+          <!-- Summary Section -->
+          <div class="summary-section">
+            <h3 class="section-title">📊 Production Summary</h3>
+            <div class="summary-grid">
+              <div class="summary-item">
+                <div class="summary-label">Total Egg Crates</div>
+                <div class="summary-value" id="totalCrates">0</div>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label">Total Egg Value</div>
+                <div class="summary-value" id="totalValue">₦0</div>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label">Production %</div>
+                <div class="summary-value" id="productionPercent">0%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attendant information will be automatically taken from logged-in user -->
+
+          <!-- Hidden fields for calculated values -->
+          <input type="hidden" name="total_egg_crate" id="hiddenTotalCrates" />
+          <input type="hidden" name="total_egg_price" id="hiddenTotalPrice" />
+          <input type="hidden" name="prod_percent" id="hiddenProdPercent" />
+          <input type="hidden" name="date" id="hiddenDate" />
+          <input type="hidden" name="stock_code" id="hiddenStockCode" />
+          <input type="hidden" name="feed_unit" id="hiddenFeedUnit" />
+
+          <button type="submit" class="submit-btn">
+            Create Daily Production Record
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- JavaScript for Interactive Features -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const penSelect = document.getElementById("penSelect");
+        const feedSelect = document.getElementById("feedSelect");
+        const eggCrateInputs = document.querySelectorAll(".egg-crate-input");
+
+        // Set current date
+        document.getElementById("hiddenDate").value = new Date()
+          .toISOString()
+          .split("T")[0];
+
+        // Pen selection handler
+        penSelect.addEventListener("change", function () {
+          const selectedOption = this.options[this.selectedIndex];
+          const penDetails = document.getElementById("penDetails");
+
+          if (this.value) {
+            // Show pen details
+            document.getElementById("penName").textContent =
+              selectedOption.dataset.name || "-";
+            document.getElementById("penType").textContent =
+              selectedOption.dataset.type || "-";
+            document.getElementById("penStock").textContent =
+              selectedOption.dataset.stock || "-";
+            document.getElementById("penCages").textContent =
+              selectedOption.dataset.cages || "-";
+            document.getElementById("penCapacity").textContent =
+              selectedOption.dataset.capacity || "-";
+
+            const totalCapacity =
+              (selectedOption.dataset.cages || 0) *
+              (selectedOption.dataset.capacity || 0);
+            document.getElementById("penTotalCapacity").textContent =
+              totalCapacity;
+
+            // Set stock code for hidden field
+            document.getElementById("hiddenStockCode").value =
+              selectedOption.dataset.stock || 0;
+
+            penDetails.classList.add("show");
+
+            // Update production percentage calculation
+            updateProductionCalculations();
+          } else {
+            penDetails.classList.remove("show");
+          }
+        });
+
+        // Feed selection handler
+        feedSelect.addEventListener("change", function () {
+          const selectedOption = this.options[this.selectedIndex];
+          const feedDetails = document.getElementById("feedDetails");
+
+          if (this.value) {
+            // Show feed details
+            document.getElementById("feedType").textContent =
+              selectedOption.dataset.type || "-";
+            document.getElementById("feedDescription").textContent =
+              selectedOption.dataset.description || "-";
+            document.getElementById("feedStock").textContent =
+              selectedOption.dataset.stock || "-";
+            document.getElementById("feedPrice").textContent =
+              "₦" + (selectedOption.dataset.price || "0");
+            document.getElementById("feedUnit").textContent =
+              selectedOption.dataset.unit || "-";
+
+            // Set feed unit for hidden field
+            document.getElementById("hiddenFeedUnit").value =
+              selectedOption.dataset.unit || "";
+
+            feedDetails.classList.add("show");
+          } else {
+            feedDetails.classList.remove("show");
+          }
+        });
+
+        // Egg production calculation
+        eggCrateInputs.forEach((input) => {
+          input.addEventListener("input", updateProductionCalculations);
+        });
+
+        function updateProductionCalculations() {
+          let totalCrates = 0;
+          let totalValue = 0;
+
+          // Calculate totals from egg inputs
+          eggCrateInputs.forEach((input) => {
+            const crates = parseFloat(input.value) || 0;
+            const productionPrice =
+              parseFloat(input.dataset.productionPrice) || 0;
+
+            totalCrates += crates;
+            totalValue += crates * productionPrice;
+          });
+
+          // Update summary display
+          document.getElementById("totalCrates").textContent =
+            totalCrates.toFixed(1);
+          document.getElementById("totalValue").textContent =
+            "₦" + totalValue.toFixed(2);
+
+          // Calculate production percentage
+          const penSelect = document.getElementById("penSelect");
+          const selectedPen = penSelect.options[penSelect.selectedIndex];
+          let productionPercent = 0;
+
+          if (selectedPen && selectedPen.dataset.stock) {
+            const currentStock = parseFloat(selectedPen.dataset.stock) || 0;
+            if (currentStock > 0) {
+              // Assuming each bird can produce approximately 1 egg per day
+              // and 30 eggs per crate (standard)
+              const expectedEggs = currentStock;
+              const actualEggs = totalCrates * 30; // 30 eggs per crate
+              productionPercent = (actualEggs / expectedEggs) * 100;
+            }
+          }
+
+          document.getElementById("productionPercent").textContent =
+            productionPercent.toFixed(1) + "%";
+
+          // Update hidden fields
+          document.getElementById("hiddenTotalCrates").value = totalCrates;
+          document.getElementById("hiddenTotalPrice").value = totalValue;
+          document.getElementById("hiddenProdPercent").value =
+            productionPercent;
+        }
+
+        // Form submission handler
+        document
+          .getElementById("productionForm")
+          .addEventListener("submit", function (e) {
+            // Validate that at least one egg type has production data
+            let hasEggProduction = false;
+            eggCrateInputs.forEach((input) => {
+              if (parseFloat(input.value) > 0) {
+                hasEggProduction = true;
+              }
+            });
+
+            if (!hasEggProduction) {
+              e.preventDefault();
+              alert(
+                "Please enter egg production data for at least one egg type."
+              );
+              return false;
+            }
+
+            // Ensure all calculations are up to date
+            updateProductionCalculations();
+          });
+      });
+    </script>
+  </body>
+</html>

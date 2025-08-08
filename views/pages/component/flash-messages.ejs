@@ -1,0 +1,181 @@
+<!-- Flash Messages Component -->
+<% if(hasErr || hasSuccess) { %>
+<div class="flash-messages-container">
+  <!-- Error Messages -->
+  <% if(hasErr) { %>
+  <div class="flash-message flash-error" id="errorMessage">
+    <div class="flash-content">
+      <div class="flash-icon">⚠️</div>
+      <div class="flash-text">
+        <% errMsg.forEach(message => { %>
+        <p><%= message %></p>
+        <% }) %>
+      </div>
+    </div>
+    <button class="flash-close" onclick="closeFlashMessage('errorMessage')">
+      ✕
+    </button>
+  </div>
+  <% } %>
+
+  <!-- Success Messages -->
+  <% if(hasSuccess) { %>
+  <div class="flash-message flash-success" id="successMessage">
+    <div class="flash-content">
+      <div class="flash-icon">✅</div>
+      <div class="flash-text">
+        <% successMsg.forEach(message => { %>
+        <p><%= message %></p>
+        <% }) %>
+      </div>
+    </div>
+    <button class="flash-close" onclick="closeFlashMessage('successMessage')">
+      ✕
+    </button>
+  </div>
+  <% } %>
+</div>
+
+<!-- Flash Messages Styles -->
+<style>
+  .flash-messages-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1100;
+    max-width: 400px;
+  }
+
+  .flash-message {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  .flash-error {
+    background: #fef2f2;
+    border-color: #9c3d25;
+    color: #9c3d25;
+  }
+
+  .flash-success {
+    background: #f0fdf4;
+    border-color: #3c4f3e;
+    color: #3c4f3e;
+  }
+
+  .flash-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  .flash-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  .flash-text {
+    flex: 1;
+  }
+
+  .flash-text p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .flash-text p + p {
+    margin-top: 0.25rem;
+  }
+
+  .flash-close {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+    margin-left: 0.5rem;
+  }
+
+  .flash-close:hover {
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideOutRight {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+
+  .flash-message.closing {
+    animation: slideOutRight 0.3s ease-in forwards;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .flash-messages-container {
+      top: 80px;
+      left: 10px;
+      right: 10px;
+      max-width: none;
+    }
+
+    .flash-message {
+      padding: 0.875rem;
+    }
+
+    .flash-text p {
+      font-size: 0.85rem;
+    }
+  }
+</style>
+
+<!-- Flash Messages JavaScript -->
+<script>
+  function closeFlashMessage(messageId) {
+    const message = document.getElementById(messageId);
+    if (message) {
+      message.classList.add("closing");
+      setTimeout(() => {
+        message.remove();
+      }, 300);
+    }
+  }
+
+  // Messages stay until manually closed
+  document.addEventListener("DOMContentLoaded", function () {
+    // Flash messages will only close when user clicks the close button
+    console.log("Flash messages loaded - will stay until manually closed");
+  });
+</script>
+<% } %>

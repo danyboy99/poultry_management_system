@@ -7,6 +7,9 @@ const FeedType = require("../model/FeedType");
 const FeedDetails = require("../model/FeedDetails");
 const BirdPen = require("../model/BirdPen");
 const BirdRemoved = require("../model/BirdRemoved");
+const argon = require("argon2");
+const EggType = require("../model/eggType");
+const fs = require("fs");
 
 const createStaff = async (req, res) => {
   let errMsg = [];
@@ -25,11 +28,12 @@ const createStaff = async (req, res) => {
     } = req.body;
     //check if staff already exist
     const foundStaff = await Staff.findOne({ staff_no: staff_no });
-    if (foundStaff) {
+    const foundStaffName = await Staff.findOne({ name: name });
+    if (foundStaff || foundStaffName) {
       let message = "staff already exist cannot duplicate !!";
-      successMsg.push(message);
-      req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/create-staff");
     }
     const createdStaff = await managementService.createStaff(
       staff_no,
@@ -46,12 +50,12 @@ const createStaff = async (req, res) => {
       let message = "staff account created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-staff");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-staff");
     }
   } catch (err) {
     console.log(err.message);
@@ -93,7 +97,7 @@ const createSupplier = async (req, res) => {
       let message = "supplier already exist cannot duplicate !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-supplier");
     }
 
     const createdSupplier = await managementService.createSupplier(
@@ -108,16 +112,16 @@ const createSupplier = async (req, res) => {
       let message = "supplier account created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-supplier");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-supplier");
     }
   } catch (err) {
     console.log(err.message);
-    return res.redirect("/management/homepage-migrate");
+    return res.redirect("/management/create-supplier");
   }
 };
 const getAllSupplier = async (req, res) => {
@@ -140,7 +144,7 @@ const createCustomer = async (req, res) => {
       let message = "customer already exist cannot duplicate !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-customer");
     }
     const createdCustomer = await managementService.createCustomer(
       name,
@@ -153,16 +157,16 @@ const createCustomer = async (req, res) => {
       let message = "customer account created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-customer");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-customer");
     }
   } catch (err) {
     console.log(err.message);
-    return res.redirect("/management/homepage-migrate");
+    return res.redirect("/management/create-customer");
   }
 };
 const getAllCustomer = async (req, res) => {
@@ -244,35 +248,28 @@ const createBirdIntake = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
-    const { qty, type, date_taken, supplier, pen, price, level } = req.body;
+    const { qty, date_taken, supplier, pen, price, level, amount_paid } =
+      req.body;
     const user = req.user;
-    const batch_code = type + "-" + qty + "-" + date_taken;
-
     const cost = price * qty;
     //check if bird intake will exceed pen capacity
     let foundBirdPen = await BirdPen.findOne({ code: pen });
+    const batch_code = foundBirdPen.type + "-" + qty + "-" + date_taken;
     let expectedBirds = foundBirdPen.no_of_cage * foundBirdPen.cage_capacity;
     let totalBird = Number(qty) + foundBirdPen.stock;
     if (Number(totalBird) > Number(expectedBirds)) {
       let message = "bird intake as exceeded cage capacity reduce bird !!";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-birdintake");
     }
     // also check if the bird intake march the existing bird
-    if (type.toLocaleLowerCase() !== foundBirdPen.type.toLocaleLowerCase()) {
-      let message =
-        "the type of bird you want to put in this pen doesn't march the existing once";
-      errMsg.push(message);
-      req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
-    }
     console.log("got here inside controller");
     const stock_bf = Number(foundBirdPen.stock);
     const stock_af = Number(foundBirdPen.stock) + Number(qty);
     const createdBirdIntake = await managementService.createBirdIntake(
       batch_code,
-      type,
+      foundBirdPen.type,
       date_taken,
       qty,
       supplier,
@@ -282,6 +279,7 @@ const createBirdIntake = async (req, res) => {
       level,
       stock_bf,
       stock_af,
+      amount_paid,
       user.name,
       user.staff_no
     );
@@ -289,18 +287,18 @@ const createBirdIntake = async (req, res) => {
       let message = "Bird intake record  created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-birdintake");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-birdintake");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/management/homepage-migrate");
+    return res.redirect("/management/create-birdintake");
   }
 };
 const getAllBirdInTake = async (req, res) => {
@@ -316,37 +314,39 @@ const createFeedTypes = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
-    const { code, type, Disc } = req.body;
+    const { code, type, name, Disc } = req.body;
     // check if feed code already exist
-    const foundFeedType = await FeedType.findOne({ code: code });
+    const foundFeed_code = await FeedType.findOne({ code: code });
+    const foundFeed_name = await FeedType.findOne({ name });
     //if feed if found throw an error
-    if (foundFeedType) {
-      let message = "Duplicate Feed Type (change the feed code).";
+    if (foundFeed_code && foundFeed_name) {
+      let message = "Duplicate Feed Type (change the feed code and name).";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-feedtype");
     }
     const createdFeedType = await managementService.createFeedType(
       code,
       type,
+      name,
       Disc
     );
     if (createdFeedType.code) {
       let message = "feed type created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-feedtype");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-feedtype");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/management/homepage-migrate");
+    return res.redirect("/management/create-feedtype");
   }
 };
 const getAllFeedType = async (req, res) => {
@@ -358,11 +358,26 @@ const getAllFeedType = async (req, res) => {
     return res.json(err.message);
   }
 };
+
+const getAllEggType = async (req, res) => {
+  try {
+    const allEggType = await EggType.find();
+    return res.json(allEggType);
+  } catch (err) {
+    console.log(err.message);
+    return res.json([]);
+  }
+};
 const createFeedDetails = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
-    const { code, stock, reorder_l, supplier, unit, price } = req.body;
+    const { code, stock, reorder_l, supplier, price } = req.body;
+    const unit = "Bag";
+    const foundFeedType = await FeedType.findOne({ code: code });
+    console.log(foundFeedType);
+    const name = foundFeedType.name;
+    const type = foundFeedType.type;
     // check if details already exist for update
     const foundFeedDetails = await FeedDetails.findOne({
       code: code,
@@ -371,6 +386,8 @@ const createFeedDetails = async (req, res) => {
     if (foundFeedDetails) {
       const updatedFeedDetails = await managementService.updateFeedDetails(
         code,
+        type,
+        name,
         unit,
         stock,
         reorder_l,
@@ -381,16 +398,18 @@ const createFeedDetails = async (req, res) => {
         let message = "feed details updated successfuly";
         successMsg.push(message);
         req.flash("success", successMsg);
-        return res.redirect("/management/homepage-migrate");
+        return res.redirect("/management/create-feeddetails");
       } else {
         let message = "something went wrong try again later";
         errMsg.push(message);
         req.flash("error", errMsg);
-        return res.redirect("/management/homepage-migrate");
+        return res.redirect("/management/create-birdpen");
       }
     }
     const createdFeedDetails = await managementService.createFeedDetails(
       code,
+      type,
+      name,
       stock,
       reorder_l,
       supplier,
@@ -401,18 +420,18 @@ const createFeedDetails = async (req, res) => {
       let message = "feed details created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-feeddetails");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-feeddetails");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/management/homepage-migrate");
+    return res.redirect("/management/create-feeddetails");
   }
 };
 const getAllFeedDetails = async (req, res) => {
@@ -576,18 +595,18 @@ const createBirdPen = async (req, res) => {
     //check if pen already exist if so return an error
     if (foundBirdPen) {
       let message = "Bird Pen already created cannot duplicate !!";
-      successMsg.push(message);
+      errMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-birdpen");
     }
     //check if expected bird exceed current stock
     let expectedBirds = no_of_cage * cage_capacity;
     if (stock > expectedBirds) {
       let message =
         "stock already exceed all cage capacity which shouldn't be, try reducing the total stock! ";
-      successMsg.push(message);
+      errMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-birdpen");
     }
     const createdBirdPen = await managementService.createBirdPen(
       code,
@@ -603,18 +622,18 @@ const createBirdPen = async (req, res) => {
       let message = "Bird Pen created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-birdpen");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-birdpen");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/management/homepage-migrate");
+    return res.redirect("/management/create-birdpen");
   }
 };
 const getAllBirdPen = async (req, res) => {
@@ -630,31 +649,33 @@ const createBirdRemoved = async (req, res) => {
   let errMsg = [];
   let successMsg = [];
   try {
-    const { qty, type, date_taken, pen, level, reason_for_removal } = req.body;
+    const {
+      qty,
+      date_taken,
+      pen,
+      level,
+      price_per_bird,
+      amount_paid,
+      reason_for_removal,
+    } = req.body;
     const user = req.user;
-    const batch_code = type + "-" + qty + "-" + date_taken;
     //check if removed bird is more than stock
     let currentStock = await BirdPen.findOne({ code: pen });
+    const batch_code = currentStock.type + "-" + qty + "-" + date_taken;
     if (Number(qty) > Number(currentStock.stock)) {
       console.log("got inside the condition");
       let message = "requested removed bird is more than the current stock";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-birdremoval");
     }
-    // also check if the bird removedtake march the existing bird
-    if (type.toLocaleLowerCase() !== currentStock.type.toLocaleLowerCase()) {
-      let message =
-        "the type of bird you want to remove in this pen doesn't march the existing once";
-      errMsg.push(message);
-      req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
-    }
+    let total_amount = price_per_bird * qty;
+    let balance = amount_paid - total_amount;
     let stock_bf = Number(currentStock.stock);
     let stock_af = Number(currentStock.stock) - Number(qty);
     const createdBirdRemoved = await managementService.createBirdRemoved(
       batch_code,
-      type,
+      currentStock.type,
       date_taken,
       qty,
       pen,
@@ -662,6 +683,9 @@ const createBirdRemoved = async (req, res) => {
       reason_for_removal,
       stock_bf,
       stock_af,
+      price_per_bird,
+      amount_paid,
+      total_amount,
       user.name,
       user.staff_no
     );
@@ -670,18 +694,18 @@ const createBirdRemoved = async (req, res) => {
       let message = "Bird removed record  created successfuly";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-birdremoval");
     } else {
       let message = "something went wrong try again later";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/management/homepage-migrate");
+      return res.redirect("/management/create-birdremoval");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/management/homepage-migrate");
+    return res.redirect("/management/create-birdremoval");
   }
 };
 const getAllBirdRemoved = async (req, res) => {
@@ -884,6 +908,152 @@ const searchFeedTypeByCode = async (req, res) => {
     });
   }
 };
+const createEggType = async (req, res) => {
+  let errMsg = [];
+  let successMsg = [];
+  try {
+    const { type, production_price, sales_price } = req.body;
+    const createdEggType = await managementService.createEggType(
+      type,
+      production_price,
+      sales_price
+    );
+    if (createdEggType.type) {
+      let message = "egg type created successfuly";
+      successMsg.push(message);
+      req.flash("success", successMsg);
+      return res.redirect("/management/create-eggtype");
+    } else {
+      let message = "something went wrong try again later";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/create-eggtype");
+    }
+  } catch (err) {
+    console.log(err.message);
+    errMsg.push(err.message);
+    req.flash("error", errMsg);
+    return res.redirect("/management/create-eggtype");
+  }
+};
+const updateBirdPen = async (req, res) => {
+  let errMsg = [];
+  let successMsg = [];
+  try {
+    const { code, name, cage_capacity, no_of_cage, stock, batch, type } =
+      req.body;
+    const updatedBirdPen = await managementService.updateBirdPen(
+      code,
+      name,
+      cage_capacity,
+      no_of_cage,
+      stock,
+      batch,
+      type
+    );
+    if (updatedBirdPen.code) {
+      let message = "Bird Pen updated successfuly";
+      successMsg.push(message);
+      req.flash("success", successMsg);
+      return res.redirect("/management/update-birdpen");
+    } else {
+      let message = updatedBirdPen || "something went wrong try again later";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/update-birdpen");
+    }
+  } catch (err) {
+    console.log(err.message);
+    errMsg.push(err.message);
+    req.flash("error", errMsg);
+    return res.redirect("/management/update-birdpen");
+  }
+};
+const updateFeedType = async (req, res) => {
+  let errMsg = [];
+  let successMsg = [];
+  try {
+    const { code, name, type, Disc } = req.body;
+    const updatedFeedType = await managementService.updateFeedType(
+      code,
+      name,
+      type,
+      Disc
+    );
+    if (updatedFeedType.code) {
+      let message = "Feed Type updated successfuly";
+      successMsg.push(message);
+      req.flash("success", successMsg);
+      return res.redirect("/management/update-feedtype");
+    } else {
+      let message = updatedFeedType || "something went wrong try again later";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/update-feedtype");
+    }
+  } catch (err) {
+    console.log(err.message);
+    errMsg.push(err.message);
+    req.flash("error", errMsg);
+    return res.redirect("/management/update-feedtype");
+  }
+};
+const updateEggType = async (req, res) => {
+  let errMsg = [];
+  let successMsg = [];
+  try {
+    const { type, production_price, sales_price } = req.body;
+    const updatedEggType = await managementService.updateEggType(
+      type,
+      production_price,
+      sales_price
+    );
+    if (updatedEggType.type) {
+      let message = "Egg Type updated successfuly";
+      successMsg.push(message);
+      req.flash("success", successMsg);
+      return res.redirect("/management/update-eggtype");
+    } else {
+      let message = updatedEggType || "something went wrong try again later";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/update-eggtype");
+    }
+  } catch (err) {
+    console.log(err.message);
+    errMsg.push(err.message);
+    req.flash("error", errMsg);
+    return res.redirect("/management/update-eggtype");
+  }
+};
+const updateStaffPassword = async (req, res) => {
+  let errMsg = [];
+  let successMsg = [];
+  try {
+    const { staff_no, password } = req.body;
+    let hashPassword = await argon.hash(password);
+    const updatedStaff = await managementService.updateStaffPassword(
+      staff_no,
+      hashPassword
+    );
+    if (updatedStaff.staff_no) {
+      let message = "Staff password updated successfuly";
+      successMsg.push(message);
+      req.flash("success", successMsg);
+      return res.redirect("/management/update-staffpassword");
+    } else {
+      let message = updatedStaff || "something went wrong try again later";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/update-staffpassword");
+    }
+  } catch (err) {
+    console.log(err.message);
+    errMsg.push(err.message);
+    req.flash("error", errMsg);
+    return res.redirect("/management/update-staffpassword");
+  }
+};
 module.exports = {
   createStaff,
   findStaffByStaffNo,
@@ -899,6 +1069,7 @@ module.exports = {
   getAllBirdInTake,
   createFeedTypes,
   getAllFeedType,
+  getAllEggType,
   createFeedDetails,
   getAllFeedDetails,
   updateCustomer,
@@ -918,4 +1089,9 @@ module.exports = {
   filterSupplier,
   searchBirdPenByCode,
   searchFeedTypeByCode,
+  createEggType,
+  updateBirdPen,
+  updateFeedType,
+  updateEggType,
+  updateStaffPassword,
 };

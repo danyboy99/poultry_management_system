@@ -3,414 +3,235 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/stylesheets/global-styles.css" />
-    <title>
-      Desires Poultry Management System - Professional Poultry Management
-    </title>
-  </head>
-  <body class="login-page">
-    <!-- Background with farm imagery -->
-    <div class="login-background">
-      <div class="login-overlay"></div>
-    </div>
-
-    <!-- Main Login Container -->
-    <div class="login-container">
-      <!-- Left Side - Branding & Features -->
-      <div class="login-branding">
-        <div class="brand-header">
-          <div class="brand-logo">🐔</div>
-          <h1 class="brand-title">Desires Poultry Management System</h1>
-          <p class="brand-subtitle">
-            Professional Poultry Farm Management Solution
-          </p>
-        </div>
-
-        <div class="features-list">
-          <div class="feature-item">
-            <div class="feature-icon">📊</div>
-            <div class="feature-content">
-              <h3>Production Analytics</h3>
-              <p>
-                Track daily production, feed consumption, and performance
-                metrics
-              </p>
-            </div>
-          </div>
-
-          <div class="feature-item">
-            <div class="feature-icon">💰</div>
-            <div class="feature-content">
-              <h3>Financial Management</h3>
-              <p>
-                Monitor sales, expenses, and profitability with detailed reports
-              </p>
-            </div>
-          </div>
-
-          <div class="feature-item">
-            <div class="feature-icon">🏠</div>
-            <div class="feature-content">
-              <h3>Farm Operations</h3>
-              <p>
-                Manage bird intake, pen allocation, and inventory efficiently
-              </p>
-            </div>
-          </div>
-
-          <div class="feature-item">
-            <div class="feature-icon">💊</div>
-            <div class="feature-content">
-              <h3>Health Monitoring</h3>
-              <p>Track medication, mortality, and veterinary treatments</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="brand-footer">
-          <p>Trusted by poultry farmers for efficient farm management</p>
-        </div>
-      </div>
-
-      <!-- Right Side - Login Form -->
-      <div class="login-form-section">
-        <div class="login-form-container">
-          <div class="login-header">
-            <h2>Welcome Back</h2>
-            <p>Sign in to access your farm management dashboard</p>
-          </div>
-
-          <!-- Alerts -->
-          <% if(hasErr){%>
-          <div class="alert alert-danger">
-            <div class="alert-icon">⚠️</div>
-            <div class="alert-content">
-              <% errMsg.forEach(message =>{ %>
-              <p class="mb-0"><%= message%></p>
-              <% })%>
-            </div>
-          </div>
-          <%}%> <% if(hasSuccess){%>
-          <div class="alert alert-success">
-            <div class="alert-icon">✅</div>
-            <div class="alert-content">
-              <% successMsg.forEach(message =>{ %>
-              <p class="mb-0"><%= message%></p>
-              <% })%>
-            </div>
-          </div>
-          <%}%>
-
-          <!-- Login Form -->
-          <form
-            action="/management/login"
-            method="POST"
-            id="loginForm"
-            class="login-form"
-          >
-            <div class="form-group">
-              <label for="staffno" class="form-label">👨‍💼 Staff Number</label>
-              <input
-                type="text"
-                class="form-control"
-                name="staffno"
-                id="staffno"
-                placeholder="Enter your staff number"
-                required
-                autocomplete="username"
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="password" class="form-label">🔒 Password</label>
-              <input
-                type="password"
-                class="form-control"
-                name="password"
-                id="password"
-                placeholder="Enter your password"
-                required
-                autocomplete="current-password"
-              />
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-login">
-              <span class="btn-text">🚀 Sign In to Dashboard</span>
-              <span class="btn-loading" style="display: none">
-                <span class="loading"></span> Signing In...
-              </span>
-            </button>
-          </form>
-
-          <div class="login-footer">
-            <div class="security-note">
-              <div class="security-icon">🔐</div>
-              <p>Your data is protected with enterprise-grade security</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Enhanced Styling -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Farm Management System - Login</title>
     <style>
-      .login-page {
+      * {
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f8f5f0 0%, #e8dcc0 100%);
         min-height: 100vh;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        position: relative;
-        overflow-x: hidden;
-      }
-
-      .login-background {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="farm" patternUnits="userSpaceOnUse" width="100" height="100"><rect width="100" height="100" fill="%23f8f9fa" opacity="0.1"/><circle cx="20" cy="20" r="2" fill="%23ffffff" opacity="0.3"/><circle cx="80" cy="80" r="1.5" fill="%23ffffff" opacity="0.2"/></pattern></defs><rect width="100%" height="100%" fill="url(%23farm)"/></svg>')
-          repeat;
-        z-index: -2;
-      }
-
-      .login-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(
-          135deg,
-          rgba(102, 126, 234, 0.8) 0%,
-          rgba(118, 75, 162, 0.8) 100%
-        );
-        z-index: -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4a4a4a;
+        line-height: 1.6;
       }
 
       .login-container {
-        display: flex;
-        min-height: 100vh;
-        max-width: 1400px;
-        margin: 0 auto;
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(10px);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(60, 79, 62, 0.1);
+        overflow: hidden;
+        width: 100%;
+        max-width: 1000px;
+        min-height: 600px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
       }
 
-      .login-branding {
-        flex: 1;
+      .login-left {
+        background: linear-gradient(135deg, #3c4f3e 0%, #2a3529 100%);
         padding: 3rem;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
         display: flex;
         flex-direction: column;
         justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
         position: relative;
         overflow: hidden;
       }
 
-      .login-branding::before {
+      .login-left::before {
         content: "";
         position: absolute;
         top: -50%;
-        right: -50%;
+        left: -50%;
         width: 200%;
         height: 200%;
-        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></svg>')
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>')
           repeat;
-        animation: float 20s linear infinite;
-        z-index: 0;
+        animation: float 20s infinite linear;
       }
 
       @keyframes float {
         0% {
-          transform: translateX(0) translateY(0) rotate(0deg);
+          transform: translateY(0px) rotate(0deg);
         }
         100% {
-          transform: translateX(-50px) translateY(-50px) rotate(360deg);
+          transform: translateY(-100px) rotate(360deg);
         }
       }
 
-      .brand-header {
-        text-align: center;
-        margin-bottom: 3rem;
+      .logo-section {
         position: relative;
-        z-index: 1;
+        z-index: 2;
       }
 
-      .brand-logo {
-        font-size: 4rem;
-        margin-bottom: 1rem;
-        animation: bounce 2s ease-in-out infinite;
-      }
-
-      @keyframes bounce {
-        0%,
-        20%,
-        50%,
-        80%,
-        100% {
-          transform: translateY(0);
-        }
-        40% {
-          transform: translateY(-10px);
-        }
-        60% {
-          transform: translateY(-5px);
-        }
-      }
-
-      .brand-title {
-        font-size: 2.5rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-      }
-
-      .brand-subtitle {
-        font-size: 1.1rem;
-        opacity: 0.9;
-        font-weight: 300;
-      }
-
-      .features-list {
-        position: relative;
-        z-index: 1;
-      }
-
-      .feature-item {
-        display: flex;
-        align-items: center;
-        margin-bottom: 2rem;
-        padding: 1rem;
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 12px;
-        backdrop-filter: blur(10px);
-        transition: transform 0.3s ease;
-      }
-
-      .feature-item:hover {
-        transform: translateX(10px);
-      }
-
-      .feature-icon {
-        font-size: 2rem;
-        margin-right: 1rem;
-        min-width: 60px;
-        text-align: center;
-      }
-
-      .feature-content h3 {
-        font-size: 1.2rem;
-        font-weight: 600;
-        margin-bottom: 0.25rem;
-      }
-
-      .feature-content p {
-        font-size: 0.9rem;
-        opacity: 0.8;
-        margin: 0;
-      }
-
-      .brand-footer {
-        text-align: center;
-        margin-top: 2rem;
-        padding-top: 2rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.2);
-        position: relative;
-        z-index: 1;
-      }
-
-      .login-form-section {
-        flex: 1;
+      .logo {
+        width: 80px;
+        height: 80px;
+        background: #d9c7a3;
+        border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 2rem;
-        background: #ffffff;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
       }
 
-      .login-form-container {
-        width: 100%;
-        max-width: 400px;
+      .logo i {
+        font-size: 2.5rem;
+        color: #3c4f3e;
+      }
+
+      .welcome-text h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .welcome-text p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+
+      .features {
+        list-style: none;
+        text-align: left;
+      }
+
+      .features li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        opacity: 0.9;
+      }
+
+      .features li i {
+        margin-right: 0.75rem;
+        color: #d9c7a3;
+        font-size: 1.2rem;
+      }
+
+      .login-right {
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
       }
 
       .login-header {
         text-align: center;
-        margin-bottom: 2rem;
+        margin-bottom: 2.5rem;
       }
 
       .login-header h2 {
         font-size: 2rem;
-        font-weight: 700;
-        color: #2d3748;
+        font-weight: 600;
+        color: #3c4f3e;
         margin-bottom: 0.5rem;
       }
 
       .login-header p {
-        color: #718096;
-        font-size: 1rem;
+        color: #666;
+        font-size: 0.95rem;
       }
 
-      .alert {
-        display: flex;
-        align-items: center;
-        padding: 1rem;
-        border-radius: 8px;
+      .login-form {
+        width: 100%;
+      }
+
+      .form-group {
         margin-bottom: 1.5rem;
-        border: none;
+        position: relative;
       }
 
-      .alert-danger {
-        background: #fed7d7;
-        color: #c53030;
-      }
-
-      .alert-success {
-        background: #c6f6d5;
-        color: #2f855a;
-      }
-
-      .alert-icon {
-        margin-right: 0.75rem;
-        font-size: 1.2rem;
-      }
-
-      .login-form .form-group {
-        margin-bottom: 1.5rem;
-      }
-
-      .login-form .form-label {
+      .form-label {
         display: block;
-        font-weight: 600;
-        color: #2d3748;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #3c4f3e;
         margin-bottom: 0.5rem;
-        font-size: 0.9rem;
       }
 
-      .login-form .form-control {
+      .form-input-wrapper {
+        position: relative;
+      }
+
+      .form-input {
         width: 100%;
-        padding: 0.875rem 1rem;
-        border: 2px solid #e2e8f0;
+        padding: 0.875rem 1rem 0.875rem 3rem;
+        border: 2px solid #e1e5e9;
         border-radius: 8px;
-        font-size: 1rem;
+        font-size: 0.95rem;
+        background: #f8f5f0;
         transition: all 0.3s ease;
-        background: #ffffff;
-      }
-
-      .login-form .form-control:focus {
         outline: none;
-        border-color: #667eea;
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        transform: translateY(-2px);
       }
 
-      .btn-login {
+      .form-input:focus {
+        border-color: #9c3d25;
+        box-shadow: 0 0 0 3px rgba(156, 61, 37, 0.1);
+        background: white;
+      }
+
+      .form-input:valid {
+        border-color: #28a745;
+      }
+
+      .input-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #666;
+        font-size: 1.2rem;
+        transition: color 0.3s ease;
+      }
+
+      .form-input:focus + .input-icon {
+        color: #9c3d25;
+      }
+
+      .password-toggle {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #666;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: color 0.3s ease;
+      }
+
+      .password-toggle:hover {
+        color: #9c3d25;
+      }
+
+      .login-btn {
         width: 100%;
         padding: 1rem;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #9c3d25 0%, #7a2f1c 100%);
         color: white;
         border: none;
         border-radius: 8px;
@@ -418,100 +239,318 @@
         font-weight: 600;
         cursor: pointer;
         transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .btn-login:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
-      }
-
-      .btn-login:active {
-        transform: translateY(0);
-      }
-
-      .login-footer {
-        margin-top: 2rem;
-        text-align: center;
-      }
-
-      .security-note {
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #718096;
-        font-size: 0.85rem;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        box-shadow: 0 4px 12px rgba(156, 61, 37, 0.3);
       }
 
-      .security-icon {
-        margin-right: 0.5rem;
+      .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(156, 61, 37, 0.4);
       }
 
-      /* Responsive Design */
-      @media (max-width: 768px) {
-        .login-container {
-          flex-direction: column;
-        }
-
-        .login-branding {
-          padding: 2rem;
-          min-height: 40vh;
-        }
-
-        .brand-title {
-          font-size: 2rem;
-        }
-
-        .features-list {
-          display: none;
-        }
+      .login-btn:active {
+        transform: translateY(0);
       }
 
-      /* Loading animation */
+      .login-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .alert {
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+      }
+
+      .alert-error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .footer-text {
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 0.875rem;
+        color: #666;
+      }
+
       .loading {
+        display: none;
+      }
+
+      .loading.show {
         display: inline-block;
-        width: 16px;
-        height: 16px;
-        border: 2px solid rgba(255, 255, 255, 0.3);
-        border-radius: 50%;
-        border-top-color: #ffffff;
-        animation: spin 1s ease-in-out infinite;
+        animation: spin 1s linear infinite;
       }
 
       @keyframes spin {
-        to {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
           transform: rotate(360deg);
         }
       }
+
+      @media (max-width: 768px) {
+        .login-container {
+          grid-template-columns: 1fr;
+          margin: 1rem;
+          max-width: 400px;
+        }
+
+        .login-left {
+          padding: 2rem;
+          min-height: 300px;
+        }
+
+        .welcome-text h1 {
+          font-size: 2rem;
+        }
+
+        .features {
+          display: none;
+        }
+
+        .login-right {
+          padding: 2rem;
+        }
+
+        .login-header h2 {
+          font-size: 1.5rem;
+        }
+      }
     </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <!-- Left Side - Welcome Section -->
+      <div class="login-left">
+        <div class="logo-section">
+          <div class="logo">
+            <i class="material-icons">agriculture</i>
+          </div>
+          <div class="welcome-text">
+            <h1>Welcome Back</h1>
+            <p>
+              Access your farm management dashboard with your staff credentials
+            </p>
+          </div>
+          <ul class="features">
+            <li>
+              <i class="material-icons">dashboard</i>
+              <span>Comprehensive Dashboard</span>
+            </li>
+            <li>
+              <i class="material-icons">inventory</i>
+              <span>Inventory Management</span>
+            </li>
+            <li>
+              <i class="material-icons">analytics</i>
+              <span>Production Analytics</span>
+            </li>
+            <li>
+              <i class="material-icons">people</i>
+              <span>Staff Management</span>
+            </li>
+            <li>
+              <i class="material-icons">security</i>
+              <span>Secure Access Control</span>
+            </li>
+          </ul>
+        </div>
+      </div>
 
-    <!-- Enhanced JavaScript -->
+      <!-- Right Side - Login Form -->
+      <div class="login-right">
+        <div class="login-header">
+          <h2>Staff Login</h2>
+          <p>Enter your staff number and password to continue</p>
+        </div>
+
+        <!-- Flash Messages -->
+        <%- include('pages/component/flash-messages') %>
+
+        <form
+          class="login-form"
+          action="/management/login"
+          method="POST"
+          id="loginForm"
+        >
+          <div class="form-group">
+            <label class="form-label" for="staffno">Staff Number</label>
+            <div class="form-input-wrapper">
+              <input
+                type="text"
+                class="form-input"
+                id="staffno"
+                name="staffno"
+                placeholder="Enter your staff number"
+                required
+                autocomplete="username"
+              />
+              <i class="material-icons input-icon">badge</i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="form-input-wrapper">
+              <input
+                type="password"
+                class="form-input"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+              />
+              <i class="material-icons input-icon">lock</i>
+              <button type="button" class="password-toggle" id="passwordToggle">
+                <i class="material-icons">visibility</i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="login-btn" id="loginBtn">
+            <i class="material-icons loading" id="loadingIcon"
+              >hourglass_empty</i
+            >
+            <i class="material-icons" id="loginIcon">login</i>
+            <span id="loginText">Sign In</span>
+          </button>
+        </form>
+
+        <div class="footer-text">
+          <p>&copy; 2024 Farm Management System. All rights reserved.</p>
+          <p>Need help? Contact your system administrator.</p>
+        </div>
+      </div>
+    </div>
+
     <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const form = document.getElementById("loginForm");
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const btnText = submitBtn.querySelector(".btn-text");
-        const btnLoading = submitBtn.querySelector(".btn-loading");
+      // Password toggle functionality
+      const passwordToggle = document.getElementById("passwordToggle");
+      const passwordInput = document.getElementById("password");
+      const toggleIcon = passwordToggle.querySelector("i");
 
-        form.addEventListener("submit", function (e) {
-          btnText.style.display = "none";
-          btnLoading.style.display = "inline-flex";
-          submitBtn.disabled = true;
+      passwordToggle.addEventListener("click", function () {
+        const type =
+          passwordInput.getAttribute("type") === "password"
+            ? "text"
+            : "password";
+        passwordInput.setAttribute("type", type);
+        toggleIcon.textContent =
+          type === "password" ? "visibility" : "visibility_off";
+      });
+
+      // Form submission with loading state
+      const loginForm = document.getElementById("loginForm");
+      const loginBtn = document.getElementById("loginBtn");
+      const loadingIcon = document.getElementById("loadingIcon");
+      const loginIcon = document.getElementById("loginIcon");
+      const loginText = document.getElementById("loginText");
+
+      loginForm.addEventListener("submit", function (e) {
+        // Show loading state
+        loginBtn.disabled = true;
+        loadingIcon.classList.add("show");
+        loginIcon.style.display = "none";
+        loginText.textContent = "Signing In...";
+
+        // Form validation
+        const staffNo = document.getElementById("staffno").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        if (!staffNo || !password) {
+          e.preventDefault();
+          resetLoginButton();
+          showAlert("Please fill in all fields", "error");
+          return;
+        }
+      });
+
+      function resetLoginButton() {
+        loginBtn.disabled = false;
+        loadingIcon.classList.remove("show");
+        loginIcon.style.display = "inline-block";
+        loginText.textContent = "Sign In";
+      }
+
+      function showAlert(message, type) {
+        // Remove existing alerts
+        const existingAlerts = document.querySelectorAll(".alert");
+        existingAlerts.forEach((alert) => alert.remove());
+
+        // Create new alert
+        const alertDiv = document.createElement("div");
+        alertDiv.className = `alert alert-${type}`;
+        alertDiv.innerHTML = `
+          <i class="material-icons">${
+            type === "error" ? "error" : "check_circle"
+          }</i>
+          ${message}
+        `;
+
+        // Insert before form
+        const loginForm = document.querySelector(".login-form");
+        loginForm.parentNode.insertBefore(alertDiv, loginForm);
+
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+          alertDiv.remove();
+        }, 5000);
+      }
+
+      // Input validation feedback
+      const inputs = document.querySelectorAll(".form-input");
+      inputs.forEach((input) => {
+        input.addEventListener("blur", function () {
+          if (this.value.trim()) {
+            this.style.borderColor = "#28a745";
+          } else {
+            this.style.borderColor = "#e1e5e9";
+          }
         });
 
-        // Add focus animations to form inputs
-        const inputs = form.querySelectorAll(".form-control");
-        inputs.forEach((input) => {
-          input.addEventListener("focus", function () {
-            this.parentElement.style.transform = "scale(1.02)";
-          });
-
-          input.addEventListener("blur", function () {
-            this.parentElement.style.transform = "scale(1)";
-          });
+        input.addEventListener("input", function () {
+          if (this.style.borderColor === "#dc3545") {
+            this.style.borderColor = "#e1e5e9";
+          }
         });
       });
+
+      // Auto-focus first input
+      document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("staffno").focus();
+      });
+
+      // Handle Enter key navigation
+      document
+        .getElementById("staffno")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            document.getElementById("password").focus();
+          }
+        });
     </script>
   </body>
 </html>

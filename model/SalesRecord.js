@@ -10,25 +10,35 @@ const salesRecordSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    big_egg_crate: {
-      type: String,
-    },
-    big_egg_price: {
+    egg_production: [
+      {
+        eggtype: {
+          type: String,
+          required: true,
+        },
+        egg_crate: {
+          type: Number,
+          required: true,
+        },
+        egg_production_price: {
+          type: Number,
+          required: true,
+        },
+        egg_sales_price: {
+          type: Number,
+          required: true,
+        },
+      },
+    ],
+    total_crate: {
       type: Number,
-    },
-    small_egg_crate: {
-      type: Number,
-    },
-    small_egg_price: {
-      type: Number,
-    },
-    broken_egg_crate: {
-      type: Number,
-    },
-    broken_egg_price: {
-      type: Number,
+      required: true,
     },
     total_price: {
+      type: Number,
+      required: true,
+    },
+    amount_paid: {
       type: Number,
       required: true,
     },

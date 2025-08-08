@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Sales Record - Farm Management System</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f8f5f0;
+        color: #4a4a4a;
+        line-height: 1.6;
+      }
+
+      main {
+        margin-left: 280px;
+        margin-top: 70px;
+        padding: 1.5rem;
+        min-height: calc(100vh - 70px);
+        max-width: 1000px;
+      }
+
+      .page-header {
+        background: #d9c7a3;
+        border: 1px solid #3c4f3e;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #3c4f3e;
+      }
+
+      .page-header h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #3c4f3e;
+        margin-bottom: 0.5rem;
+      }
+
+      .page-header p {
+        color: #4a4a4a;
+        font-size: 0.9rem;
+      }
+
+      .form-container {
+        background: #d9c7a3;
+        border: 1px solid #3c4f3e;
+        border-radius: 8px;
+        padding: 1.5rem;
+      }
+
+      .form-section {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #f8fafc;
+      }
+
+      .section-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #3c4f3e;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        padding: 0.75rem;
+        border: 1px solid #3c4f3e;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: border-color 0.2s ease;
+        background: #f8f5f0;
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: #9c3d25;
+        box-shadow: 0 0 0 3px rgba(156, 61, 37, 0.1);
+      }
+
+      .form-input::placeholder,
+      .form-textarea::placeholder {
+        color: #4a4a4a;
+      }
+
+      .form-select {
+        cursor: pointer;
+      }
+
+      .form-textarea {
+        resize: vertical;
+        min-height: 80px;
+        font-family: inherit;
+      }
+
+      /* Details Display */
+      .details-display {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #f8f5f0;
+        border: 1px solid #3c4f3e;
+        border-radius: 6px;
+        display: none;
+      }
+
+      .details-display.show {
+        display: block;
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.75rem;
+      }
+
+      .detail-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .detail-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+      }
+
+      .detail-value {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-top: 0.25rem;
+      }
+
+      /* Egg Sales Section */
+      .egg-sales-grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .egg-type-card {
+        background: #f8f5f0;
+        border: 1px solid #3c4f3e;
+        border-radius: 8px;
+        padding: 1rem;
+      }
+
+      .egg-type-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .egg-type-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #2d3748;
+      }
+
+      .egg-prices {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.8rem;
+        color: #718096;
+      }
+
+      .price-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .price-label {
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+      }
+
+      .price-value {
+        font-weight: 600;
+        color: #2d3748;
+        margin-top: 0.25rem;
+      }
+
+      /* Summary Section */
+      .summary-section {
+        background: #f0f9ff;
+        border: 1px solid #bae6fd;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .summary-item {
+        background: #f8f5f0;
+        padding: 1rem;
+        border-radius: 6px;
+        border: 1px solid #3c4f3e;
+        text-align: center;
+      }
+
+      .summary-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #0369a1;
+        margin-bottom: 0.5rem;
+      }
+
+      .summary-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1e40af;
+      }
+
+      .submit-btn {
+        background: #9c3d25;
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        width: 100%;
+        margin-top: 1.5rem;
+      }
+
+      .submit-btn:hover {
+        background: #7a2f1c;
+      }
+
+      @media (max-width: 768px) {
+        main {
+          margin-left: 0;
+          padding: 1rem;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .details-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .summary-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .egg-prices {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- header -->
+    <%- include('component/header') %>
+    <!--navigation-->
+    <%- include('component/navigation') %>
+
+    <!-- Flash Messages -->
+    <%- include('component/flash-messages') %>
+
+    <main>
+      <div class="page-header">
+        <h1>Create Sales Record</h1>
+        <p>Record egg sales and customer transactions with detailed pricing</p>
+      </div>
+
+      <div class="form-container">
+        <form action="/record/sales" method="POST" id="salesForm">
+          <!-- Customer Selection Section -->
+          <div class="form-section">
+            <h3 class="section-title">👥 Customer Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Select Customer</label>
+                <select
+                  name="customer"
+                  id="customerSelect"
+                  class="form-select"
+                  required
+                >
+                  <option value="">Choose a customer...</option>
+                  <% customer.forEach(cust => { %>
+                  <option
+                    value="<%= cust.name %>"
+                    data-name="<%= cust.name %>"
+                    data-address="<%= cust.address %>"
+                    data-balance="<%= cust.account_balance %>"
+                    data-account="<%= cust.account_no %>"
+                    data-bank="<%= cust.bank %>"
+                  >
+                    <%= cust.name %>
+                  </option>
+                  <% }) %>
+                </select>
+              </div>
+            </div>
+
+            <!-- Customer Details Display -->
+            <div class="details-display" id="customerDetails">
+              <div class="details-grid">
+                <div class="detail-item">
+                  <span class="detail-label">Customer Name</span>
+                  <span class="detail-value" id="customerName">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Address</span>
+                  <span class="detail-value" id="customerAddress">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Account Balance</span>
+                  <span class="detail-value" id="customerBalance">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Account Number</span>
+                  <span class="detail-value" id="customerAccount">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Bank</span>
+                  <span class="detail-value" id="customerBank">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Egg Sales Section -->
+          <div class="form-section">
+            <h3 class="section-title">🥚 Egg Sales</h3>
+            <div class="egg-sales-grid" id="eggSalesContainer">
+              <% eggType.forEach((egg, index) => { %>
+              <div class="egg-type-card">
+                <div class="egg-type-header">
+                  <div class="egg-type-name"><%= egg.type %> Eggs</div>
+                  <div class="egg-prices">
+                    <div class="price-item">
+                      <span class="price-label">Production</span>
+                      <span class="price-value"
+                        >₦<%= egg.production_price %></span
+                      >
+                    </div>
+                    <div class="price-item">
+                      <span class="price-label">Sales</span>
+                      <span class="price-value">₦<%= egg.sales_price %></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Number of Crates Sold</label>
+                  <input
+                    type="number"
+                    class="form-input egg-crate-input"
+                    placeholder="Enter crates sold"
+                    name="egg_production[<%= index %>][egg_crate]"
+                    min="0"
+                    step="0.1"
+                    data-eggtype="<%= egg.type %>"
+                    data-production-price="<%= egg.production_price %>"
+                    data-sales-price="<%= egg.sales_price %>"
+                    data-index="<%= index %>"
+                  />
+
+                  <!-- Hidden fields for egg type data -->
+                  <input
+                    type="hidden"
+                    name="egg_production[<%= index %>][eggtype]"
+                    value="<%= egg.type %>"
+                  />
+                  <input
+                    type="hidden"
+                    name="egg_production[<%= index %>][egg_production_price]"
+                    value="<%= egg.production_price %>"
+                  />
+                  <input
+                    type="hidden"
+                    name="egg_production[<%= index %>][egg_sales_price]"
+                    value="<%= egg.sales_price %>"
+                  />
+                </div>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Amount Paid</label>
+            <input
+              type="number"
+              class="form-input"
+              placeholder="Enter amount paid"
+              name="amount_paid"
+              min="0"
+              step="0.01"
+              required
+              id="amountPaidInput"
+            />
+          </div>
+          <!-- Summary Section -->
+          <div class="summary-section">
+            <h3 class="section-title">📊 Sales Summary</h3>
+            <div class="summary-grid">
+              <div class="summary-item">
+                <div class="summary-label">Total Crates Sold</div>
+                <div class="summary-value" id="totalCrates">0</div>
+              </div>
+              <div class="summary-item">
+                <div class="summary-label">Total Sales Value</div>
+                <div class="summary-value" id="totalValue">₦0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional Information -->
+          <div class="form-section">
+            <h3 class="section-title">📝 Additional Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Remarks</label>
+                <textarea
+                  class="form-textarea"
+                  placeholder="Enter any remarks or notes"
+                  name="remark"
+                  required
+                ></textarea>
+              </div>
+
+              <!-- Staff information will be automatically taken from logged-in user -->
+            </div>
+          </div>
+
+          <!-- Hidden fields for calculated values -->
+          <input type="hidden" name="total_crate" id="hiddenTotalCrates" />
+          <input type="hidden" name="total_price" id="hiddenTotalPrice" />
+          <input type="hidden" name="date" id="hiddenDate" />
+
+          <button type="submit" class="submit-btn">Create Sales Record</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- JavaScript for Interactive Features -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const customerSelect = document.getElementById("customerSelect");
+        const eggCrateInputs = document.querySelectorAll(".egg-crate-input");
+
+        // Set current date
+        document.getElementById("hiddenDate").value = new Date()
+          .toISOString()
+          .split("T")[0];
+
+        // Customer selection handler
+        customerSelect.addEventListener("change", function () {
+          const selectedOption = this.options[this.selectedIndex];
+          const customerDetails = document.getElementById("customerDetails");
+
+          if (this.value) {
+            // Show customer details
+            document.getElementById("customerName").textContent =
+              selectedOption.dataset.name || "-";
+            document.getElementById("customerAddress").textContent =
+              selectedOption.dataset.address || "-";
+            document.getElementById("customerBalance").textContent =
+              "₦" + (selectedOption.dataset.balance || "0");
+            document.getElementById("customerAccount").textContent =
+              selectedOption.dataset.account || "-";
+            document.getElementById("customerBank").textContent =
+              selectedOption.dataset.bank || "-";
+
+            customerDetails.classList.add("show");
+          } else {
+            customerDetails.classList.remove("show");
+          }
+        });
+
+        // Egg sales calculation
+        eggCrateInputs.forEach((input) => {
+          input.addEventListener("input", updateSalesCalculations);
+        });
+
+        function updateSalesCalculations() {
+          let totalCrates = 0;
+          let totalValue = 0;
+
+          // Calculate totals from egg inputs
+          eggCrateInputs.forEach((input) => {
+            const crates = parseFloat(input.value) || 0;
+            const salesPrice = parseFloat(input.dataset.salesPrice) || 0;
+
+            totalCrates += crates;
+            totalValue += crates * salesPrice;
+          });
+
+          // Update summary display
+          document.getElementById("totalCrates").textContent =
+            totalCrates.toFixed(1);
+          document.getElementById("totalValue").textContent =
+            "₦" + totalValue.toFixed(2);
+
+          // Update hidden fields
+          document.getElementById("hiddenTotalCrates").value = totalCrates;
+          document.getElementById("hiddenTotalPrice").value = totalValue;
+        }
+
+        // Form submission handler
+        document
+          .getElementById("salesForm")
+          .addEventListener("submit", function (e) {
+            // Validate that at least one egg type has sales data
+            let hasSalesData = false;
+            eggCrateInputs.forEach((input) => {
+              if (parseFloat(input.value) > 0) {
+                hasSalesData = true;
+              }
+            });
+
+            if (!hasSalesData) {
+              e.preventDefault();
+              alert("Please enter sales data for at least one egg type.");
+              return false;
+            }
+
+            // Ensure all calculations are up to date
+            updateSalesCalculations();
+          });
+      });
+    </script>
+  </body>
+</html>

@@ -10,6 +10,7 @@ const DailyProductionRecord = require("../model/DailyProductionRecord");
 const MedicationRecord = require("../model/MedicationRecord");
 const SalesRecord = require("../model/SalesRecord");
 const SuppliesRecord = require("../model/SuppliesRecord");
+const EggType = require("../model/eggType");
 
 const deleteBirdIntake = async (req, res) => {
   let errMsg = [];
@@ -23,18 +24,18 @@ const deleteBirdIntake = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/birdintake");
+      return res.redirect("/management/view-birdintake");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/birdintake");
+      return res.redirect("/management/view-birdintake");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/birdintake");
+    return res.redirect("/management/view-birdintake");
   }
 };
 
@@ -50,18 +51,18 @@ const deleteBirdPen = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/birdpen");
+      return res.redirect("/management/view-birdpen");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/birdpen");
+      return res.redirect("/management/view-birdpen");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/birdpen");
+    return res.redirect("/management/view-birdpen");
   }
 };
 
@@ -77,18 +78,18 @@ const deleteBirdRemove = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/birdremove");
+      return res.redirect("/management/view-birdremove");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/birdremove");
+      return res.redirect("/management/view-birdremove");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/birdremove");
+    return res.redirect("/management/view-birdremove");
   }
 };
 const deleteFeedType = async (req, res) => {
@@ -103,18 +104,18 @@ const deleteFeedType = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/feedtype");
+      return res.redirect("/management/view-feedtype");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/feedtype");
+      return res.redirect("/management/view-feedtype");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/feedtype");
+    return res.redirect("/management/view-feedtype");
   }
 };
 
@@ -130,18 +131,18 @@ const deleteFeedDetails = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/feeddetail");
+      return res.redirect("/management/view-feeddetails");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/feeddetail");
+      return res.redirect("/management/view-feeddetails");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/feeddetail");
+    return res.redirect("/management/view-feeddetails");
   }
 };
 const deleteCustomer = async (req, res) => {
@@ -156,18 +157,18 @@ const deleteCustomer = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/customer");
+      return res.redirect("/management/view-customer");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/customer");
+      return res.redirect("/management/view-customer");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/customer");
+    return res.redirect("/management/view-customer");
   }
 };
 const deleteStaff = async (req, res) => {
@@ -182,18 +183,18 @@ const deleteStaff = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/staff");
+      return res.redirect("/management/view-staff");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/staff");
+      return res.redirect("/management/view-staff");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/staff");
+    return res.redirect("/management/view-staff");
   }
 };
 const deleteSupplier = async (req, res) => {
@@ -208,18 +209,18 @@ const deleteSupplier = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/supplier");
+      return res.redirect("/management/view-supplier");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/supplier");
+      return res.redirect("/management/view-supplier");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/supplier");
+    return res.redirect("/management/view-supplier");
   }
 };
 const deleteDailyProductionRecord = async (req, res) => {
@@ -234,18 +235,18 @@ const deleteDailyProductionRecord = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/dailyproductionrecord");
+      return res.redirect("/report/view-dailyproduction");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/dailyproductionrecord");
+      return res.redirect("/report/view-dailyproduction");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/dailyproductionrecord");
+    return res.redirect("/report/view-dailyproduction");
   }
 };
 const deleteMedicationRecord = async (req, res) => {
@@ -260,18 +261,18 @@ const deleteMedicationRecord = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/medicationrecord");
+      return res.redirect("/report/view-medication");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/medicationrecord");
+      return res.redirect("/report/view-medication");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/medicationrecord");
+    return res.redirect("/report/view-medication");
   }
 };
 const deleteSalesRecord = async (req, res) => {
@@ -286,18 +287,18 @@ const deleteSalesRecord = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/salesrecord");
+      return res.redirect("/report/view-sales");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/salesrecord");
+      return res.redirect("/report/view-sales");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/salesrecord");
+    return res.redirect("/report/view-sales");
   }
 };
 const deleteSuppliesRecord = async (req, res) => {
@@ -312,18 +313,44 @@ const deleteSuppliesRecord = async (req, res) => {
       let message = "record deleted successfuly !!";
       successMsg.push(message);
       req.flash("success", successMsg);
-      return res.redirect("/deleterecord/suppliesrecord");
+      return res.redirect("/report/view-supplies");
     } else {
       let message = "no record with this id found";
       errMsg.push(message);
       req.flash("error", errMsg);
-      return res.redirect("/deleterecord/suppliesrecord");
+      return res.redirect("/report/view-supplies");
     }
   } catch (err) {
     console.log(err.message);
     errMsg.push(err.message);
     req.flash("error", errMsg);
-    return res.redirect("/deleterecord/suppliesrecord");
+    return res.redirect("/report/view-supplies");
+  }
+};
+const deleteEggType = async (req, res) => {
+  let errMsg = [];
+  let successMsg = [];
+  try {
+    const { id } = req.params;
+    const deletedRecord = await EggType.deleteOne({
+      _id: id,
+    });
+    if (deletedRecord.deletedCount > 0) {
+      let message = "record deleted successfuly !!";
+      successMsg.push(message);
+      req.flash("success", successMsg);
+      return res.redirect("/management/view-eggtype");
+    } else {
+      let message = "no record with this id found";
+      errMsg.push(message);
+      req.flash("error", errMsg);
+      return res.redirect("/management/view-eggtype");
+    }
+  } catch (err) {
+    console.log(err.message);
+    errMsg.push(err.message);
+    req.flash("error", errMsg);
+    return res.redirect("/management/view-eggtype");
   }
 };
 module.exports = {
@@ -339,4 +366,5 @@ module.exports = {
   deleteMedicationRecord,
   deleteSalesRecord,
   deleteSuppliesRecord,
+  deleteEggType,
 };

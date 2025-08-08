@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desires Poultry Management System</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f8f5f0;
+        color: #4a4a4a;
+        line-height: 1.6;
+        font-weight: 400;
+      }
+
+      /* Main Layout */
+      .main-content {
+        margin-left: 280px;
+        margin-top: 70px;
+        padding: 2rem;
+        min-height: calc(100vh - 70px);
+        transition: margin-left 0.3s ease;
+      }
+
+      /* Dashboard Content */
+      .dashboard-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .welcome-section {
+        background: #d9c7a3;
+        border: 1px solid #3c4f3e;
+        padding: 2rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+        border-left: 4px solid #3c4f3e;
+      }
+
+      .welcome-section h2 {
+        font-size: 1.75rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #3c4f3e;
+      }
+
+      .welcome-section p {
+        font-size: 1rem;
+        color: #4a4a4a;
+        font-weight: 400;
+      }
+
+      /* Stats Cards */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+      }
+
+      .stat-card {
+        background: #d9c7a3;
+        padding: 1.5rem;
+        border-radius: 8px;
+        border: 1px solid #3c4f3e;
+        transition: border-color 0.2s ease;
+      }
+
+      .stat-card:hover {
+        border-color: #9c3d25;
+      }
+
+      .stat-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+      }
+
+      .stat-icon {
+        font-size: 1.5rem;
+        padding: 0.75rem;
+        border-radius: 6px;
+        background: #f8f5f0;
+        color: #3c4f3e;
+      }
+
+      .stat-value {
+        font-size: 1.875rem;
+        font-weight: 600;
+        color: #3c4f3e;
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-label {
+        color: #4a4a4a;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .stat-change {
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+      }
+
+      .stat-change.positive {
+        color: #22543d;
+        background: #f0fff4;
+        border: 1px solid #c6f6d5;
+      }
+
+      .stat-change.negative {
+        color: #742a2a;
+        background: #fffafa;
+        border: 1px solid #fed7d7;
+      }
+
+      /* Quick Actions */
+      .quick-actions-section {
+        background: #ffffff;
+        padding: 1.5rem;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .action-card {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        padding: 1rem;
+        background: #fafbfc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        text-decoration: none;
+        color: #4a5568;
+        transition: all 0.2s ease;
+      }
+
+      .action-card:hover {
+        background: #f7fafc;
+        border-color: #cbd5e0;
+        color: #2d3748;
+      }
+
+      .action-icon {
+        font-size: 1.25rem;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        border-radius: 6px;
+        border: 1px solid #e2e8f0;
+        color: #4a5568;
+      }
+
+      .action-text {
+        font-weight: 500;
+        font-size: 0.875rem;
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .main-content {
+          margin-left: 0;
+          padding: 1rem;
+        }
+
+        .welcome-section {
+          padding: 1.5rem;
+        }
+
+        .welcome-section h2 {
+          font-size: 1.5rem;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+
+        .actions-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stat-card {
+          padding: 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('component/header') %> <%- include('component/navigation') %>
+    <!-- Flash Messages -->
+    <%- include('component/flash-messages') %>
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="dashboard-container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+          <h2>Farm Management Dashboard</h2>
+          <p>
+            Monitor your poultry operations, track production metrics, and
+            manage your farm operations efficiently.
+          </p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon">🐓</div>
+              <div class="stat-change positive">+5.2%</div>
+            </div>
+            <div class="stat-value">1,247</div>
+            <div class="stat-label">Total Birds</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon">🥚</div>
+              <div class="stat-change positive">+12.8%</div>
+            </div>
+            <div class="stat-value">3,456</div>
+            <div class="stat-label">Eggs Collected Today</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon">💵</div>
+              <div class="stat-change positive">+8.4%</div>
+            </div>
+            <div class="stat-value">₦125,000</div>
+            <div class="stat-label">Daily Revenue</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions-section">
+          <h3 class="section-title">Quick Actions</h3>
+          <div class="actions-grid">
+            <a href="/record/dailyproduction" class="action-card">
+              <div class="action-icon">📋</div>
+              <span class="action-text">Daily Production Record</span>
+            </a>
+            <a href="/record/sales" class="action-card">
+              <div class="action-icon">💰</div>
+              <span class="action-text">Sales Transaction</span>
+            </a>
+            <a href="/record/medication" class="action-card">
+              <div class="action-icon">💊</div>
+              <span class="action-text">Medication Record</span>
+            </a>
+            <a href="/record/supplies" class="action-card">
+              <div class="action-icon">📦</div>
+              <span class="action-text">Supply Management</span>
+            </a>
+            <a href="/report/dailyproduction" class="action-card">
+              <div class="action-icon">📊</div>
+              <span class="action-text">Production Reports</span>
+            </a>
+            <a href="/management/birdintake" class="action-card">
+              <div class="action-icon">🐣</div>
+              <span class="action-text">Bird Intake</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

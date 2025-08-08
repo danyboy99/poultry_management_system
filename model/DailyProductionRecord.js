@@ -1,3 +1,4 @@
+const e = require("connect-flash");
 const mongoose = require("mongoose");
 
 const dailyProductionRecordSchema = new mongoose.Schema(
@@ -30,27 +31,27 @@ const dailyProductionRecordSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
-    big_eggs: {
-      type: Number,
-      required: true,
-    },
-    b_egg_price: {
-      type: Number,
-      required: true,
-    },
-    small_eggs: {
-      type: Number,
-      required: true,
-    },
-    s_egg_price: {
-      type: Number,
-      required: true,
-    },
-    broken_eggs_crate: {
-      type: Number,
-      required: true,
-    },
-    broken_egg_price: {
+    egg_production: [
+      {
+        eggtype: {
+          type: String,
+          required: true,
+        },
+        egg_crate: {
+          type: Number,
+          required: true,
+        },
+        egg_production_price: {
+          type: Number,
+          required: true,
+        },
+        egg_sales_price: {
+          type: Number,
+          required: true,
+        },
+      },
+    ],
+    total_egg_crate: {
       type: Number,
       required: true,
     },
@@ -60,6 +61,14 @@ const dailyProductionRecordSchema = new mongoose.Schema(
     },
     prod_percent: {
       type: Number,
+      required: true,
+    },
+    attendant_name: {
+      type: String,
+      required: true,
+    },
+    attendant_staff_no: {
+      type: String,
       required: true,
     },
   },
