@@ -456,6 +456,10 @@
               <div class="total-stat-label">Total Pens</div>
             </div>
             <div class="total-stat-item">
+              <div class="total-stat-value" id="totalCages">0</div>
+              <div class="total-stat-label">Total Cages</div>
+            </div>
+            <div class="total-stat-item">
               <div class="total-stat-value" id="totalBirds">0</div>
               <div class="total-stat-label">Total Birds</div>
             </div>
@@ -565,17 +569,20 @@
       function initializeBirdPenSection() {
         // Calculate totals
         let totalBirds = 0;
+        let totalCages = 0;
         let totalCapacity = 0;
 
         birdPens.forEach(pen => {
           totalBirds += parseInt(pen.stock) || 0;
-          totalCapacity += parseInt(pen.cage_capacity) || 0;
+          totalCages += parseInt(pen.no_of_cage) || 0;
+          // Total capacity = number of cages × capacity per cage
+          const penCapacity = (parseInt(pen.no_of_cage) || 0) * (parseInt(pen.cage_capacity) || 0);
+          totalCapacity += penCapacity;
         });
-
-        const occupancyRate = totalCapacity > 0 ? ((totalBirds / totalCapacity) * 100).toFixed(1) : 0;
 
         // Update total stats
         document.getElementById('totalPens').textContent = birdPens.length;
+        document.getElementById('totalCages').textContent = totalCages.toLocaleString();
         document.getElementById('totalBirds').textContent = totalBirds.toLocaleString();
         document.getElementById('totalCapacity').textContent = totalCapacity.toLocaleString();
 
@@ -593,8 +600,10 @@
 
         const penCardsHTML = birdPens.map(pen => {
           const stock = parseInt(pen.stock) || 0;
-          const capacity = parseInt(pen.cage_capacity) || 0;
-          const occupancy = capacity > 0 ? ((stock / capacity) * 100).toFixed(1) : 0;
+          const numberOfCages = parseInt(pen.no_of_cage) || 0;
+          const cageCapacity = parseInt(pen.cage_capacity) || 0;
+          const totalCapacity = numberOfCages * cageCapacity;
+          const occupancy = totalCapacity > 0 ? ((stock / totalCapacity) * 100).toFixed(1) : 0;
           const date = new Date(pen.date).toLocaleDateString();
 
           return `
@@ -609,8 +618,16 @@
                   <div class="detail-value">${stock}</div>
                 </div>
                 <div class="item-detail">
-                  <div class="detail-label">Capacity</div>
-                  <div class="detail-value">${capacity}</div>
+                  <div class="detail-label">Number of Cages</div>
+                  <div class="detail-value">${numberOfCages}</div>
+                </div>
+                <div class="item-detail">
+                  <div class="detail-label">Capacity per Cage</div>
+                  <div class="detail-value">${cageCapacity}</div>
+                </div>
+                <div class="item-detail">
+                  <div class="detail-label">Total Capacity</div>
+                  <div class="detail-value">${totalCapacity}</div>
                 </div>
                 <div class="item-detail">
                   <div class="detail-label">Type</div>
@@ -619,6 +636,13 @@
                 <div class="item-detail">
                   <div class="detail-label">Date Created</div>
                   <div class="detail-value">${date}</div>
+                </div>
+              </div>
+              <div class="item-detail">
+                <div class="detail-label">Occupancy Rate</div>
+                <div class="detail-value">${occupancy}%</div>
+                <div class="capacity-bar">
+                  <div class="capacity-fill" style="width: ${occupancy}%"></div>
                 </div>
               </div>
             </div>
