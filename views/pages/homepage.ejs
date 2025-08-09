@@ -463,10 +463,6 @@
               <div class="total-stat-value" id="totalCapacity">0</div>
               <div class="total-stat-label">Total Capacity</div>
             </div>
-            <div class="total-stat-item">
-              <div class="total-stat-value" id="occupancyRate">0%</div>
-              <div class="total-stat-label">Occupancy Rate</div>
-            </div>
           </div>
 
           <!-- Individual Bird Pen Items -->
@@ -582,7 +578,6 @@
         document.getElementById('totalPens').textContent = birdPens.length;
         document.getElementById('totalBirds').textContent = totalBirds.toLocaleString();
         document.getElementById('totalCapacity').textContent = totalCapacity.toLocaleString();
-        document.getElementById('occupancyRate').textContent = occupancyRate + '%';
 
         // Create individual pen cards
         displayPenCards();
@@ -624,13 +619,6 @@
                 <div class="item-detail">
                   <div class="detail-label">Date Created</div>
                   <div class="detail-value">${date}</div>
-                </div>
-              </div>
-              <div class="item-detail">
-                <div class="detail-label">Occupancy Rate</div>
-                <div class="detail-value">${occupancy}%</div>
-                <div class="capacity-bar">
-                  <div class="capacity-fill" style="width: ${occupancy}%"></div>
                 </div>
               </div>
             </div>
