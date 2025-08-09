@@ -5,7 +5,7 @@ const Customer = require("../model/Customer");
 const Supplier = require("../model/Supplier");
 const EggType = require("../model/eggType");
 const router = express.Router();
-const { desideAdminStatus } = require("../config/tools");
+const { desideAdminStatus, feedReorderAlart } = require("../config/tools");
 
 //protected route section
 const isLoggedIn = (req, res, next) => {
@@ -26,6 +26,7 @@ router.get("/create-dailyproductionrecord", isLoggedIn, async (req, res) => {
   let successMsg = req.flash("success");
   let eggType = await EggType.find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createdailyproductionrecord", {
     adminstatus,
     successMsg,
@@ -36,6 +37,7 @@ router.get("/create-dailyproductionrecord", isLoggedIn, async (req, res) => {
     pens,
     eggType,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 //create Sales record input form screen
@@ -45,6 +47,7 @@ router.get("/create-salesrecord", isLoggedIn, async (req, res) => {
   let successMsg = req.flash("success");
   let eggType = await EggType.find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createsalesrecord", {
     adminstatus,
     successMsg,
@@ -54,6 +57,7 @@ router.get("/create-salesrecord", isLoggedIn, async (req, res) => {
     customer,
     eggType,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 // create supplies record input form screen
@@ -63,6 +67,7 @@ router.get("/create-suppliesrecord", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createsuppliesrecord", {
     adminstatus,
     successMsg,
@@ -72,6 +77,7 @@ router.get("/create-suppliesrecord", isLoggedIn, async (req, res) => {
     feedDetails: feedTypeDetails,
     supplier,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 // create medication record input form screen
@@ -81,6 +87,7 @@ router.get("/create-medicationrecord", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createmedicationrecord", {
     adminstatus,
     successMsg,
@@ -90,6 +97,7 @@ router.get("/create-medicationrecord", isLoggedIn, async (req, res) => {
     pens,
     supplier,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 router.get(

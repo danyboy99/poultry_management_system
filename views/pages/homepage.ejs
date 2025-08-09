@@ -185,6 +185,174 @@
         font-size: 0.875rem;
       }
 
+      /* Dashboard Section Styles */
+      .dashboard-section {
+        margin-bottom: 2rem;
+      }
+
+      .section-header {
+        margin-bottom: 1rem;
+      }
+
+      .section-header h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #3c4f3e;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .section-header i {
+        font-size: 1.5rem;
+      }
+
+      /* Total Stats Card */
+      .total-stats-card {
+        background: #d9c7a3;
+        border: 1px solid #3c4f3e;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+      }
+
+      .total-stat-item {
+        text-align: center;
+      }
+
+      .total-stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #3c4f3e;
+        margin-bottom: 0.25rem;
+      }
+
+      .total-stat-value.low-stock {
+        color: #dc3545;
+      }
+
+      .total-stat-label {
+        font-size: 0.875rem;
+        color: #4a4a4a;
+        font-weight: 500;
+      }
+
+      /* Items Grid */
+      .items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1rem;
+      }
+
+      /* Individual Item Card */
+      .item-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 1rem;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .item-card:hover {
+        border-color: #9c3d25;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+      }
+
+      .item-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #3c4f3e;
+      }
+
+      .item-code {
+        font-size: 0.75rem;
+        color: #666;
+        background: #f1f3f4;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-family: monospace;
+      }
+
+      .item-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .item-detail {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .detail-label {
+        font-size: 0.75rem;
+        color: #666;
+        font-weight: 500;
+      }
+
+      .detail-value {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #3c4f3e;
+      }
+
+      /* Stock Status Indicators */
+      .stock-status {
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .stock-status.normal {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .stock-status.low {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+      }
+
+      .stock-status.critical {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      /* Progress Bar for Bird Pens */
+      .capacity-bar {
+        width: 100%;
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 0.5rem;
+      }
+
+      .capacity-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #28a745, #ffc107, #dc3545);
+        transition: width 0.3s ease;
+      }
+
       /* Mobile Responsive */
       @media (max-width: 768px) {
         .main-content {
@@ -205,6 +373,19 @@
           gap: 1rem;
         }
 
+        .feed-chart-card {
+          grid-column: span 1;
+        }
+
+        .chart-container {
+          height: 250px;
+        }
+
+        .bird-pen-stats {
+          grid-template-columns: 1fr;
+          gap: 0.75rem;
+        }
+
         .actions-grid {
           grid-template-columns: 1fr;
         }
@@ -219,6 +400,9 @@
     <%- include('component/header') %> <%- include('component/navigation') %>
     <!-- Flash Messages -->
     <%- include('component/flash-messages') %>
+
+    <!--reorder level alert message-->
+    <%- include('component/reorder-level-alert') %>
     <!-- Main Content Area -->
     <main class="main-content">
       <div class="dashboard-container">
@@ -231,67 +415,230 @@
           </p>
         </div>
 
-        <!-- Stats Cards -->
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-header">
-              <div class="stat-icon">🐓</div>
-              <div class="stat-change positive">+5.2%</div>
-            </div>
-            <div class="stat-value">1,247</div>
-            <div class="stat-label">Total Birds</div>
+        <!-- Feed Details Section -->
+        <div class="dashboard-section">
+          <div class="section-header">
+            <h3><i class="material-icons">inventory</i> Feed Details</h3>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-header">
-              <div class="stat-icon">🥚</div>
-              <div class="stat-change positive">+12.8%</div>
+          <!-- Feed Total Stats -->
+          <div class="total-stats-card">
+            <div class="total-stat-item">
+              <div class="total-stat-value" id="totalFeeds">0</div>
+              <div class="total-stat-label">Total Feed Types</div>
             </div>
-            <div class="stat-value">3,456</div>
-            <div class="stat-label">Eggs Collected Today</div>
+            <div class="total-stat-item">
+              <div class="total-stat-value" id="totalFeedStock">0</div>
+              <div class="total-stat-label">Total Stock</div>
+            </div>
+            <div class="total-stat-item">
+              <div class="total-stat-value low-stock" id="lowStockFeeds">0</div>
+              <div class="total-stat-label">Low Stock</div>
+            </div>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-header">
-              <div class="stat-icon">💵</div>
-              <div class="stat-change positive">+8.4%</div>
-            </div>
-            <div class="stat-value">₦125,000</div>
-            <div class="stat-label">Daily Revenue</div>
+          <!-- Individual Feed Items -->
+          <div class="items-grid" id="feedItemsGrid">
+            <!-- Feed items will be populated here -->
           </div>
         </div>
 
-        <!-- Quick Actions -->
-        <div class="quick-actions-section">
-          <h3 class="section-title">Quick Actions</h3>
-          <div class="actions-grid">
-            <a href="/record/dailyproduction" class="action-card">
-              <div class="action-icon">📋</div>
-              <span class="action-text">Daily Production Record</span>
-            </a>
-            <a href="/record/sales" class="action-card">
-              <div class="action-icon">💰</div>
-              <span class="action-text">Sales Transaction</span>
-            </a>
-            <a href="/record/medication" class="action-card">
-              <div class="action-icon">💊</div>
-              <span class="action-text">Medication Record</span>
-            </a>
-            <a href="/record/supplies" class="action-card">
-              <div class="action-icon">📦</div>
-              <span class="action-text">Supply Management</span>
-            </a>
-            <a href="/report/dailyproduction" class="action-card">
-              <div class="action-icon">📊</div>
-              <span class="action-text">Production Reports</span>
-            </a>
-            <a href="/management/birdintake" class="action-card">
-              <div class="action-icon">🐣</div>
-              <span class="action-text">Bird Intake</span>
-            </a>
+        <!-- Bird Pen Section -->
+        <div class="dashboard-section">
+          <div class="section-header">
+            <h3><i class="material-icons">pets</i> Bird Pens</h3>
+          </div>
+
+          <!-- Bird Pen Total Stats -->
+          <div class="total-stats-card">
+            <div class="total-stat-item">
+              <div class="total-stat-value" id="totalPens">0</div>
+              <div class="total-stat-label">Total Pens</div>
+            </div>
+            <div class="total-stat-item">
+              <div class="total-stat-value" id="totalBirds">0</div>
+              <div class="total-stat-label">Total Birds</div>
+            </div>
+            <div class="total-stat-item">
+              <div class="total-stat-value" id="totalCapacity">0</div>
+              <div class="total-stat-label">Total Capacity</div>
+            </div>
+            <div class="total-stat-item">
+              <div class="total-stat-value" id="occupancyRate">0%</div>
+              <div class="total-stat-label">Occupancy Rate</div>
+            </div>
+          </div>
+
+          <!-- Individual Bird Pen Items -->
+          <div class="items-grid" id="penItemsGrid">
+            <!-- Pen items will be populated here -->
           </div>
         </div>
       </div>
     </main>
+    <script>
+      // Get data from server
+      const feedDetails = <%- JSON.stringify(feedDetails || []) %>;
+      const birdPens = <%- JSON.stringify(birdPens || []) %>;
+
+      // Initialize dashboard when page loads
+      document.addEventListener('DOMContentLoaded', function() {
+        initializeFeedSection();
+        initializeBirdPenSection();
+      });
+
+      function initializeFeedSection() {
+        // Calculate totals
+        let totalStock = 0;
+        let lowStockCount = 0;
+
+        feedDetails.forEach(feed => {
+          totalStock += parseInt(feed.stock) || 0;
+          const stock = parseInt(feed.stock) || 0;
+          const reorderLevel = parseInt(feed.reorder_L) || 0;
+
+          if (stock <= reorderLevel) {
+            lowStockCount++;
+          }
+        });
+
+        // Update total stats
+        document.getElementById('totalFeeds').textContent = feedDetails.length;
+        document.getElementById('totalFeedStock').textContent = totalStock.toLocaleString();
+        document.getElementById('lowStockFeeds').textContent = lowStockCount;
+
+        // Create individual feed cards
+        displayFeedCards();
+      }
+
+      function displayFeedCards() {
+        const feedGrid = document.getElementById('feedItemsGrid');
+
+        if (feedDetails.length === 0) {
+          feedGrid.innerHTML = '<p style="color: #666; text-align: center; grid-column: 1/-1;">No feed details found</p>';
+          return;
+        }
+
+        const feedCardsHTML = feedDetails.map(feed => {
+          const stock = parseInt(feed.stock) || 0;
+          const reorderLevel = parseInt(feed.reorder_L) || 0;
+
+          let stockStatus = 'normal';
+          let stockText = 'Normal Stock';
+
+          if (stock <= reorderLevel * 0.5) {
+            stockStatus = 'critical';
+            stockText = 'Critical Stock';
+          } else if (stock <= reorderLevel) {
+            stockStatus = 'low';
+            stockText = 'Low Stock';
+          }
+
+          return `
+            <div class="item-card">
+              <div class="item-header">
+                <div class="item-title">${feed.feed_name}</div>
+                <div class="item-code">${feed.code}</div>
+              </div>
+              <div class="item-details">
+                <div class="item-detail">
+                  <div class="detail-label">Current Stock</div>
+                  <div class="detail-value">${stock} ${feed.unit}</div>
+                </div>
+                <div class="item-detail">
+                  <div class="detail-label">Reorder Level</div>
+                  <div class="detail-value">${reorderLevel} ${feed.unit}</div>
+                </div>
+                <div class="item-detail">
+                  <div class="detail-label">Type</div>
+                  <div class="detail-value">${feed.type}</div>
+                </div>
+                <div class="item-detail">
+                  <div class="detail-label">Supplier</div>
+                  <div class="detail-value">${feed.supplier}</div>
+                </div>
+              </div>
+              <div class="stock-status ${stockStatus}">${stockText}</div>
+            </div>
+          `;
+        }).join('');
+
+        feedGrid.innerHTML = feedCardsHTML;
+      }
+
+      function initializeBirdPenSection() {
+        // Calculate totals
+        let totalBirds = 0;
+        let totalCapacity = 0;
+
+        birdPens.forEach(pen => {
+          totalBirds += parseInt(pen.stock) || 0;
+          totalCapacity += parseInt(pen.cage_capacity) || 0;
+        });
+
+        const occupancyRate = totalCapacity > 0 ? ((totalBirds / totalCapacity) * 100).toFixed(1) : 0;
+
+        // Update total stats
+        document.getElementById('totalPens').textContent = birdPens.length;
+        document.getElementById('totalBirds').textContent = totalBirds.toLocaleString();
+        document.getElementById('totalCapacity').textContent = totalCapacity.toLocaleString();
+        document.getElementById('occupancyRate').textContent = occupancyRate + '%';
+
+        // Create individual pen cards
+        displayPenCards();
+      }
+
+      function displayPenCards() {
+        const penGrid = document.getElementById('penItemsGrid');
+
+        if (birdPens.length === 0) {
+          penGrid.innerHTML = '<p style="color: #666; text-align: center; grid-column: 1/-1;">No bird pens found</p>';
+          return;
+        }
+
+        const penCardsHTML = birdPens.map(pen => {
+          const stock = parseInt(pen.stock) || 0;
+          const capacity = parseInt(pen.cage_capacity) || 0;
+          const occupancy = capacity > 0 ? ((stock / capacity) * 100).toFixed(1) : 0;
+          const date = new Date(pen.date).toLocaleDateString();
+
+          return `
+            <div class="item-card">
+              <div class="item-header">
+                <div class="item-title">${pen.name}</div>
+                <div class="item-code">${pen.code}</div>
+              </div>
+              <div class="item-details">
+                <div class="item-detail">
+                  <div class="detail-label">Current Birds</div>
+                  <div class="detail-value">${stock}</div>
+                </div>
+                <div class="item-detail">
+                  <div class="detail-label">Capacity</div>
+                  <div class="detail-value">${capacity}</div>
+                </div>
+                <div class="item-detail">
+                  <div class="detail-label">Type</div>
+                  <div class="detail-value">${pen.type || 'N/A'}</div>
+                </div>
+                <div class="item-detail">
+                  <div class="detail-label">Date Created</div>
+                  <div class="detail-value">${date}</div>
+                </div>
+              </div>
+              <div class="item-detail">
+                <div class="detail-label">Occupancy Rate</div>
+                <div class="detail-value">${occupancy}%</div>
+                <div class="capacity-bar">
+                  <div class="capacity-fill" style="width: ${occupancy}%"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        penGrid.innerHTML = penCardsHTML;
+      }
+    </script>
   </body>
 </html>

@@ -90,6 +90,21 @@ const desideAdminStatus = (User) => {
     return false;
   }
 };
+const feedReorderAlart = async () => {
+  try {
+    const feed_details = await FeedDetails.find();
+    let result = []; // array to store messages
+    feed_details.forEach((feed) => {
+      if (Number(feed.reorder_L) >= Number(feed.stock)) {
+        let message = `Feed with code ${feed.code} has reached reorder level, please order more feed.`;
+        result.push(message);
+      }
+    });
+    return result;
+  } catch (err) {
+    throw new Error(err.message);
+  }
+};
 module.exports = {
   getAllFeedType,
   getAllBirdPen,
@@ -97,4 +112,5 @@ module.exports = {
   getAllSupplier,
   getAllFeedDetails,
   desideAdminStatus,
+  feedReorderAlart,
 };

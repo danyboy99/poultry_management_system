@@ -1,7 +1,7 @@
 const express = require("express");
 const passport = require("passport");
 const reportController = require("../controller/report");
-const { desideAdminStatus } = require("../config/tools");
+const { desideAdminStatus, feedReorderAlart } = require("../config/tools");
 const router = express.Router();
 
 //protected route section
@@ -31,6 +31,7 @@ router.get("/view-dailyproduction", isLoggedIn, async (req, res) => {
   let records = await require("../model/DailyProductionRecord").find();
   let eggTypes = await require("../model/eggType").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-dailyproduction", {
     records,
     eggTypes,
@@ -40,6 +41,7 @@ router.get("/view-dailyproduction", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 
@@ -50,6 +52,7 @@ router.get("/view-sales", isLoggedIn, async (req, res) => {
   let records = await require("../model/SalesRecord").find();
   let eggTypes = await require("../model/eggType").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-sales", {
     records,
     eggTypes,
@@ -59,6 +62,7 @@ router.get("/view-sales", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 
@@ -68,6 +72,7 @@ router.get("/view-supplies", isLoggedIn, async (req, res) => {
   let successMsg = req.flash("success");
   let records = await require("../model/SuppliesRecord").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-supplies", {
     records,
     adminstatus,
@@ -76,6 +81,7 @@ router.get("/view-supplies", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 
@@ -85,6 +91,7 @@ router.get("/view-medication", isLoggedIn, async (req, res) => {
   let successMsg = req.flash("success");
   let records = await require("../model/MedicationRecord").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-medication", {
     records,
     adminstatus,
@@ -93,6 +100,7 @@ router.get("/view-medication", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 module.exports = router;

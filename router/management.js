@@ -12,7 +12,7 @@ const FeedDetails = require("../model/FeedDetails");
 const FeedType = require("../model/FeedType");
 const Supplier = require("../model/Supplier");
 const { render } = require("ejs");
-const { desideAdminStatus } = require("../config/tools");
+const { desideAdminStatus, feedReorderAlart } = require("../config/tools");
 
 //protected route section
 const isLoggedIn = (req, res, next) => {
@@ -154,16 +154,61 @@ router.get(
   isLoggedIn,
   managementControll.filterSupplier
 );
-router.get("/logout", (req, res) => {
-  req.logout();
-  res.redirect("/");
+// Logout routes (both GET and POST for compatibility)
+router.get("/logout", (req, res, next) => {
+  req.logout(function (err) {
+    if (err) {
+      return next(err);
+    }
+    // Add success message before destroying session
+    req.flash("success", "You have been successfully logged out");
+    req.session.save(function (err) {
+      if (err) {
+        return next(err);
+      }
+      req.session.destroy(function (err) {
+        if (err) {
+          return next(err);
+        }
+        res.clearCookie("connect.sid"); // Clear session cookie
+        res.redirect("/");
+      });
+    });
+  });
+});
+
+router.post("/logout", (req, res, next) => {
+  req.logout(function (err) {
+    if (err) {
+      return next(err);
+    }
+    // Add success message before destroying session
+    req.flash("success", "You have been successfully logged out");
+    req.session.save(function (err) {
+      if (err) {
+        return next(err);
+      }
+      req.session.destroy(function (err) {
+        if (err) {
+          return next(err);
+        }
+        res.clearCookie("connect.sid"); // Clear session cookie
+        res.redirect("/");
+      });
+    });
+  });
 });
 // new frontend view
 // homepage index router
-router.get("/homepage", isLoggedIn, (req, res) => {
+router.get("/homepage", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
+
+  // Get feed details and bird pen data for dashboard
+  let feedDetails = await require("../model/FeedDetails").find();
+  let birdPens = await require("../model/BirdPen").find();
   return res.render("pages/homepage", {
     adminstatus,
     successMsg,
@@ -171,13 +216,17 @@ router.get("/homepage", isLoggedIn, (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
+    feedDetails,
+    birdPens,
   });
 });
 // create bird pen input form screen
-router.get("/create-birdpen", isLoggedIn, (req, res) => {
+router.get("/create-birdpen", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createbirdpen", {
     adminstatus,
     successMsg,
@@ -185,13 +234,15 @@ router.get("/create-birdpen", isLoggedIn, (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 //create feedtype input form screen
-router.get("/create-feedtype", isLoggedIn, (req, res) => {
+router.get("/create-feedtype", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createfeedtype", {
     adminstatus,
     successMsg,
@@ -199,6 +250,7 @@ router.get("/create-feedtype", isLoggedIn, (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 // create feed details input form screen
@@ -208,6 +260,7 @@ router.get("/create-feeddetails", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createfeeddetails", {
     adminstatus,
     feedcode,
@@ -217,6 +270,7 @@ router.get("/create-feeddetails", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 // create bird intake input form screen
@@ -227,6 +281,7 @@ router.get("/create-birdintake", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createbirdintake", {
     adminstatus,
     pens,
@@ -237,6 +292,7 @@ router.get("/create-birdintake", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 // create bird removal input form screen
@@ -246,6 +302,7 @@ router.get("/create-birdremoval", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createbirdremoval", {
     adminstatus,
     pens,
@@ -255,13 +312,15 @@ router.get("/create-birdremoval", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 //create Staff input form Screen
-router.get("/create-staff", isLoggedIn, isAdmin, (req, res) => {
+router.get("/create-staff", isLoggedIn, isAdmin, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createstaff", {
     adminstatus,
     successMsg,
@@ -269,13 +328,15 @@ router.get("/create-staff", isLoggedIn, isAdmin, (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 //create customer input form Screen
-router.get("/create-customer", isLoggedIn, isAdmin, (req, res) => {
+router.get("/create-customer", isLoggedIn, isAdmin, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createcustomer", {
     adminstatus,
     successMsg,
@@ -283,13 +344,15 @@ router.get("/create-customer", isLoggedIn, isAdmin, (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 //create Supplier input form screen
-router.get("/create-supplier", isLoggedIn, isAdmin, (req, res) => {
+router.get("/create-supplier", isLoggedIn, isAdmin, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createsupplier", {
     adminstatus,
     successMsg,
@@ -297,13 +360,15 @@ router.get("/create-supplier", isLoggedIn, isAdmin, (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 // create Eggtype input form screen
-router.get("/create-eggtype", isLoggedIn, (req, res) => {
+router.get("/create-eggtype", isLoggedIn, async (req, res) => {
   let errMsg = req.flash("error");
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/createeggtype", {
     adminstatus,
     successMsg,
@@ -311,6 +376,7 @@ router.get("/create-eggtype", isLoggedIn, (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 
@@ -320,6 +386,7 @@ router.get("/view-feeddetails", isLoggedIn, async (req, res) => {
   let successMsg = req.flash("success");
   let feedDetails = await require("../model/FeedDetails").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-feeddetails", {
     adminstatus,
     records: feedDetails,
@@ -328,6 +395,7 @@ router.get("/view-feeddetails", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 // view feed type record
@@ -336,6 +404,7 @@ router.get("/view-feedtype", isLoggedIn, async (req, res) => {
   let successMsg = req.flash("success");
   let feedType = await require("../model/FeedType").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-feedtype", {
     adminstatus,
     records: feedType,
@@ -344,6 +413,7 @@ router.get("/view-feedtype", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 
@@ -353,6 +423,7 @@ router.get("/view-birdpen", isLoggedIn, async (req, res) => {
   let successMsg = req.flash("success");
   let birdPen = await require("../model/BirdPen").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-birdpen", {
     adminstatus,
     records: birdPen,
@@ -361,6 +432,7 @@ router.get("/view-birdpen", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 // view bird intake record
@@ -369,6 +441,7 @@ router.get("/view-birdintake", isLoggedIn, async (req, res) => {
   let successMsg = req.flash("success");
   let birdIntake = await require("../model/BirdIntake").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-birdintake", {
     adminstatus,
     records: birdIntake,
@@ -377,6 +450,7 @@ router.get("/view-birdintake", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 
@@ -386,6 +460,7 @@ router.get("/view-birdremove", isLoggedIn, async (req, res) => {
   let successMsg = req.flash("success");
   let birdRemoved = await require("../model/BirdRemoved").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-birdremove", {
     adminstatus,
     records: birdRemoved,
@@ -394,6 +469,7 @@ router.get("/view-birdremove", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 
@@ -403,6 +479,7 @@ router.get("/view-eggtype", isLoggedIn, async (req, res) => {
   let successMsg = req.flash("success");
   let eggType = await require("../model/eggType").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-eggtype", {
     adminstatus,
     records: eggType,
@@ -411,6 +488,7 @@ router.get("/view-eggtype", isLoggedIn, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 
@@ -420,6 +498,7 @@ router.get("/view-staff", isLoggedIn, isAdmin, async (req, res) => {
   let successMsg = req.flash("success");
   let records = await require("../model/Staff").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-staff", {
     adminstatus,
     records,
@@ -428,6 +507,7 @@ router.get("/view-staff", isLoggedIn, isAdmin, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 
@@ -437,6 +517,7 @@ router.get("/view-customer", isLoggedIn, isAdmin, async (req, res) => {
   let successMsg = req.flash("success");
   let records = await require("../model/Customer").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-customer", {
     adminstatus,
     records,
@@ -445,6 +526,7 @@ router.get("/view-customer", isLoggedIn, isAdmin, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 // view supplier record
@@ -453,6 +535,7 @@ router.get("/view-supplier", isLoggedIn, isAdmin, async (req, res) => {
   let successMsg = req.flash("success");
   let records = await require("../model/Supplier").find();
   let adminstatus = desideAdminStatus(req.user);
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/view-supplier", {
     adminstatus,
     records,
@@ -461,6 +544,7 @@ router.get("/view-supplier", isLoggedIn, isAdmin, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 
@@ -470,6 +554,7 @@ router.get("/update-customer", isLoggedIn, isAdmin, async (req, res) => {
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
   let customer = await require("../model/Customer").find();
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/update-customer", {
     adminstatus,
     successMsg,
@@ -478,6 +563,7 @@ router.get("/update-customer", isLoggedIn, isAdmin, async (req, res) => {
     hasSuccess: successMsg.length > 0,
     customer,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 router.get("/update-supplier", isLoggedIn, isAdmin, async (req, res) => {
@@ -485,6 +571,7 @@ router.get("/update-supplier", isLoggedIn, isAdmin, async (req, res) => {
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
   let supplier = await require("../model/Supplier").find();
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/update-supplier", {
     adminstatus,
     successMsg,
@@ -492,7 +579,8 @@ router.get("/update-supplier", isLoggedIn, isAdmin, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     supplier,
-    user: req.user, //
+    user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 router.get("/update-staff", isLoggedIn, isAdmin, async (req, res) => {
@@ -500,6 +588,7 @@ router.get("/update-staff", isLoggedIn, isAdmin, async (req, res) => {
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
   let staff = await require("../model/Staff").find();
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/update-staff", {
     adminstatus,
     successMsg,
@@ -507,7 +596,8 @@ router.get("/update-staff", isLoggedIn, isAdmin, async (req, res) => {
     hasErr: errMsg.length > 0,
     hasSuccess: successMsg.length > 0,
     staff,
-    user: req.user, //
+    user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 router.get("/update-birdpen", isLoggedIn, isAdmin, async (req, res) => {
@@ -515,6 +605,7 @@ router.get("/update-birdpen", isLoggedIn, isAdmin, async (req, res) => {
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
   let birdpen = await require("../model/BirdPen").find();
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/update-birdpen", {
     adminstatus,
     successMsg,
@@ -523,6 +614,7 @@ router.get("/update-birdpen", isLoggedIn, isAdmin, async (req, res) => {
     hasSuccess: successMsg.length > 0,
     birdpen,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 router.get("/update-feedtype", isLoggedIn, isAdmin, async (req, res) => {
@@ -530,6 +622,7 @@ router.get("/update-feedtype", isLoggedIn, isAdmin, async (req, res) => {
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
   let feedtype = await require("../model/FeedType").find();
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/update-feedtype", {
     adminstatus,
     successMsg,
@@ -538,6 +631,7 @@ router.get("/update-feedtype", isLoggedIn, isAdmin, async (req, res) => {
     hasSuccess: successMsg.length > 0,
     feedtype,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 router.get("/update-eggtype", isLoggedIn, isAdmin, async (req, res) => {
@@ -545,6 +639,7 @@ router.get("/update-eggtype", isLoggedIn, isAdmin, async (req, res) => {
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
   let eggtype = await require("../model/eggType").find();
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/update-eggtype", {
     adminstatus,
     successMsg,
@@ -553,6 +648,7 @@ router.get("/update-eggtype", isLoggedIn, isAdmin, async (req, res) => {
     hasSuccess: successMsg.length > 0,
     eggtype,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 router.get("/update-staffpassword", isLoggedIn, isAdmin, async (req, res) => {
@@ -560,6 +656,7 @@ router.get("/update-staffpassword", isLoggedIn, isAdmin, async (req, res) => {
   let successMsg = req.flash("success");
   let adminstatus = desideAdminStatus(req.user);
   let staff = await require("../model/Staff").find();
+  let reorderMsg = await feedReorderAlart();
   return res.render("pages/update-staff-password", {
     adminstatus,
     successMsg,
@@ -568,6 +665,7 @@ router.get("/update-staffpassword", isLoggedIn, isAdmin, async (req, res) => {
     hasSuccess: successMsg.length > 0,
     staff,
     user: req.user, // Add user info for header
+    reorderMsg,
   });
 });
 

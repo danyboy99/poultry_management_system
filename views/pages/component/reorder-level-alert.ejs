@@ -1,0 +1,179 @@
+<% if (typeof reorderMsg !== 'undefined' && reorderMsg && reorderMsg.length > 0)
+{ %>
+<div class="reorder-alert-container">
+  <% reorderMsg.forEach(function(message) { %>
+  <div class="reorder-alert">
+    <div class="reorder-alert-content">
+      <div class="reorder-alert-icon">
+        <i class="material-icons">warning</i>
+      </div>
+      <div class="reorder-alert-message">
+        <strong>Reorder Alert:</strong> <%= message %>
+      </div>
+      <button
+        class="reorder-alert-close"
+        onclick="this.parentElement.parentElement.style.display='none'"
+      >
+        <i class="material-icons">close</i>
+      </button>
+    </div>
+  </div>
+  <% }); %>
+</div>
+
+<style>
+  .reorder-alert-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 9999;
+    max-width: 400px;
+    width: 100%;
+  }
+
+  .reorder-alert {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    border: 1px solid #ffc107;
+    border-left: 4px solid #ff6b35;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+    animation: slideInRight 0.5s ease-out;
+    overflow: hidden;
+  }
+
+  .reorder-alert-content {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  .reorder-alert-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: #ff6b35;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    animation: pulse 2s infinite;
+  }
+
+  .reorder-alert-message {
+    flex: 1;
+    color: #856404;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .reorder-alert-message strong {
+    color: #ff6b35;
+    font-weight: 600;
+  }
+
+  .reorder-alert-close {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: #856404;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .reorder-alert-close:hover {
+    background: rgba(255, 107, 53, 0.1);
+    color: #ff6b35;
+  }
+
+  .reorder-alert-close i {
+    font-size: 1.1rem;
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Auto-hide after 10 seconds */
+  .reorder-alert {
+    animation: slideInRight 0.5s ease-out, fadeOut 0.5s ease-out 9.5s forwards;
+  }
+
+  @keyframes fadeOut {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 768px) {
+    .reorder-alert-container {
+      top: 60px;
+      right: 10px;
+      left: 10px;
+      max-width: none;
+    }
+
+    .reorder-alert-content {
+      padding: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .reorder-alert-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+    }
+
+    .reorder-alert-message {
+      font-size: 0.85rem;
+    }
+  }
+</style>
+
+<script>
+  // Auto-hide alerts after 10 seconds
+  document.addEventListener("DOMContentLoaded", function () {
+    const alerts = document.querySelectorAll(".reorder-alert");
+    alerts.forEach(function (alert, index) {
+      setTimeout(function () {
+        if (alert.style.display !== "none") {
+          alert.style.display = "none";
+        }
+      }, 10000 + index * 500); // Stagger the hiding
+    });
+  });
+</script>
+<% } %>
